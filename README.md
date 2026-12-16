@@ -21,17 +21,18 @@ there):
 | \|𝒪\| = 1 iff the amplitudes are proportional (Cauchy–Schwarz equality) | `norm_overlap_eq_one_iff`, `norm_inner_eq_one_iff_eq_phase_smul` | proved |
 | 1D Paley–Wiener: ∫₋ᴿᴿ f(z)e^{iωz}dz is entire, so real-analytic in ω | `differentiable_fourierCompact`, `analyticAt_fourierCompact` | proved |
 | Identity theorem for such transforms (equal on an open band ⇒ equal) | `eq_of_eqOn_interval` | proved |
-| Several-variable Paley–Wiener: ∫ f e^{i z·φ} dμ is entire on ℂⁿ, its restriction to ℝⁿ real-analytic | `analyticOnNhd_fourierLaplace`, `analyticOnNhd_fourierBounded` | proved (Osgood's lemma from TauCeti) |
+| Several-variable Paley–Wiener: ∫ f e^{i z·φ} dμ (φ bounded μ-a.e.) is entire on ℂⁿ, its restriction to ℝⁿ real-analytic; in particular for f integrable on a bounded set with φ = id | `analyticOnNhd_fourierLaplace`, `analyticOnNhd_fourierBounded`, `analyticOnNhd_fourierBounded_restrict` | proved (Osgood's lemma from TauCeti) |
 | Far field of a bounded source, extended homogeneously, is real-analytic on ℝⁿ∖{0} | `analyticOnNhd_farFieldExt`, `analyticOnNhd_farFieldExt_euclidean` | proved |
-| Identity theorem on E∖{0}, dim E ≥ 2 (aperture keeping an open cone of directions) | `eqOn_punctured_of_eqOn_open`, `farFieldExt_eqOn_of_eqOn_open` | proved |
+| Identity theorem on E∖{0}, dim E ≥ 2 (aperture keeping an open cone of directions), for two independent sources | `eqOn_punctured_of_eqOn_open`, `farFieldExt_eqOn_of_eqOn_open` | proved |
 | Free-space Helmholtz Δu + κ²u = 0: solutions are real-analytic | `analyticOnNhd_of_helmholtz` | proved (harmonic ⇒ analytic from TauCeti) |
 | Unique continuation for free-space Helmholtz on a connected open set | `eqOn_zero_of_helmholtz` | proved |
 | Abstract fixed-frequency radiation problem (locality, radiation condition, energy balance, Rellich + unique continuation as explicit hypotheses) | `RadiationModel`, `RadiationModel.trivialModel` (hypotheses jointly satisfiable) | framework |
 | Uniqueness: a source-free outgoing field in a connected space vanishes | `RadiationModel.uniqueness` | proved from the model's hypotheses |
 | Energy balance + passivity ⇒ zero far field | `farField_eq_zero_of_energy` | proved |
 
-No `sorry` and no added axioms: `scripts/CheckAxioms.lean` prints the axioms of every main
-result (only `propext`, `Classical.choice`, `Quot.sound` should appear).
+No `sorry` and no added axioms: `scripts/CheckAxioms.lean` checks every declaration in the
+library, including what it uses from TauCeti, and fails unless it uses only `propext`,
+`Classical.choice` and `Quot.sound`.
 
 ## Building
 

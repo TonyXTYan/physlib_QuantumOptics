@@ -21,6 +21,13 @@ hypotheses:
 * `rellich_ucp` (Rellich's lemma + unique continuation) : an outgoing field, source-free on an
   open connected set with bounded complement and with zero far field, vanishes there.
 
+Only `poynting` and `rellich_ucp` are used here (in `uniqueness`). The five locality fields are
+part of the model for downstream arguments that cut and glue fields (e.g. a no-go theorem for
+mode matching); `trivialModel` shows they are consistent with the rest. Unique continuation is
+proved for the free-space Helmholtz equation in `Helmholtz.lean`, but no concrete
+`RadiationModel` instance is built from it yet: that also needs Rellich's lemma and the
+Sommerfeld radiation condition.
+
 Proved here: the uniqueness lemma (a source-free outgoing field in a connected space vanishes),
 and that the hypotheses are jointly satisfiable (`trivialModel`). Unique continuation for the
 free-space Helmholtz equation is proved in `PhyslibQuantumOptics.Analysis.Helmholtz`.

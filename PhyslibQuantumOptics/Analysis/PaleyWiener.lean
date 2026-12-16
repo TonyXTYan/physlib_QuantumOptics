@@ -95,17 +95,17 @@ theorem analyticAt_fourierCompact {f : ℝ → ℂ} {R : ℝ} (hf : IntegrableOn
     (ofRealCLM.analyticAt ω)
 
 /-- **Identity theorem for compact-profile transforms.** If two such
-transforms satisfy `F₁ = c F₂` on a nonempty open set of frequencies (a spectral filter's
+transforms (supports `[-R₁, R₁]`, `[-R₂, R₂]`) satisfy `F₁ = c F₂` on a nonempty open set of frequencies (a spectral filter's
 pass band), then `F₁ = c F₂` everywhere. -/
-theorem eq_of_eqOn_interval {f₁ f₂ : ℝ → ℂ} {R : ℝ} (h₁ : IntegrableOn f₁ (Icc (-R) R))
-    (h₂ : IntegrableOn f₂ (Icc (-R) R)) {U : Set ℝ} (hU : IsOpen U) (hUne : U.Nonempty)
-    {c : ℂ} (hEq : EqOn (fun ω : ℝ => fourierCompact f₁ R ω)
-      (fun ω : ℝ => c * fourierCompact f₂ R ω) U) (ω : ℝ) :
-    fourierCompact f₁ R ω = c * fourierCompact f₂ R ω := by
+theorem eq_of_eqOn_interval {f₁ f₂ : ℝ → ℂ} {R₁ R₂ : ℝ} (h₁ : IntegrableOn f₁ (Icc (-R₁) R₁))
+    (h₂ : IntegrableOn f₂ (Icc (-R₂) R₂)) {U : Set ℝ} (hU : IsOpen U) (hUne : U.Nonempty)
+    {c : ℂ} (hEq : EqOn (fun ω : ℝ => fourierCompact f₁ R₁ ω)
+      (fun ω : ℝ => c * fourierCompact f₂ R₂ ω) U) (ω : ℝ) :
+    fourierCompact f₁ R₁ ω = c * fourierCompact f₂ R₂ ω := by
   obtain ⟨z, hz⟩ := hUne
-  have hA₁ : AnalyticOnNhd ℝ (fun ω : ℝ => fourierCompact f₁ R ω) univ :=
+  have hA₁ : AnalyticOnNhd ℝ (fun ω : ℝ => fourierCompact f₁ R₁ ω) univ :=
     fun x _ => analyticAt_fourierCompact h₁ x
-  have hA₂ : AnalyticOnNhd ℝ (fun ω : ℝ => c * fourierCompact f₂ R ω) univ :=
+  have hA₂ : AnalyticOnNhd ℝ (fun ω : ℝ => c * fourierCompact f₂ R₂ ω) univ :=
     fun x _ => analyticAt_const.mul (analyticAt_fourierCompact h₂ x)
   exact hA₁.eqOn_of_preconnected_of_eventuallyEq hA₂ isPreconnected_univ (mem_univ z)
     (Filter.eventually_of_mem (hU.mem_nhds hz) hEq) (mem_univ ω)
