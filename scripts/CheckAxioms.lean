@@ -16,3 +16,5 @@ open PhyslibQuantumOptics
 #print axioms laplacian_helmholtzLift
 #print axioms analyticOnNhd_of_helmholtz
 #print axioms eqOn_zero_of_helmholtz
+#print axioms RadiationModel.uniqueness
+#print axioms farField_eq_zero_of_energy

@@ -26,6 +26,9 @@ there):
 | Identity theorem on E∖{0}, dim E ≥ 2 (aperture keeping an open cone of directions) | `eqOn_punctured_of_eqOn_open`, `farFieldExt_eqOn_of_eqOn_open` | proved |
 | Free-space Helmholtz Δu + κ²u = 0: solutions are real-analytic | `analyticOnNhd_of_helmholtz` | proved (harmonic ⇒ analytic from TauCeti) |
 | Unique continuation for free-space Helmholtz on a connected open set | `eqOn_zero_of_helmholtz` | proved |
+| Abstract fixed-frequency radiation problem (locality, radiation condition, energy balance, Rellich + unique continuation as explicit hypotheses) | `RadiationModel`, `RadiationModel.trivialModel` (hypotheses jointly satisfiable) | framework |
+| Uniqueness: a source-free outgoing field in a connected space vanishes | `RadiationModel.uniqueness` | proved from the model's hypotheses |
+| Energy balance + passivity ⇒ zero far field | `farField_eq_zero_of_energy` | proved |
 
 No `sorry` and no added axioms: `scripts/CheckAxioms.lean` prints the axioms of every main
 result (only `propext`, `Classical.choice`, `Quot.sound` should appear).
