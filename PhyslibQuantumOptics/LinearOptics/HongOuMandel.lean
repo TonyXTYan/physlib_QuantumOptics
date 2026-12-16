@@ -170,7 +170,7 @@ theorem coincProb_orthogonal_balanced (φ₀ φ₁ : EuclideanSpace ℂ ι) (h�
 /-- **HOM visibility** `(P_dist - P_c) / P_dist = |⟪φ₀, φ₁⟫|² = |𝒪|²`. -/
 theorem hom_visibility (φ₀ φ₁ : EuclideanSpace ℂ ι) (h₀ : ‖φ₀‖ = 1) (h₁ : ‖φ₁‖ = 1) :
     (1 / 2 - coincProb (twoPhotonOut balanced (inputState fun x y => φ₀ x * φ₁ y))) / (1 / 2) =
-      ‖overlap φ₁ φ₀‖ ^ 2 := by
+      ‖overlap φ₀ φ₁‖ ^ 2 := by
   rw [coincProb_product_balanced φ₀ φ₁ h₀ h₁, overlap, h₀, h₁]
   simp only [mul_one, Complex.ofReal_one, div_one]
   ring

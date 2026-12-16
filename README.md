@@ -11,8 +11,8 @@ leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathl
 
 | Result | Lean | Status |
 |---|---|---|
-| `overlap` and `\|𝒪\| ≤ 1` | `overlap`, `norm_overlap_le_one` | proved |
-| \|𝒪\| = 1 iff the amplitudes are proportional (Cauchy–Schwarz equality) | `norm_overlap_eq_one_iff`, `norm_inner_eq_one_iff_eq_phase_smul` | proved |
+| Normalised overlap in both conventions: `overlap a b = ⟨a\|b⟩/(‖a‖‖b‖)` (canonical, Mathlib's inner product) and `overlapRev a b = ⟨b\|a⟩/(‖a‖‖b‖)`; they are complex conjugates with equal modulus; `\|𝒪\| ≤ 1` | `overlap`, `overlapRev`, `overlapRev_apply`, `overlap_comm`, `norm_overlapRev`, `norm_overlap_le_one` | proved |
+| \|𝒪\| = 1 iff the amplitudes are proportional (Cauchy–Schwarz equality) | `norm_overlap_eq_one_iff`, `norm_overlapRev_eq_one_iff`, `norm_inner_eq_one_iff_eq_phase_smul` | proved |
 | Schmidt decomposition `M = U · diag(s) · W` of a pure bipartite state (coefficient matrix `M`) exists; in *any* such decomposition the number of nonzero `sₖ` is rank `M` (the Schmidt rank) | `SchmidtDecomposition`, `schmidt`, `SchmidtDecomposition.card_s_ne_zero` | proved |
 | Effective Schmidt number (participation ratio) `K = 1 / Tr(ρ_A²) = 1 / ∑ sₖ⁴` (same from either reduced state), `1 ≤ K ≤ rank M ≤ min(d₁, d₂)`, `K = 1` iff separable. Not the integer Terhal–Horodecki Schmidt number | `effectiveSchmidtNumber`, `effectiveSchmidtNumber_eq`, `effectiveSchmidtNumber_eq_traceLeft`, `one_le_effectiveSchmidtNumber`, `effectiveSchmidtNumber_le_rank`, `effectiveSchmidtNumber_le_card_left/right`, `effectiveSchmidtNumber_eq_one_iff` | proved |
 | Lossless beam splitter: 2×2 unitary on the port label, `T + R = 1`, 50:50 instance | `BeamSplitter`, `BeamSplitter.R_add_T`, `balanced` | proved |

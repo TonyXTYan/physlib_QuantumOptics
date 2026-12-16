@@ -178,7 +178,7 @@ theorem visibility_balanced (hαβ : ‖α‖ = ‖β‖) (hα : α ≠ 0) (h₀
 theorem visibility_balanced_overlap (hαβ : ‖α‖ = ‖β‖) (hα : α ≠ 0) (h₀ : ‖φ₀‖ = 1)
     (h₁ : ‖φ₁‖ = 1) :
     fringeVisibility (fun θ => balanced.detProb (zwmState α β φ₀ φ₁ θ) 0) =
-      ‖overlap φ₁ φ₀‖ := by
+      ‖overlap φ₀ φ₁‖ := by
   rw [visibility_balanced α β φ₀ φ₁ hαβ hα h₀ h₁, overlap, h₀, h₁]; simp
 
 /-- Idler transmission `τ` between the crystals: if `φ₀ = τ χ + λ` with the loss part `λ`
