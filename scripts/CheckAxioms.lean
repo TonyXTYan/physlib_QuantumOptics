@@ -20,3 +20,10 @@ open PhyslibQuantumOptics
 #print axioms visibility_balanced_overlap
 #print axioms visibility_balanced_transmission
 #print axioms inner_tmul_tmul
+#print axioms coincProb_inputState
+#print axioms coincProb_out
+#print axioms coincProb_out_balanced
+#print axioms swapInner_product
+#print axioms coincProb_product_balanced
+#print axioms coincProb_orthogonal_balanced
+#print axioms hom_visibility
