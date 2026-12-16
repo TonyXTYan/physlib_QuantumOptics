@@ -25,5 +25,8 @@ open Lean Elab Command
       let extra := axs.filter (fun a => !allowed.contains a)
       unless extra.isEmpty do bad := bad.push (c, extra)
   logInfo m!"checked {checked} declarations; standard axioms only: {bad.isEmpty}"
+  -- Guard: a changed import or module prefix must not let the check pass vacuously.
+  if checked == 0 then
+    logError "no declarations checked: is `PhyslibQuantumOptics` imported?"
   for (c, extra) in bad do
     logError m!"{c} uses {extra}"
