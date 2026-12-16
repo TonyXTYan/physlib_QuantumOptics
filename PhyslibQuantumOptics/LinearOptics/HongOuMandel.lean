@@ -28,11 +28,17 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 * `coincProb_product_balanced` : `P_c = (1 - |⟪φ₀, φ₁⟫|²) / 2`.
 * `hom_visibility` : dip visibility `(P_dist - P_c) / P_dist = |⟪φ₀, φ₁⟫|² = |𝒪|²`,
   where `P_dist = 1/2` is the coincidence probability of orthogonal (distinguishable) photons.
+* `coincProb_product`, `hom_visibility_general` : general `T, R`:
+  `P_c = (T² + R²) - 2RT |⟪φ₀, φ₁⟫|²`, visibility `2RT/(T² + R²) · |⟪φ₀, φ₁⟫|²`.
+* `swapInner_im` : `⟪Φ, SΦ⟫` is real.
+* `totalProb_twoPhotonOut`, `coincProb_add_bunchProb_out` : the splitter conserves probability,
+  `P_c + P_00 + P_11 = ‖Φ‖²`, so the dip moves coincidences into bunching.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
 
 open Complex ComplexConjugate
+open scoped Matrix
 
 namespace PhyslibQuantumOptics
 
@@ -167,6 +173,108 @@ theorem hom_visibility (φ₀ φ₁ : EuclideanSpace ℂ ι) (h₀ : ‖φ₀‖
       ‖overlap φ₁ φ₀‖ ^ 2 := by
   rw [coincProb_product_balanced φ₀ φ₁ h₀ h₁, overlap, h₀, h₁]
   simp only [mul_one, Complex.ofReal_one, div_one]
+  ring
+
+/-! ### General beam splitter, probability conservation, reality of the exchange term -/
+
+/-- **HOM, product states, general beam splitter.**
+`P_c = (T² + R²) - 2 R T |⟪φ₀, φ₁⟫|²`. -/
+theorem coincProb_product (B : BeamSplitter) (φ₀ φ₁ : EuclideanSpace ℂ ι) (h₀ : ‖φ₀‖ = 1)
+    (h₁ : ‖φ₁‖ = 1) :
+    coincProb (twoPhotonOut B (inputState fun x y => φ₀ x * φ₁ y)) =
+      (B.T ^ 2 + B.R ^ 2) - 2 * B.R * B.T * ‖inner ℂ φ₀ φ₁‖ ^ 2 := by
+  rw [coincProb_out, normSqAmp_product, h₀, h₁, swapInner_product, Complex.ofReal_re]; ring
+
+/-- `T² + R² ≥ 1/2 > 0`, so the distinguishable-photon coincidence rate never vanishes. -/
+theorem BeamSplitter.T_sq_add_R_sq_pos (B : BeamSplitter) : 0 < B.T ^ 2 + B.R ^ 2 := by
+  nlinarith [B.R_add_T, sq_nonneg (B.T - B.R)]
+
+/-- **HOM visibility, general beam splitter.** With `P_dist = T² + R²` the coincidence rate of
+orthogonal (distinguishable) photons, `(P_dist - P_c) / P_dist = 2RT / (T² + R²) · |⟪φ₀, φ₁⟫|²`.
+The prefactor is `≤ 1`, with equality iff `R = T`. -/
+theorem hom_visibility_general (B : BeamSplitter) (φ₀ φ₁ : EuclideanSpace ℂ ι) (h₀ : ‖φ₀‖ = 1)
+    (h₁ : ‖φ₁‖ = 1) :
+    ((B.T ^ 2 + B.R ^ 2) - coincProb (twoPhotonOut B (inputState fun x y => φ₀ x * φ₁ y))) /
+      (B.T ^ 2 + B.R ^ 2) = 2 * B.R * B.T / (B.T ^ 2 + B.R ^ 2) * ‖inner ℂ φ₀ φ₁‖ ^ 2 := by
+  rw [coincProb_product B φ₀ φ₁ h₀ h₁]
+  have := B.T_sq_add_R_sq_pos
+  field_simp
+  ring
+
+/-- The exchange overlap is real: `⟪Φ, SΦ⟫` is the expectation of the Hermitian swap. -/
+theorem swapInner_im (Φ : ι → ι → ℂ) : (swapInner Φ).im = 0 := by
+  have h : conj (swapInner Φ) = swapInner Φ := by
+    simp only [swapInner, map_sum, map_mul, Complex.conj_conj]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  exact Complex.conj_eq_iff_im.1 h
+
+/-- Probability that both photons leave port `q` (internal modes summed). -/
+noncomputable def bunchProb (q : Fin 2) (Ψ : TwoPhoton ι) : ℝ :=
+  ∑ x, ∑ y, normSq (Ψ (q, x) (q, y))
+
+/-- Total probability `∑_{a,b} |Ψ a b|²` of a two-photon amplitude. -/
+noncomputable def totalProb (Ψ : TwoPhoton ι) : ℝ := ∑ a, ∑ b, normSq (Ψ a b)
+
+omit [Fintype ι] in
+private lemma sum_reorder {M : Type*} [AddCommMonoid M] [Fintype ι]
+    (f : Fin 2 → ι → Fin 2 → ι → M) :
+    ∑ p, ∑ x, ∑ q, ∑ y, f p x q y = ∑ x, ∑ y, ∑ p, ∑ q, f p x q y := by
+  simp only [Fin.sum_univ_two, Finset.sum_add_distrib]
+
+/-- Every pair of photons is either coincident or bunched in one port. -/
+theorem totalProb_eq (Ψ : TwoPhoton ι) :
+    totalProb Ψ = coincProb Ψ + bunchProb 0 Ψ + bunchProb 1 Ψ := by
+  simp only [totalProb, coincProb, bunchProb, Fintype.sum_prod_type, Fin.sum_univ_two,
+    Finset.sum_add_distrib]
+  ring
+
+private lemma sum_normSq_eq_re_trace (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∑ p, ∑ q, normSq (A p q) = (A * Aᴴ).trace.re := by
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
+    Complex.re_sum, Complex.star_def, Complex.mul_conj, Complex.ofReal_re]
+
+private lemma trace_conj_unitary (U : Matrix.unitaryGroup (Fin 2) ℂ)
+    (v : Matrix (Fin 2) (Fin 2) ℂ) :
+    (((U : Matrix (Fin 2) (Fin 2) ℂ) * v * (U : Matrix (Fin 2) (Fin 2) ℂ)ᵀ) *
+      ((U : Matrix (Fin 2) (Fin 2) ℂ) * v * (U : Matrix (Fin 2) (Fin 2) ℂ)ᵀ)ᴴ).trace =
+      (v * vᴴ).trace := by
+  set u : Matrix (Fin 2) (Fin 2) ℂ := (U : Matrix (Fin 2) (Fin 2) ℂ)
+  have hu : star u * u = 1 := Unitary.coe_star_mul_self U
+  have h1 : uᵀ * (uᵀ)ᴴ = 1 := by
+    change uᵀ * (uᴴ)ᵀ = 1
+    rw [← Matrix.transpose_mul, ← Matrix.star_eq_conjTranspose, hu, Matrix.transpose_one]
+  rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul]
+  calc _ = (u * (v * (uᵀ * (uᵀ)ᴴ) * vᴴ) * uᴴ).trace := by simp only [Matrix.mul_assoc]
+    _ = (uᴴ * u * (v * vᴴ)).trace := by
+      rw [h1, Matrix.mul_one, Matrix.trace_mul_comm, Matrix.mul_assoc]
+    _ = _ := by rw [← Matrix.star_eq_conjTranspose, hu, Matrix.one_mul]
+
+/-- **Unitarity.** A lossless beam splitter conserves total two-photon probability. -/
+theorem totalProb_twoPhotonOut (B : BeamSplitter) (Ψ : TwoPhoton ι) :
+    totalProb (twoPhotonOut B Ψ) = totalProb Ψ := by
+  simp only [totalProb, Fintype.sum_prod_type]
+  rw [sum_reorder, sum_reorder]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
+  set v : Matrix (Fin 2) (Fin 2) ℂ := Matrix.of fun p q => Ψ (p, x) (q, y)
+  have hout : ∀ p q, twoPhotonOut B Ψ (p, x) (q, y) =
+      ((B.U : Matrix (Fin 2) (Fin 2) ℂ) * v * (B.U : Matrix (Fin 2) (Fin 2) ℂ)ᵀ) p q := by
+    intro p q
+    simp only [twoPhotonOut, Matrix.mul_apply, Matrix.transpose_apply, v, Matrix.of_apply,
+      BeamSplitter.e, Fin.sum_univ_two]
+    ring
+  simp_rw [hout]
+  rw [sum_normSq_eq_re_trace, trace_conj_unitary]
+  exact (sum_normSq_eq_re_trace v).symm
+
+/-- **Probability conservation in HOM.** `P_c + P_00 + P_11 = ‖Φ‖²`: what the dip removes
+from coincidences reappears as bunching. -/
+theorem coincProb_add_bunchProb_out (B : BeamSplitter) (Φ : ι → ι → ℂ) :
+    coincProb (twoPhotonOut B (inputState Φ)) + bunchProb 0 (twoPhotonOut B (inputState Φ)) +
+      bunchProb 1 (twoPhotonOut B (inputState Φ)) = normSqAmp Φ := by
+  have hb : ∀ q, bunchProb q (inputState Φ) = 0 := by
+    intro q; fin_cases q <;> simp [bunchProb, inputState]
+  rw [← totalProb_eq, totalProb_twoPhotonOut, totalProb_eq, coincProb_inputState, hb, hb]
   ring
 
 end PhyslibQuantumOptics
