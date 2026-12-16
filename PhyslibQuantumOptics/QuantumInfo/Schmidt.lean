@@ -24,7 +24,7 @@ then `sₖ = √λₖ` and `W = diag(sₖ⁻¹) N`.
 
 Invariance (`SchmidtDecomposition.mul_conjTranspose`): for *any* Schmidt decomposition,
 `M Mᴴ = U diag(s²) Uᴴ`. Hence `Tr(M Mᴴ) = ∑ sₖ²` and `Tr((M Mᴴ)²) = ∑ sₖ⁴` are fixed by `M`, which
-makes the Schmidt number `K = (∑ sₖ²)² / ∑ sₖ⁴` well defined.
+makes the effective Schmidt number `K = (∑ sₖ²)² / ∑ sₖ⁴` well defined.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
@@ -114,6 +114,19 @@ theorem trace_sq_mul_conjTranspose :
         Matrix.one_mul, trace_diagonal]
       congr 1; ext k; push_cast; ring
 
+/-- **Schmidt rank.** In *any* Schmidt decomposition, the number of nonzero coefficients is
+`rank M`: `M Mᴴ = U diag(s²) Uᴴ` with `U` unitary, so `rank M = rank (M Mᴴ) = #{k | s k ≠ 0}`. -/
+theorem card_s_ne_zero : Fintype.card {k // D.s k ≠ 0} = M.rank := by
+  classical
+  have hU : IsUnit (D.U : Matrix m m ℂ).det :=
+    isUnit_det_of_left_inverse (Unitary.coe_star_mul_self D.U)
+  have hU' : IsUnit (star (D.U : Matrix m m ℂ)).det :=
+    isUnit_det_of_left_inverse (Unitary.coe_mul_star_self D.U)
+  rw [← rank_self_mul_conjTranspose, D.mul_conjTranspose, rank_mul_eq_left_of_isUnit_det _ _ hU',
+    rank_mul_eq_right_of_isUnit_det _ _ hU, rank_diagonal]
+  refine Fintype.card_congr (Equiv.subtypeEquivRight fun k => ?_)
+  simp
+
 end SchmidtDecomposition
 
 section construction
@@ -194,19 +207,15 @@ theorem schmidt_s_sq (k : m) : (schmidt M).s k ^ 2 = rhoAEigenvalues M k :=
   Real.sq_sqrt (rhoAEigenvalues_nonneg M k)
 
 /-- **Schmidt rank.** The number of nonzero Schmidt coefficients is the rank of `M`. -/
-theorem card_schmidt_s_ne_zero : Fintype.card {k // (schmidt M).s k ≠ 0} = M.rank := by
-  rw [← rank_self_mul_conjTranspose, (isHermitian_rhoA M).rank_eq_card_non_zero_eigs]
-  refine Fintype.card_congr (Equiv.subtypeEquivRight fun k => ?_)
-  change Real.sqrt _ ≠ 0 ↔ _
-  rw [Ne, Real.sqrt_eq_zero (rhoAEigenvalues_nonneg M k)]
-  rfl
+theorem card_schmidt_s_ne_zero : Fintype.card {k // (schmidt M).s k ≠ 0} = M.rank :=
+  (schmidt M).card_s_ne_zero
 
 /-- Existence of a Schmidt decomposition. -/
 theorem nonempty_schmidtDecomposition : Nonempty (SchmidtDecomposition M) := ⟨schmidt M⟩
 
 end construction
 
-/-! ### Purity and the Schmidt number -/
+/-! ### Purity and the effective Schmidt number -/
 
 section purity
 
@@ -220,7 +229,7 @@ theorem trace_sq_conjTranspose_mul_self :
     trace_mul_comm]
   simp only [Matrix.mul_assoc]
 
-/-- `(Tr ρ_A)² ≤ card m · Tr(ρ_A²)`, so the Schmidt number is at most `card m`. -/
+/-- `(Tr ρ_A)² ≤ card m · Tr(ρ_A²)`, so the effective Schmidt number is at most `card m`. -/
 theorem sq_re_trace_le_card_mul :
     (M * Mᴴ).trace.re ^ 2 ≤ Fintype.card m * (M * Mᴴ * (M * Mᴴ)).trace.re := by
   have D := schmidt M
@@ -228,6 +237,26 @@ theorem sq_re_trace_le_card_mul :
   simp only [Complex.re_sum, Complex.ofReal_re]
   have := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := fun k => D.s k ^ 2)
   simpa [← pow_mul] using this
+
+/-- **Rank bound.** `(Tr ρ)² ≤ rank M · Tr ρ²` for `ρ = M Mᴴ`: Cauchy–Schwarz over the
+`rank M` nonzero Schmidt coefficients only. Sharper than `sq_re_trace_le_card_mul`. -/
+theorem sq_re_trace_le_rank_mul :
+    (M * Mᴴ).trace.re ^ 2 ≤ M.rank * (M * Mᴴ * (M * Mᴴ)).trace.re := by
+  classical
+  have D := schmidt M
+  rw [D.trace_mul_conjTranspose, D.trace_sq_mul_conjTranspose, ← D.card_s_ne_zero]
+  simp only [Complex.re_sum, Complex.ofReal_re]
+  set S := Finset.univ.filter fun k => D.s k ≠ 0
+  have h2 : ∑ k, D.s k ^ 2 = ∑ k ∈ S, D.s k ^ 2 :=
+    (Finset.sum_filter_of_ne fun k _ hk => by simpa using hk).symm
+  have h4 : ∑ k, D.s k ^ 4 = ∑ k ∈ S, D.s k ^ 4 :=
+    (Finset.sum_filter_of_ne fun k _ hk => by simpa using hk).symm
+  have hc : (Fintype.card {k // D.s k ≠ 0} : ℝ) = S.card := by
+    rw [Fintype.card_subtype]
+  rw [h2, h4, hc]
+  have := sq_sum_le_card_mul_sum_sq (s := S) (f := fun k => D.s k ^ 2)
+  simp only [← pow_mul] at this
+  exact this
 
 end purity
 
