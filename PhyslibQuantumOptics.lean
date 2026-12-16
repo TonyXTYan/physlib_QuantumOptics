@@ -1,1 +1,3 @@
 import PhyslibQuantumOptics.ModeOverlap.Overlap
+import PhyslibQuantumOptics.QuantumInfo.Schmidt
+import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
