@@ -1,0 +1,256 @@
+/-
+Copyright (c) 2026 Tony Yan. All rights reserved.
+-/
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Analysis.Analytic.Constructions
+import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import PhyslibQuantumOptics.Analysis.PuncturedIdentity
+
+/-!
+# Paley–Wiener analyticity in several variables
+
+Let `(X, μ)` be a measure space, `f : X → ℂ` integrable and `φ : X → (ι → ℝ)` a bounded
+measurable map (`ι` finite). Then
+
+`G(z) = ∫ f(x) exp(i ∑ᵢ zᵢ φ(x)ᵢ) dμ(x)`,  `z ∈ ℂⁿ`,
+
+is complex differentiable on all of `ℂⁿ` (differentiation under the integral sign, dominated
+by `‖f‖ · C`), hence entire (holomorphic ⇒ analytic in several variables, Osgood's lemma, from TauCeti), and its
+restriction to real `k ∈ ℝⁿ`, the Fourier transform of the pushed-forward measure
+`φ_*(f μ)`, is real-analytic on all of `ℝⁿ`.
+
+The usual case: `X = ℝⁿ`, `μ` Lebesgue measure restricted to a ball, `φ = id`: the Fourier
+transform of a compactly supported integrable function is real-analytic.
+
+For far-field patterns: `farFieldExt μ f φ κ k = f̂(κ k/|k|)` is the degree-0 homogeneous
+extension of a far field sampled on the sphere of radius `κ`; it is real-analytic on
+`ℝⁿ \ {0}` (`analyticOnNhd_farFieldExt`), so the identity theorem on the punctured space
+applies (`farFieldExt_eqOn_of_eqOn_open`). That a given scattering problem's far field *is*
+`f̂` on the sphere (the radiating-source representation) is a modelling input, not proved here.
+-/
+
+open MeasureTheory Complex Set Filter Metric
+open scoped Topology
+
+namespace PhyslibQuantumOptics
+
+variable {X ι : Type*} [MeasurableSpace X] [Fintype ι]
+
+/-- The linear form `z ↦ ∑ᵢ zᵢ yᵢ` on `ℂⁿ` for a real vector `y`. -/
+noncomputable def pairingCLM (y : ι → ℝ) : (ι → ℂ) →L[ℂ] ℂ :=
+  ∑ i, (y i : ℂ) • ContinuousLinearMap.proj i
+
+@[simp] lemma pairingCLM_apply (y : ι → ℝ) (z : ι → ℂ) :
+    pairingCLM y z = ∑ i, (y i : ℂ) * z i := by
+  simp [pairingCLM]
+
+lemma norm_pairingCLM_le (y : ι → ℝ) {R : ℝ} (hy : ‖y‖ ≤ R) :
+    ‖pairingCLM y‖ ≤ Fintype.card ι * R := by
+  unfold pairingCLM
+  calc ‖∑ i, (y i : ℂ) • (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)‖
+      ≤ ∑ i, ‖(y i : ℂ) • (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : ι, R := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        refine (norm_smul_le (y i : ℂ) (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)).trans ?_
+        have h1 : ‖(ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)‖ ≤ 1 :=
+          ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
+            simpa using norm_le_pi_norm z i
+        have h2 : ‖(y i : ℂ)‖ ≤ R := by
+          rw [Complex.norm_real]; exact (norm_le_pi_norm y i).trans hy
+        nlinarith [norm_nonneg (y i : ℂ),
+          norm_nonneg (ContinuousLinearMap.proj i : (ι → ℂ) →L[ℂ] ℂ)]
+    _ = Fintype.card ι * R := by simp
+
+lemma norm_cexp_I_mul_le' (a : ℂ) : ‖cexp (I * a)‖ ≤ Real.exp ‖a‖ := by
+  rw [Complex.norm_exp]
+  apply Real.exp_le_exp.2
+  calc (I * a).re ≤ ‖I * a‖ := Complex.re_le_norm _
+    _ = ‖a‖ := by simp
+
+/-- Fourier–Laplace transform of `f μ` pushed forward by a bounded `φ`. -/
+noncomputable def fourierLaplace (μ : Measure X) (f : X → ℂ) (φ : X → ι → ℝ) (z : ι → ℂ) : ℂ :=
+  ∫ x, f x * cexp (I * pairingCLM (φ x) z) ∂μ
+
+lemma continuous_pairingCLM : Continuous (pairingCLM : (ι → ℝ) → (ι → ℂ) →L[ℂ] ℂ) := by
+  unfold pairingCLM
+  exact continuous_finsetSum _ fun i _ =>
+    ((continuous_ofReal.comp (continuous_apply i)).smul continuous_const)
+
+lemma norm_pairingCLM_apply_le (y : ι → ℝ) {R : ℝ} (hy : ‖y‖ ≤ R) (z : ι → ℂ) :
+    ‖pairingCLM y z‖ ≤ Fintype.card ι * R * ‖z‖ :=
+  ((pairingCLM y).le_opNorm z).trans
+    (mul_le_mul_of_nonneg_right (norm_pairingCLM_le y hy) (norm_nonneg z))
+
+theorem hasFDerivAt_fourierLaplace {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R)
+    (z₀ : ι → ℂ) :
+    HasFDerivAt (fourierLaplace μ f φ)
+      (∫ x, (f x * cexp (I * pairingCLM (φ x) z₀) * I) • pairingCLM (φ x) ∂μ) z₀ := by
+  set R' := max R 0 with hR'
+  have hR'0 : 0 ≤ R' := le_max_right _ _
+  have hR'' : ∀ x, ‖φ x‖ ≤ R' := fun x => (hR x).trans (le_max_left _ _)
+  set C : ℝ := Fintype.card ι * R'
+  have hC : 0 ≤ C := mul_nonneg (Nat.cast_nonneg _) hR'0
+  have hℓ : AEStronglyMeasurable (fun x => pairingCLM (φ x)) μ :=
+    continuous_pairingCLM.comp_aestronglyMeasurable hφ
+  have hFm : ∀ z : ι → ℂ, AEStronglyMeasurable (fun x => f x * cexp (I * pairingCLM (φ x) z)) μ :=
+    fun z => hf.aestronglyMeasurable.mul
+      (Complex.continuous_exp.comp_aestronglyMeasurable
+        (aestronglyMeasurable_const.mul
+          ((ContinuousLinearMap.apply ℂ ℂ z).continuous.comp_aestronglyMeasurable hℓ)))
+  have hexp : ∀ x (z : ι → ℂ), ‖cexp (I * pairingCLM (φ x) z)‖ ≤ Real.exp (C * ‖z‖) := by
+    intro x z
+    refine (norm_cexp_I_mul_le' _).trans (Real.exp_le_exp.2 ?_)
+    exact norm_pairingCLM_apply_le _ (hR'' x) z
+  unfold fourierLaplace
+  refine hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℂ) (s := ball z₀ 1)
+    (F' := fun z x => (f x * cexp (I * pairingCLM (φ x) z) * I) • pairingCLM (φ x))
+    (bound := fun x => ‖f x‖ * Real.exp (C * (‖z₀‖ + 1)) * C)
+    (ball_mem_nhds z₀ one_pos) (Eventually.of_forall hFm) ?_ ?_ ?_ ?_ ?_
+  · -- integrable at z₀
+    refine Integrable.mono' (hf.norm.mul_const (Real.exp (C * ‖z₀‖))) (hFm z₀) ?_
+    refine Eventually.of_forall fun x => ?_
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_left (hexp x z₀) (norm_nonneg _)
+  · -- measurability of the derivative
+    have h1 : AEStronglyMeasurable (fun x => f x * cexp (I * pairingCLM (φ x) z₀) * I) μ :=
+      (hFm z₀).mul aestronglyMeasurable_const
+    exact h1.smul hℓ
+  · -- bound
+    refine Eventually.of_forall fun x z hz => ?_
+    have hz' : ‖z‖ ≤ ‖z₀‖ + 1 := by
+      have := norm_le_of_mem_closedBall (ball_subset_closedBall hz)
+      have h2 : ‖z‖ ≤ ‖z₀‖ + ‖z - z₀‖ := by
+        simpa using norm_le_insert' z z₀
+      have h3 : ‖z - z₀‖ < 1 := by simpa [dist_eq_norm] using hz
+      linarith
+    rw [norm_smul, norm_mul, norm_mul, Complex.norm_I, mul_one]
+    refine mul_le_mul ?_ (norm_pairingCLM_le _ (hR'' x)) (norm_nonneg _) (by positivity)
+    refine mul_le_mul_of_nonneg_left ((hexp x z).trans ?_) (norm_nonneg _)
+    exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hz' hC)
+  · exact (hf.norm.mul_const _).mul_const _
+  · refine Eventually.of_forall fun x z _ => ?_
+    have h := (((pairingCLM (φ x)).hasFDerivAt (x := z)).const_mul I).cexp.const_mul (f x)
+    convert h using 1
+    ext v
+    simp only [smul_apply, smul_eq_mul]
+    ring
+
+theorem differentiable_fourierLaplace {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) :
+    Differentiable ℂ (fourierLaplace μ f φ) :=
+  fun z => (hasFDerivAt_fourierLaplace hf hφ hR z).differentiableAt
+
+/-- **Paley–Wiener, several variables.** The Fourier–Laplace transform is entire on `ℂⁿ`. -/
+theorem analyticOnNhd_fourierLaplace {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) :
+    AnalyticOnNhd ℂ (fourierLaplace μ f φ) univ :=
+  (differentiable_fourierLaplace hf hφ hR).differentiableOn.analyticOnNhd_of_finiteDimensional isOpen_univ
+
+/-- The real embedding `ℝⁿ → ℂⁿ`. -/
+noncomputable def ofRealPiCLM : (ι → ℝ) →L[ℝ] (ι → ℂ) :=
+  ContinuousLinearMap.pi fun i => ofRealCLM.comp (ContinuousLinearMap.proj i)
+
+omit [Fintype ι] in
+@[simp] lemma ofRealPiCLM_apply (k : ι → ℝ) (i : ι) : ofRealPiCLM k i = (k i : ℂ) := rfl
+
+/-- The Fourier transform `k ↦ ∫ f(x) e^{i k·φ(x)} dμ` (real `k`). -/
+noncomputable def fourierBounded (μ : Measure X) (f : X → ℂ) (φ : X → ι → ℝ) (k : ι → ℝ) : ℂ :=
+  ∫ x, f x * cexp (I * ∑ i, (φ x i : ℂ) * (k i : ℂ)) ∂μ
+
+lemma fourierBounded_eq (μ : Measure X) (f : X → ℂ) (φ : X → ι → ℝ) :
+    fourierBounded μ f φ = fourierLaplace μ f φ ∘ ofRealPiCLM := by
+  ext k; simp [fourierBounded, fourierLaplace]
+
+/-- **Real-analyticity of the Fourier transform of a bounded source** on all of `ℝⁿ`. -/
+theorem analyticOnNhd_fourierBounded {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) :
+    AnalyticOnNhd ℝ (fourierBounded μ f φ) univ := by
+  intro k _
+  rw [fourierBounded_eq]
+  exact ((analyticOnNhd_fourierLaplace hf hφ hR _ (mem_univ _)).restrictScalars).comp
+    (ofRealPiCLM.analyticAt k)
+
+/-! ### Far-field extension: degree-0 homogeneous, analytic off the origin -/
+
+/-- `∑ᵢ kᵢ²`. -/
+noncomputable def sqNorm (k : ι → ℝ) : ℝ := ∑ i, k i ^ 2
+
+lemma sqNorm_pos {k : ι → ℝ} (hk : k ≠ 0) : 0 < sqNorm k := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.1 hk
+  refine lt_of_lt_of_le (pow_pos (abs_pos.2 hi) 2 |>.trans_eq (sq_abs _)) ?_
+  exact Finset.single_le_sum (f := fun i => k i ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
+
+/-- Unit direction `k / |k|`, written as `exp(-½ log |k|²) • k` so analyticity is immediate. -/
+noncomputable def direction (k : ι → ℝ) : ι → ℝ := Real.exp (-(1 / 2) * Real.log (sqNorm k)) • k
+
+lemma analyticAt_sqNorm (k : ι → ℝ) : AnalyticAt ℝ sqNorm k := by
+  have : sqNorm = fun k : ι → ℝ => ∑ i, k i ^ 2 := rfl
+  rw [this]
+  refine Finset.analyticAt_fun_sum (𝕜 := ℝ) (E := ι → ℝ) (F := ℝ) (Finset.univ : Finset ι) fun i _ => ?_
+  exact ((ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ).analyticAt k).pow 2
+
+lemma analyticAt_direction {k : ι → ℝ} (hk : k ≠ 0) : AnalyticAt ℝ direction k := by
+  have h1 : AnalyticAt ℝ (fun k => Real.log (sqNorm k)) k :=
+    (analyticAt_log (sqNorm_pos hk)).comp (analyticAt_sqNorm k)
+  have h2 : AnalyticAt ℝ (fun k => Real.exp (-(1 / 2) * Real.log (sqNorm k))) k :=
+    (analyticAt_const.mul h1).rexp
+  exact h2.smul analyticAt_id
+
+/-- `direction k = |k|⁻¹ • k` with `|k| = √(∑ kᵢ²)`. -/
+lemma direction_eq (k : ι → ℝ) (hk : k ≠ 0) :
+    direction k = (Real.sqrt (sqNorm k))⁻¹ • k := by
+  have hs := sqNorm_pos hk
+  unfold direction
+  congr 1
+  rw [Real.sqrt_eq_rpow, ← Real.rpow_neg hs.le, Real.rpow_def_of_pos hs]
+  ring_nf
+
+/-- **Degree-0 homogeneous extension of a far-field pattern.** For a far field given by the
+Fourier transform of a bounded source sampled on the sphere of radius `κ`,
+`F(k) := f̂(κ k/|k|)`. -/
+noncomputable def farFieldExt (μ : Measure X) (f : X → ℂ) (φ : X → ι → ℝ) (κ : ℝ)
+    (k : ι → ℝ) : ℂ :=
+  fourierBounded μ f φ (κ • direction k)
+
+/-- **Far fields are real-analytic off the origin.** The homogeneous extension of the far field of a bounded, integrable
+source is real-analytic on `ℝⁿ \ {0}`. -/
+theorem analyticOnNhd_farFieldExt {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) (κ : ℝ) :
+    AnalyticOnNhd ℝ (farFieldExt μ f φ κ) {0}ᶜ := by
+  intro k hk
+  have hk' : k ≠ 0 := hk
+  exact (analyticOnNhd_fourierBounded hf hφ hR _ (mem_univ _)).comp
+    (((ContinuousLinearMap.lsmul ℝ ℝ κ : (ι → ℝ) →L[ℝ] (ι → ℝ)).analyticAt _).comp
+      (analyticAt_direction hk'))
+
+/-- The same on Euclidean space, where `direction` is literally `k / ‖k‖`. -/
+theorem analyticOnNhd_farFieldExt_euclidean {μ : Measure X} {f : X → ℂ} (hf : Integrable f μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) (κ : ℝ) :
+    AnalyticOnNhd ℝ (fun k : EuclideanSpace ℝ ι =>
+      farFieldExt μ f φ κ (EuclideanSpace.equiv ι ℝ k)) {0}ᶜ := by
+  intro k hk
+  have hk' : EuclideanSpace.equiv ι ℝ k ≠ 0 := by
+    intro h; exact hk ((EuclideanSpace.equiv ι ℝ).injective (h.trans (map_zero _).symm))
+  exact (analyticOnNhd_farFieldExt hf hφ hR κ _ hk').comp
+    ((EuclideanSpace.equiv ι ℝ : EuclideanSpace ℝ ι →L[ℝ] (ι → ℝ)).analyticAt k)
+
+lemma sqrt_sqNorm_eq_norm (k : EuclideanSpace ℝ ι) :
+    Real.sqrt (sqNorm (EuclideanSpace.equiv ι ℝ k)) = ‖k‖ := by
+  rw [EuclideanSpace.norm_eq]
+  simp [sqNorm, Real.norm_eq_abs, sq_abs]
+
+/-- **Aperture identity theorem for far fields of bounded sources** (`n ≥ 2`). If two such
+far fields are proportional on a nonempty open cone of directions, they are proportional in
+every direction. -/
+theorem farFieldExt_eqOn_of_eqOn_open (hn : 1 < Module.rank ℝ (ι → ℝ))
+    {μ : Measure X} {f₁ f₂ : X → ℂ} (hf₁ : Integrable f₁ μ) (hf₂ : Integrable f₂ μ)
+    {φ : X → ι → ℝ} (hφ : AEStronglyMeasurable φ μ) {R : ℝ} (hR : ∀ x, ‖φ x‖ ≤ R) (κ : ℝ)
+    {U : Set (ι → ℝ)} (hU : IsOpen U) (hUne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ) {c : ℂ}
+    (h : EqOn (farFieldExt μ f₁ φ κ) (c • farFieldExt μ f₂ φ κ) U) :
+    EqOn (farFieldExt μ f₁ φ κ) (c • farFieldExt μ f₂ φ κ) {0}ᶜ :=
+  eqOn_punctured_of_eqOn_open hn (analyticOnNhd_farFieldExt hf₁ hφ hR κ)
+    (analyticOnNhd_farFieldExt hf₂ hφ hR κ) hU hUne hU0 h
+
+end PhyslibQuantumOptics
