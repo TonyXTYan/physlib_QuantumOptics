@@ -1,0 +1,19 @@
+name: Lean build
+
+# Manual only, so it uses no Actions minutes unless started by hand
+# (Actions tab -> "Lean build" -> "Run workflow").
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Check no sorry / extra axioms
+        run: |
+          lake env lean scripts/CheckAxioms.lean | tee axioms.txt
+          ! grep -E 'sorryAx' axioms.txt
