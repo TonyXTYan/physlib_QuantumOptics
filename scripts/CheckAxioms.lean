@@ -1,29 +1,29 @@
 import PhyslibQuantumOptics
-open PhyslibQuantumOptics
+import Lean.Util.CollectAxioms
 
--- Every result should depend only on `propext`, `Classical.choice`, `Quot.sound`.
-#print axioms norm_overlap_eq_one_iff
-#print axioms norm_inner_eq_one_iff_eq_phase_smul
-#print axioms nonempty_schmidtDecomposition
-#print axioms card_schmidt_s_ne_zero
-#print axioms schmidtNumber_eq
-#print axioms schmidtNumber_eq_traceLeft
-#print axioms one_le_schmidtNumber
-#print axioms schmidtNumber_le_card_left
-#print axioms schmidtNumber_le_card_right
-#print axioms schmidtNumber_eq_one_iff
-#print axioms BeamSplitter.R_add_T
-#print axioms balanced_T
-#print axioms detProb_eq
-#print axioms visibility_eq
-#print axioms visibility_balanced
-#print axioms visibility_balanced_overlap
-#print axioms visibility_balanced_transmission
-#print axioms inner_tmul_tmul
-#print axioms coincProb_inputState
-#print axioms coincProb_out
-#print axioms coincProb_out_balanced
-#print axioms swapInner_product
-#print axioms coincProb_product_balanced
-#print axioms coincProb_orthogonal_balanced
-#print axioms hom_visibility
+/-!
+Exhaustive axiom check: every declaration in a `PhyslibQuantumOptics.*` module must depend only on
+`propext`, `Classical.choice` and `Quot.sound`. Fails (exit code ≠ 0) otherwise, so `sorry`,
+`native_decide` (`Lean.ofReduceBool`) and custom axioms are all caught. New results are covered
+automatically.
+-/
+
+open Lean Elab Command
+
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut checked : Nat := 0
+  let mut bad : Array (Name × Array Name) := #[]
+  for i in [:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]!
+    unless (`PhyslibQuantumOptics).isPrefixOf mod do continue
+    for c in env.header.moduleData[i]!.constNames do
+      if c.isInternal then continue
+      let axs ← liftCoreM <| collectAxioms c
+      checked := checked + 1
+      let extra := axs.filter (fun a => !allowed.contains a)
+      unless extra.isEmpty do bad := bad.push (c, extra)
+  logInfo m!"checked {checked} declarations; standard axioms only: {bad.isEmpty}"
+  for (c, extra) in bad do
+    logError m!"{c} uses {extra}"
