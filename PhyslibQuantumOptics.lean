@@ -1,3 +1,5 @@
 import PhyslibQuantumOptics.ModeOverlap.Overlap
 import PhyslibQuantumOptics.QuantumInfo.Schmidt
 import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
+import PhyslibQuantumOptics.LinearOptics.BeamSplitter
+import PhyslibQuantumOptics.LinearOptics.InducedCoherence

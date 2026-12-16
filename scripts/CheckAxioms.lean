@@ -12,3 +12,11 @@ open PhyslibQuantumOptics
 #print axioms schmidtNumber_le_card_left
 #print axioms schmidtNumber_le_card_right
 #print axioms schmidtNumber_eq_one_iff
+#print axioms BeamSplitter.R_add_T
+#print axioms balanced_T
+#print axioms detProb_eq
+#print axioms visibility_eq
+#print axioms visibility_balanced
+#print axioms visibility_balanced_overlap
+#print axioms visibility_balanced_transmission
+#print axioms inner_tmul_tmul
