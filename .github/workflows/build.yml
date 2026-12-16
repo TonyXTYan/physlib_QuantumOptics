@@ -1,15 +1,21 @@
 name: Lean build
 
-# Manual only, so it uses no Actions minutes unless started by hand
-# (Actions tab -> "Lean build" -> "Run workflow").
 on:
+  push:
+  pull_request:
   workflow_dispatch:
+
+# Superseded runs on the same branch or PR are cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Fetches prebuilt Mathlib (`lake exe cache get`) and caches .lake between runs.
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true

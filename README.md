@@ -23,5 +23,5 @@ lake build
 lake env lean scripts/CheckAxioms.lean
 ```
 
-CI (`.github/workflows/build.yml`) is manual only (`workflow_dispatch`): Actions tab →
-*Lean build* → *Run workflow*.
+CI (`.github/workflows/build.yml`) builds and checks axioms on every push and pull request,
+using the prebuilt Mathlib cache; superseded runs are cancelled.
