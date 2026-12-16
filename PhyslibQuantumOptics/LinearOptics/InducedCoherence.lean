@@ -29,8 +29,12 @@ import Mathlib.Analysis.InnerProductSpace.TensorProduct
 * `inner_of_transmission` / `visibility_balanced_transmission` : if crystal 1's idler crosses an
   object of amplitude transmission `τ` before crystal 2 (`φ₀ = τ χ + λ`, `λ ⟂ φ₁`), then
   `V = |τ| |⟪χ, φ₁⟫|`.
-* `inner_tmul_tmul` : for product states `φₖ = sₖ ⊗ iₖ`, `⟪φ₀, φ₁⟫ = ⟪s₀, s₁⟫ ⟪i₀, i₁⟫`, so
-  with identical signals the signal fringe visibility is the idler overlap.
+  `norm_transmission_le_one` / `visibility_balanced_transmission_le` : with `χ` unit and `λ ⟂ χ`,
+  `|τ| ≤ 1`, so an object can only lower `V`.
+* `inner_tmul_tmul` : for product states `φₖ = sₖ ⊗ iₖ`, `⟪φ₀, φ₁⟫ = ⟪s₀, s₁⟫ ⟪i₀, i₁⟫`.
+* `visibility_balanced_product` : identical unit signals, unit idlers ⟹ `V = |⟪i₀, i₁⟫|`.
+
+Only output port `0` is treated; port `1` is the same computation with the second row of `B`.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
@@ -137,7 +141,11 @@ theorem isLeast_detProb :
 noncomputable def fringeVisibility (P : ℝ → ℝ) : ℝ :=
   (sSup (Set.range P) - sInf (Set.range P)) / (sSup (Set.range P) + sInf (Set.range P))
 
-/-- **Visibility** `V = |z| / A`. -/
+/-- **Visibility** `V = |z| / A`.
+
+If `A = 0` (no light reaches port `0`) then `|z| ≤ A` forces `z = 0`, and both sides are `0`
+only by Lean's convention `x / 0 = 0`; the physical statement assumes `A > 0`, which holds e.g.
+under the hypotheses of `visibility_balanced` (there `A = |α|²`). -/
 theorem visibility_eq :
     fringeVisibility (fun θ => B.detProb (zwmState α β φ₀ φ₁ θ) 0) =
       ‖zwmAmp B α β φ₀ φ₁‖ / zwmOffset B α β φ₀ φ₁ := by
@@ -179,7 +187,12 @@ theorem inner_of_transmission (τ : ℂ) (χ l : H) (hl : ⟪l, φ₁⟫ = 0) :
     ⟪τ • χ + l, φ₁⟫ = conj τ * ⟪χ, φ₁⟫ := by
   rw [inner_add_left, inner_smul_left, hl, add_zero]
 
-/-- **ZWM with an object.** `V = |τ| |⟪χ, φ₁⟫|`. -/
+/-- **ZWM with an object.** `V = |τ| |⟪χ, φ₁⟫|`.
+
+As stated this is algebra: `χ` and `l` are only constrained by `‖τ χ + l‖ = 1` and `l ⟂ φ₁`.
+For `τ` to be the object's amplitude transmission, take `χ` a unit vector and `l ⟂ χ` (the
+reflected/absorbed part); then `|τ| ≤ 1` (`norm_transmission_le_one`) and
+`V ≤ |⟪χ, φ₁⟫|` (`visibility_balanced_transmission_le`). -/
 theorem visibility_balanced_transmission (hαβ : ‖α‖ = ‖β‖) (hα : α ≠ 0) (τ : ℂ) (χ l : H)
     (hl : ⟪l, φ₁⟫ = 0) (h₀ : ‖τ • χ + l‖ = 1) (h₁ : ‖φ₁‖ = 1) :
     fringeVisibility (fun θ => balanced.detProb (zwmState α β (τ • χ + l) φ₁ θ) 0) =
@@ -187,10 +200,42 @@ theorem visibility_balanced_transmission (hαβ : ‖α‖ = ‖β‖) (hα : α
   rw [visibility_balanced α β _ φ₁ hαβ hα h₀ h₁, inner_of_transmission φ₁ τ χ l hl, norm_mul,
     Complex.norm_conj]
 
+/-- With `χ` a unit vector and the loss part `l ⟂ χ`, normalisation of `τ χ + l` forces
+`|τ|² + ‖l‖² = 1`, so `|τ| ≤ 1`: `τ` is a genuine amplitude transmission. -/
+theorem norm_transmission_le_one (τ : ℂ) (χ l : H) (hχ : ‖χ‖ = 1) (hχl : ⟪χ, l⟫ = 0)
+    (h₀ : ‖τ • χ + l‖ = 1) : ‖τ‖ ≤ 1 := by
+  have h : ‖τ • χ + l‖ ^ 2 = 1 := by rw [h₀, one_pow]
+  rw [norm_add_sq (𝕜 := ℂ), inner_smul_left, hχl, mul_zero, map_zero, norm_smul, hχ,
+    mul_one] at h
+  nlinarith [norm_nonneg l, norm_nonneg τ]
+
+/-- **An object can only lower the ZWM visibility**: `V = |τ| |⟪χ, φ₁⟫| ≤ |⟪χ, φ₁⟫|`, with
+equality iff `|τ| = 1` or `⟪χ, φ₁⟫ = 0`. -/
+theorem visibility_balanced_transmission_le (hαβ : ‖α‖ = ‖β‖) (hα : α ≠ 0) (τ : ℂ) (χ l : H)
+    (hχ : ‖χ‖ = 1) (hχl : ⟪χ, l⟫ = 0) (hl : ⟪l, φ₁⟫ = 0) (h₀ : ‖τ • χ + l‖ = 1)
+    (h₁ : ‖φ₁‖ = 1) :
+    fringeVisibility (fun θ => balanced.detProb (zwmState α β (τ • χ + l) φ₁ θ) 0) ≤
+      ‖⟪χ, φ₁⟫‖ := by
+  rw [visibility_balanced_transmission α β φ₁ hαβ hα τ χ l hl h₀ h₁]
+  exact mul_le_of_le_one_left (norm_nonneg _) (norm_transmission_le_one τ χ l hχ hχl h₀)
+
 /-- Product pair states: the overlap factorises into signal and idler overlaps. -/
 theorem inner_tmul_tmul {S I : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
     [NormedAddCommGroup I] [InnerProductSpace ℂ I] (s₀ s₁ : S) (i₀ i₁ : I) :
     ⟪s₀ ⊗ₜ[ℂ] i₀, s₁ ⊗ₜ[ℂ] i₁⟫ = ⟪s₀, s₁⟫ * ⟪i₀, i₁⟫ :=
   TensorProduct.inner_tmul ℂ s₀ s₁ i₀ i₁
+
+/-- **ZWM for product pair states.** If both crystals emit the same unit signal state `s` and
+idler states `i₀`, `i₁` (`φₖ = s ⊗ iₖ`), the signal fringe visibility is the idler overlap
+`|⟪i₀, i₁⟫|`: the signal fringes measure the idler distinguishability. -/
+theorem visibility_balanced_product {S I : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [NormedAddCommGroup I] [InnerProductSpace ℂ I] (hαβ : ‖α‖ = ‖β‖) (hα : α ≠ 0)
+    (s : S) (i₀ i₁ : I) (hs : ‖s‖ = 1) (h₀ : ‖i₀‖ = 1) (h₁ : ‖i₁‖ = 1) :
+    fringeVisibility (fun θ => balanced.detProb (zwmState α β (s ⊗ₜ[ℂ] i₀) (s ⊗ₜ[ℂ] i₁) θ) 0) =
+      ‖⟪i₀, i₁⟫‖ := by
+  rw [visibility_balanced α β _ _ hαβ hα (by rw [TensorProduct.norm_tmul, hs, h₀, mul_one])
+    (by rw [TensorProduct.norm_tmul, hs, h₁, mul_one]), inner_tmul_tmul,
+    inner_self_eq_norm_sq_to_K, hs]
+  simp
 
 end PhyslibQuantumOptics
