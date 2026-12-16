@@ -11,6 +11,8 @@ leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathl
 |---|---|---|
 | `overlap` and `\|𝒪\| ≤ 1` | `overlap`, `norm_overlap_le_one` | proved |
 | \|𝒪\| = 1 iff the amplitudes are proportional (Cauchy–Schwarz equality) | `norm_overlap_eq_one_iff`, `norm_inner_eq_one_iff_eq_phase_smul` | proved |
+| Schmidt decomposition `M = U · diag(s) · W` of a pure bipartite state (coefficient matrix `M`); number of nonzero `sₖ` = rank `M` | `SchmidtDecomposition`, `schmidt`, `card_schmidt_s_ne_zero` | proved |
+| Schmidt number `K = 1 / Tr(ρ_A²) = 1 / ∑ sₖ⁴` (same from either reduced state), `1 ≤ K ≤ min(d₁, d₂)`, `K = 1` iff separable | `schmidtNumber`, `schmidtNumber_eq`, `schmidtNumber_eq_traceLeft`, `one_le_schmidtNumber`, `schmidtNumber_le_card_left/right`, `schmidtNumber_eq_one_iff` | proved |
 
 No `sorry` and no added axioms: `scripts/CheckAxioms.lean` prints the axioms of every main
 result (only `propext`, `Classical.choice`, `Quot.sound` should appear).
