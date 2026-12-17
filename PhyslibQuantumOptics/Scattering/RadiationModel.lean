@@ -113,19 +113,15 @@ theorem eqOn_zero_of_proportional_disjoint [ConnectedSpace P]
   have hDeq : EqOn (F₁ - c • F₂) 0 (K₁ ∪ K₂)ᶜ :=
     M.rellich_ucp hΩo hconn hΩb hDo hDs hDfar
   let W : P → V := fun x => if x ∈ K₁ᶜ then F₁ x else (c • F₂) x
-  have hW₁ : EqOn W F₁ K₁ᶜ := fun x hx => by
-    dsimp only [W]
-    split_ifs
-    rfl
+  have hW₁ : EqOn W F₁ K₁ᶜ := fun _ hx => ite_eq_left hx
   have hW₂ : EqOn W (c • F₂) K₂ᶜ := by
     intro x hx₂
-    dsimp only [W]
-    split_ifs with hx₁
+    by_cases hx₁ : x ∈ K₁ᶜ
     · have hmem : x ∈ (K₁ ∪ K₂)ᶜ := by
         rw [compl_union]; exact ⟨hx₁, hx₂⟩
       have h0 : F₁ x - (c • F₂) x = 0 := hDeq hmem
-      exact sub_eq_zero.1 h0
-    · rfl
+      exact (ite_eq_left hx₁).trans (sub_eq_zero.1 h0)
+    · exact ite_eq_right hx₁
   have hWs₁ : W ∈ M.SourceFree K₁ᶜ :=
     M.sourceFree_congr hK₁c.isOpen_compl hW₁.symm hF₁s
   have hWs₂ : W ∈ M.SourceFree K₂ᶜ :=
