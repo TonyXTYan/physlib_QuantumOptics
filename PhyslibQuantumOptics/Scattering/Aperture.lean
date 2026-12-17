@@ -143,11 +143,13 @@ noncomputable def transverseSubspace {ι : Type*} [Fintype ι] (k : ι → ℝ) 
 /-- **Transverse far-field analyser theorem.** A common analyser that is injective on the
 transverse plane `k⊥` (e.g. a polarization-preserving optical system or 2-channel transverse
 detector `ℂ³ → ℂ²`) cannot make distinct analytic transverse far fields proportional on an
-open patch. -/
+open patch. Each Cartesian component `fun k => F k i` is assumed real-analytic (matching
+`analyticOnNhd_exterior_fourier_mix`). -/
 theorem exterior_transverse_proportional_of_analyser
     {ι W : Type*} [Fintype ι] [AddCommGroup W] [Module ℂ W]
     (hcard : 1 < Fintype.card ι) {F G : (ι → ℝ) → (ι → ℂ)}
-    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    (hF : ∀ i, AnalyticOnNhd ℝ (fun k => F k i) {0}ᶜ)
+    (hG : ∀ i, AnalyticOnNhd ℝ (fun k => G k i) {0}ᶜ)
     {U : Set (ι → ℝ)} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
     (hFt : ∀ x ∈ U, F x ∈ transverseSubspace x) (hGt : ∀ x ∈ U, G x ∈ transverseSubspace x)
     {M : (ι → ℝ) → (ι → ℂ) →ₗ[ℂ] W}
@@ -163,14 +165,7 @@ theorem exterior_transverse_proportional_of_analyser
     exact sub_eq_zero.1 (hM x hx _ hsub hzero)
   intro k hk
   ext i
-  let P : (ι → ℂ) →L[ℝ] ℂ := ContinuousLinearMap.proj i
-  have hFi : AnalyticOnNhd ℝ (fun x => F x i) {0}ᶜ := fun x hx => by
-    change AnalyticAt ℝ (P ∘ F) x
-    exact (P.analyticAt (F x)).comp (hF x hx)
-  have hGi : AnalyticOnNhd ℝ (fun x => G x i) {0}ᶜ := fun x hx => by
-    change AnalyticAt ℝ (P ∘ G) x
-    exact (P.analyticAt (G x)).comp (hG x hx)
-  exact eqOn_punctured_of_eqOn_open (one_lt_rank_pi hcard) hFi hGi hU hne hU0
+  exact eqOn_punctured_of_eqOn_open (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0
     (fun x hx => congrFun (hUeq x hx) i) hk
 
 /-- Almost-everywhere version of `exterior_transverse_proportional_of_analyser`. -/
@@ -178,7 +173,8 @@ theorem exterior_transverse_proportional_of_analyser_ae
     {ι W : Type*} [Fintype ι] {μ : Measure (ι → ℝ)}
     [μ.IsOpenPosMeasure] [AddCommGroup W] [Module ℂ W]
     (hcard : 1 < Fintype.card ι) {F G : (ι → ℝ) → (ι → ℂ)}
-    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    (hF : ∀ i, AnalyticOnNhd ℝ (fun k => F k i) {0}ᶜ)
+    (hG : ∀ i, AnalyticOnNhd ℝ (fun k => G k i) {0}ᶜ)
     {U : Set (ι → ℝ)} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
     (hFt : ∀ᵐ x ∂μ.restrict U, F x ∈ transverseSubspace x)
     (hGt : ∀ᵐ x ∂μ.restrict U, G x ∈ transverseSubspace x)
@@ -195,17 +191,11 @@ theorem exterior_transverse_proportional_of_analyser_ae
     exact sub_eq_zero.1 (hMx _ hsub hzero)
   intro k hk
   ext i
-  let P : (ι → ℂ) →L[ℝ] ℂ := ContinuousLinearMap.proj i
-  have hFi : AnalyticOnNhd ℝ (fun x => F x i) {0}ᶜ := fun x hx => by
-    change AnalyticAt ℝ (P ∘ F) x
-    exact (P.analyticAt (F x)).comp (hF x hx)
-  have hGi : AnalyticOnNhd ℝ (fun x => G x i) {0}ᶜ := fun x hx => by
-    change AnalyticAt ℝ (P ∘ G) x
-    exact (P.analyticAt (G x)).comp (hG x hx)
   have hUeqi : (fun x => F x i) =ᵐ[μ.restrict U] c • (fun x => G x i) := by
     filter_upwards [hUeq] with x hx
     exact congrFun hx i
-  exact eqOn_punctured_of_ae_eqOn_open (μ := μ) (one_lt_rank_pi hcard) hFi hGi hU hne hU0 hUeqi hk
+  exact eqOn_punctured_of_ae_eqOn_open (μ := μ) (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0
+    hUeqi hk
 
 /-- A Cartesian component of the outgoing unit direction, regarded as complex,
 is real-analytic off the origin. Products and finite sums of these coordinates give
