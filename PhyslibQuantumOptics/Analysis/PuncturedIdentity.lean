@@ -64,6 +64,6 @@ theorem one_lt_rank_pi {ι : Type*} [Fintype ι] (h : 1 < Fintype.card ι) :
 
 /-- Coordinate space `Fin 3 → ℝ` qualifies (`dim = 3 > 1`). -/
 theorem one_lt_rank_pi_fin_three : 1 < Module.rank ℝ (Fin 3 → ℝ) :=
-  one_lt_rank_pi (by simp)
+  one_lt_rank_pi (by simp only [Fintype.card_fin]; norm_num)
 
 end PhyslibQuantumOptics

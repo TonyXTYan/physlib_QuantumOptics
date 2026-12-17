@@ -239,8 +239,7 @@ lemma direction_smul_pos {t : ℝ} (ht : 0 < t) {k : ι → ℝ} (hk : k ≠ 0) 
     direction (t • k) = direction k := by
   have htk : t • k ≠ 0 := smul_ne_zero ht.ne' hk
   rw [direction_eq _ htk, direction_eq _ hk, sqNorm_smul, Real.sqrt_mul (sq_nonneg t),
-    Real.sqrt_sq ht.le, smul_smul, mul_inv, mul_comm t⁻¹, mul_assoc, inv_mul_cancel₀ ht.ne',
-    mul_one]
+    Real.sqrt_sq ht.le, smul_smul, mul_inv_rev, inv_mul_cancel_right₀ ht.ne']
 
 /-- **Degree-0 homogeneous extension of a far-field pattern.** For a far field given by the
 Fourier transform of a bounded source sampled on the sphere of radius `κ`,
@@ -328,8 +327,7 @@ lemma directionCone_nonempty {W : Set {u : ι → ℝ // sqNorm u = 1}} (hW : W.
 /-- Lifting an open patch on the Euclidean unit sphere gives an open cone in `ℝⁿ \ {0}`. -/
 theorem isOpen_directionCone {W : Set {u : ι → ℝ // sqNorm u = 1}} (hW : IsOpen W) :
     IsOpen (directionCone W) := by
-  rw [isOpen_induced_iff] at hW
-  obtain ⟨S, hS, rfl⟩ := hW
+  obtain ⟨S, hS, rfl⟩ := (isOpen_induced_iff (f := Subtype.val)).1 hW
   have hEq : directionCone (Subtype.val ⁻¹' S) = {0}ᶜ ∩ direction ⁻¹' S := by
     ext k
     simp only [directionCone, mem_setOf_eq, mem_inter_iff, mem_compl_iff, mem_singleton_iff,
