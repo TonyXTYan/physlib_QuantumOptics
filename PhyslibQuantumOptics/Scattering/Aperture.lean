@@ -169,9 +169,11 @@ theorem exterior_transverse_proportional_of_analyser
       rw [map_sub, map_smul, h x hx, sub_self]
     exact sub_eq_zero.1 (hM x hx _ hsub hzero)
   intro k hk
-  ext i
-  exact eqOn_punctured_of_eqOn_open (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0
-    (fun x hx => congrFun (hUeq x hx) i) hk
+  funext i
+  have hUeqi : EqOn (fun x => F x i) (c • fun x => G x i) U :=
+    fun x hx => congrFun (hUeq x hx) i
+  exact eqOn_punctured_of_eqOn_open (E := ι → ℝ) (F := ℂ) (c := c)
+    (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0 hUeqi hk
 
 /-- Almost-everywhere version of `exterior_transverse_proportional_of_analyser`. -/
 theorem exterior_transverse_proportional_of_analyser_ae
@@ -195,12 +197,12 @@ theorem exterior_transverse_proportional_of_analyser_ae
       rw [map_sub, map_smul, hx, sub_self]
     exact sub_eq_zero.1 (hMx _ hsub hzero)
   intro k hk
-  ext i
+  funext i
   have hUeqi : (fun x => F x i) =ᵐ[μ.restrict U] c • (fun x => G x i) := by
     filter_upwards [hUeq] with x hx
     exact congrFun hx i
-  exact eqOn_punctured_of_ae_eqOn_open (μ := μ) (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0
-    hUeqi hk
+  exact eqOn_punctured_of_ae_eqOn_open (E := ι → ℝ) (F := ℂ) (μ := μ) (c := c)
+    (one_lt_rank_pi hcard) (hF i) (hG i) hU hne hU0 hUeqi hk
 
 /-- A Cartesian component of the outgoing unit direction, regarded as complex,
 is real-analytic off the origin. Products and finite sums of these coordinates give
