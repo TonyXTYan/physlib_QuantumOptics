@@ -127,7 +127,11 @@ theorem eqOn_zero_of_proportional_disjoint [ConnectedSpace P]
   have hWs₂ : W ∈ M.SourceFree K₂ᶜ :=
     M.sourceFree_congr hK₂c.isOpen_compl hW₂.symm ((M.SourceFree K₂ᶜ).smul_mem c hF₂s)
   have huniv : K₁ᶜ ∪ K₂ᶜ = univ := by
-    rw [← compl_inter, hdisj.inter_eq, compl_empty]
+    ext x
+    simp only [mem_union, mem_compl_iff, mem_univ, iff_true]
+    by_cases hx₁ : x ∈ K₁
+    · exact Or.inr (Set.disjoint_left.1 hdisj hx₁)
+    · exact Or.inl hx₁
   have hWs : W ∈ M.SourceFree univ := by
     rw [← huniv]
     exact M.sourceFree_union hK₁c.isOpen_compl hK₂c.isOpen_compl hWs₁ hWs₂

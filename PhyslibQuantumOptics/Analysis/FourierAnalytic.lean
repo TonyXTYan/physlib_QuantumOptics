@@ -327,7 +327,7 @@ lemma directionCone_nonempty {W : Set {u : ι → ℝ // sqNorm u = 1}} (hW : W.
 /-- Lifting an open patch on the Euclidean unit sphere gives an open cone in `ℝⁿ \ {0}`. -/
 theorem isOpen_directionCone {W : Set {u : ι → ℝ // sqNorm u = 1}} (hW : IsOpen W) :
     IsOpen (directionCone W) := by
-  obtain ⟨S, hS, rfl⟩ := (isOpen_induced_iff (f := Subtype.val)).1 hW
+  obtain ⟨S, hS, rfl⟩ := isOpen_induced_iff.1 hW
   have hEq : directionCone (Subtype.val ⁻¹' S) = {0}ᶜ ∩ direction ⁻¹' S := by
     ext k
     simp only [directionCone, mem_setOf_eq, mem_inter_iff, mem_compl_iff, mem_singleton_iff,
