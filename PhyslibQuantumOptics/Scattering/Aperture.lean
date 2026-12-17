@@ -134,11 +134,15 @@ theorem exterior_proportional_of_injective_analyser
 
 /-- The complex transverse subspace `k⊥ = {v ∈ ℂ^ι | ∑ i, k_i v_i = 0}` at direction `k ∈ ℝ^ι`. -/
 noncomputable def transverseSubspace {ι : Type*} [Fintype ι] (k : ι → ℝ) : Submodule ℂ (ι → ℂ) :=
-  LinearMap.ker (pairingCLM k).toLinearMap
+  LinearMap.ker
+    { toFun := fun v => ∑ i, (k i : ℂ) * v i
+      map_add' := fun u v => by simp [mul_add, Finset.sum_add_distrib]
+      map_smul' := fun c v => by
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun i _ => by ring }
 
 @[simp] lemma mem_transverseSubspace {ι : Type*} [Fintype ι] {k : ι → ℝ} {v : ι → ℂ} :
-    v ∈ transverseSubspace k ↔ ∑ i, (k i : ℂ) * v i = 0 := by
-  simp [transverseSubspace]
+    v ∈ transverseSubspace k ↔ ∑ i, (k i : ℂ) * v i = 0 := Iff.rfl
 
 /-- **Transverse far-field analyser theorem.** A common analyser that is injective on the
 transverse plane `k⊥` (e.g. a polarization-preserving optical system or 2-channel transverse
