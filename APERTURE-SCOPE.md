@@ -32,12 +32,16 @@ paper's exact geometry, or establish it for infinite substrates or waveguides.
 
 For positive-throughput outputs, equality in Cauchy–Schwarz gives a single
 complex constant and almost-everywhere proportionality. With a mask nonzero
-almost everywhere on an open patch, cancel there almost everywhere, then use
-continuity and full support of angular measure on the patch to get pointwise
-proportionality. The last bridge is a mathematical argument here, not a
-formalised detector model. For multiple frequencies or unresolved ancillary
-variables the hypotheses and the common proportionality must be checked on
-the accepted fibres; a one-frequency theorem is not automatically a broadband result.
+almost everywhere on an open patch (or an analyser injective on the transverse
+subspace `k⊥` almost everywhere on the patch), cancel almost everywhere, then
+use continuity of analytic functions and `IsOpenPosMeasure` to upgrade to
+pointwise proportionality (`eqOn_punctured_of_ae_eqOn_open`,
+`exterior_components_proportional_of_common_mask_ae`,
+`exterior_transverse_proportional_of_analyser_ae`). Connecting a concrete
+physical detector Hilbert space to those `L²` slices remains outside this
+module. For multiple frequencies or unresolved ancillary variables the
+hypotheses and the common proportionality must be checked on the accepted
+fibres; a one-frequency theorem is not automatically a broadband result.
 
 A rank-one polarizer, mode-selective collection, or a diffracting aperture
 not modeled by multiplication is not covered by that argument. Exact equality
