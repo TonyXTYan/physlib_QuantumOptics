@@ -28,8 +28,7 @@ namespace PhyslibQuantumOptics
 /-- **Identity theorem on `E \ {0}`, `dim E ≥ 2`.** If `f = c g` on a nonempty open subset of
 `E \ {0}` and both are real-analytic on `E \ {0}`, then `f = c g` on all of `E \ {0}`. -/
 theorem eqOn_punctured_of_eqOn_open {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F] [SMulCommClass ℝ ℂ F]
-    (hrank : 1 < Module.rank ℝ E)
+    [NormedAddCommGroup F] [NormedSpace ℂ F] (hrank : 1 < Module.rank ℝ E)
     {f g : E → F} (hf : AnalyticOnNhd ℝ f {0}ᶜ) (hg : AnalyticOnNhd ℝ g {0}ᶜ)
     {U : Set E} (hU : IsOpen U) (hUne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ) {c : ℂ}
     (hfg : EqOn f (c • g) U) : EqOn f (c • g) {0}ᶜ := by
@@ -44,8 +43,7 @@ open sets (`IsOpenPosMeasure`), and both `f` and `g` are real-analytic on `E \ {
 `f = c • g` pointwise on all of `E \ {0}`. -/
 theorem eqOn_punctured_of_ae_eqOn_open {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] {μ : MeasureTheory.Measure E} [μ.IsOpenPosMeasure]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F] [SMulCommClass ℝ ℂ F]
-    (hrank : 1 < Module.rank ℝ E)
+    [NormedAddCommGroup F] [NormedSpace ℂ F] (hrank : 1 < Module.rank ℝ E)
     {f g : E → F} (hf : AnalyticOnNhd ℝ f {0}ᶜ) (hg : AnalyticOnNhd ℝ g {0}ᶜ)
     {U : Set E} (hU : IsOpen U) (hUne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ) {c : ℂ}
     (hfg : f =ᵐ[μ.restrict U] c • g) : EqOn f (c • g) {0}ᶜ :=
