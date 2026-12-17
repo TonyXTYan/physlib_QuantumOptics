@@ -355,7 +355,8 @@ theorem farFieldExt_eqOn_of_eqOn_sphere_open (hn : 1 < Module.rank ℝ (ι → �
     (isOpen_directionCone hW) (directionCone_nonempty hWne) (directionCone_subset_compl_zero W) ?_
   intro k ⟨hk, hkW⟩
   change farFieldExt μ₁ f₁ φ₁ κ₁ k = c * farFieldExt μ₂ f₂ φ₂ κ₂ k
-  rw [← farFieldExt_direction hk, ← farFieldExt_direction hk]
+  rw [← farFieldExt_direction (μ := μ₁) (f := f₁) (φ := φ₁) (κ := κ₁) hk,
+    ← farFieldExt_direction (μ := μ₂) (f := f₂) (φ := φ₂) (κ := κ₂) hk]
   exact h ⟨direction k, sqNorm_direction hk⟩ hkW
 
 end PhyslibQuantumOptics

@@ -59,8 +59,7 @@ theorem one_lt_rank_euclideanSpace_three : 1 < Module.rank ℝ (EuclideanSpace �
 theorem one_lt_rank_pi {ι : Type*} [Fintype ι] (h : 1 < Fintype.card ι) :
     1 < Module.rank ℝ (ι → ℝ) := by
   apply Module.one_lt_rank_of_one_lt_finrank
-  have hfr : Module.finrank ℝ (ι → ℝ) = Fintype.card ι :=
-    (WithLp.linearEquiv 2 ℝ (ι → ℝ)).finrank_eq.symm.trans finrank_euclideanSpace
+  have hfr : Module.finrank ℝ (ι → ℝ) = Fintype.card ι := by simp
   rwa [hfr]
 
 /-- Coordinate space `Fin 3 → ℝ` qualifies (`dim = 3 > 1`). -/
