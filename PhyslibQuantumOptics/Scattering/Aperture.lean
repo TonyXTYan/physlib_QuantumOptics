@@ -133,20 +133,12 @@ theorem exterior_proportional_of_injective_analyser
   exact h x hx
 
 /-- The complex transverse subspace `k⊥ = {v ∈ ℂ^ι | ∑ i, k_i v_i = 0}` at direction `k ∈ ℝ^ι`. -/
-noncomputable def transverseSubspace {ι : Type*} [Fintype ι] (k : ι → ℝ) : Submodule ℂ (ι → ℂ) where
-  carrier := {v | ∑ i, (k i : ℂ) * v i = 0}
-  add_mem' {u v} hu hv := by
-    simp only [Set.mem_setOf_eq, Pi.add_apply, mul_add, Finset.sum_add_distrib] at hu hv ⊢
-    rw [hu, hv, add_zero]
-  zero_mem' := by simp
-  smul_mem' c {v} hv := by
-    simp only [Set.mem_setOf_eq, Pi.smul_apply, smul_eq_mul] at hv ⊢
-    calc
-      ∑ i, (k i : ℂ) * (c * v i) = c * ∑ i, (k i : ℂ) * v i := by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        ring
-      _ = 0 := by rw [hv, mul_zero]
+noncomputable def transverseSubspace {ι : Type*} [Fintype ι] (k : ι → ℝ) : Submodule ℂ (ι → ℂ) :=
+  LinearMap.ker (pairingCLM k).toLinearMap
+
+@[simp] lemma mem_transverseSubspace {ι : Type*} [Fintype ι] {k : ι → ℝ} {v : ι → ℂ} :
+    v ∈ transverseSubspace k ↔ ∑ i, (k i : ℂ) * v i = 0 := by
+  simp [transverseSubspace]
 
 /-- **Transverse far-field analyser theorem.** A common analyser that is injective on the
 transverse plane `k⊥` (e.g. a polarization-preserving optical system or 2-channel transverse
@@ -167,7 +159,7 @@ theorem exterior_transverse_proportional_of_analyser
 
 /-- Almost-everywhere version of `exterior_transverse_proportional_of_analyser`. -/
 theorem exterior_transverse_proportional_of_analyser_ae
-    {ι W : Type*} [Fintype ι] [MeasurableSpace (ι → ℝ)] {μ : Measure (ι → ℝ)}
+    {ι W : Type*} [Fintype ι] {μ : Measure (ι → ℝ)}
     [μ.IsOpenPosMeasure] [AddCommGroup W] [Module ℂ W]
     (hcard : 1 < Fintype.card ι) {F G : (ι → ℝ) → (ι → ℂ)}
     (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)

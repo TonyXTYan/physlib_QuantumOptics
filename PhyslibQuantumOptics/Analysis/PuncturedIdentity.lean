@@ -48,7 +48,7 @@ theorem eqOn_punctured_of_ae_eqOn_open {E F : Type*} [NormedAddCommGroup E] [Nor
     {U : Set E} (hU : IsOpen U) (hUne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ) {c : ℂ}
     (hfg : f =ᵐ[μ.restrict U] c • g) : EqOn f (c • g) {0}ᶜ :=
   eqOn_punctured_of_eqOn_open hrank hf hg hU hUne hU0
-    (μ.eqOn_open_of_ae_eq hfg hU (hf.continuousOn.mono hU0)
+    (Measure.eqOn_open_of_ae_eq hfg hU (hf.continuousOn.mono hU0)
       ((hg.const_smul (c := c)).continuousOn.mono hU0))
 
 /-- Physical space `ℝ³` qualifies (`dim = 3 > 1`). -/

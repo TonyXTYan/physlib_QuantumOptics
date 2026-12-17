@@ -330,13 +330,16 @@ theorem isOpen_directionCone {W : Set {u : ι → ℝ // sqNorm u = 1}} (hW : Is
   obtain ⟨S, hS, rfl⟩ := isOpen_induced_iff.1 hW
   have hEq : directionCone (Subtype.val ⁻¹' S) = {0}ᶜ ∩ direction ⁻¹' S := by
     ext k
-    simp only [directionCone, mem_setOf_eq, mem_inter_iff, mem_compl_iff, mem_singleton_iff,
-      mem_preimage]
-    exact ⟨fun ⟨hk, h⟩ => ⟨hk, h⟩, fun ⟨hk, h⟩ => ⟨hk, h⟩⟩
+    constructor
+    · rintro ⟨hk, h⟩
+      exact ⟨hk, h⟩
+    · rintro ⟨hk, h⟩
+      exact ⟨hk, h⟩
   rw [hEq, isOpen_iff_mem_nhds]
   intro k ⟨hk, hkS⟩
-  exact inter_mem (isOpen_compl_singleton.mem_nhds hk)
-    ((analyticAt_direction hk).continuousAt.preimage_mem_nhds (hS.mem_nhds hkS))
+  have hk' : k ≠ 0 := hk
+  exact inter_mem ((isOpen_compl_singleton (x := (0 : ι → ℝ))).mem_nhds hk)
+    ((analyticAt_direction hk').continuousAt.preimage_mem_nhds (hS.mem_nhds hkS))
 
 /-- **Sphere-patch aperture identity theorem for far fields of bounded sources** (`n ≥ 2`).
 If two far fields are proportional on a nonempty open patch `W` of the unit sphere, they are
