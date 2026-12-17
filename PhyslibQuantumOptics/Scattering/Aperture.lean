@@ -12,7 +12,11 @@ material interfaces. A bounded material system in a common homogeneous exterior 
 candidate for obtaining such a representation via equivalent sources. The same complex
 proportionality constant must work in every retained component; independent per-component
 phases are insufficient. A common angular mask need not be analytic; it only needs to be
-nonzero on the common open patch. Dropping an entire polarization is not covered.
+nonzero on the common open patch (pointwise or almost everywhere with respect to an
+`IsOpenPosMeasure`). For 3D transverse electromagnetic far fields represented in fixed
+Cartesian components (`ℂ³`), a polarization-preserving analyser only needs to be injective on
+the direction-dependent 2D transverse subspace `k⊥` (`transverseSubspace`), not on all of `ℂ³`.
+Dropping an entire transverse polarization is not covered.
 -/
 
 open Set MeasureTheory
@@ -42,8 +46,75 @@ theorem exterior_components_proportional_of_common_mask
     w i x * F i x = c * (w i x * G i x) := h i x hx
     _ = w i x * (c * G i x) := by ac_rfl
 
+/-- Almost-everywhere version of `exterior_components_proportional_of_common_mask` (e.g. from
+Cauchy–Schwarz equality in `L²` with respect to an `IsOpenPosMeasure`). -/
+theorem exterior_components_proportional_of_common_mask_ae
+    {E I : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure]
+    (hrank : 1 < Module.rank ℝ E) {F G : I → E → ℂ}
+    (hF : ∀ i, AnalyticOnNhd ℝ (F i) {0}ᶜ)
+    (hG : ∀ i, AnalyticOnNhd ℝ (G i) {0}ᶜ)
+    {U : Set E} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
+    {w : I → E → ℂ} (hw : ∀ i, ∀ᵐ x ∂μ.restrict U, w i x ≠ 0) {c : ℂ}
+    (h : ∀ i, ∀ᵐ x ∂μ.restrict U, w i x * F i x = c * (w i x * G i x)) :
+    ∀ i, EqOn (F i) (c • G i) {0}ᶜ := by
+  intro i
+  apply eqOn_punctured_of_ae_eqOn_open (μ := μ) hrank (hF i) (hG i) hU hne hU0
+  filter_upwards [hw i, h i] with x hwx hx
+  change F i x = c * G i x
+  apply mul_left_cancel₀ hwx
+  calc
+    w i x * F i x = c * (w i x * G i x) := hx
+    _ = w i x * (c * G i x) := by ac_rfl
+
+/-- A common angularly varying complex-linear analyser which is injective on a
+direction-dependent subspace `T x ≤ V` (for example the 2D transverse plane `x⊥ ⊂ ℂ³`) cannot
+make analytic exterior fields lying in `T` proportional on an open patch unless they already
+share that proportionality globally. It may mix polarization components and need not have
+analytic entries. -/
+theorem exterior_proportional_of_injective_analyser_on
+    {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [AddCommGroup W] [Module ℂ W]
+    (hrank : 1 < Module.rank ℝ E) {F G : E → V}
+    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    {U : Set E} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
+    {T : E → Submodule ℂ V}
+    (hFT : ∀ x ∈ U, F x ∈ T x) (hGT : ∀ x ∈ U, G x ∈ T x)
+    {M : E → V →ₗ[ℂ] W} (hM : ∀ x ∈ U, ∀ v ∈ T x, M x v = 0 → v = 0) {c : ℂ}
+    (h : ∀ x ∈ U, M x (F x) = c • M x (G x)) :
+    EqOn F (c • G) {0}ᶜ := by
+  apply eqOn_punctured_of_eqOn_open hrank hF hG hU hne hU0
+  intro x hx
+  change F x = c • G x
+  have hsub : F x - c • G x ∈ T x := (T x).sub_mem (hFT x hx) ((T x).smul_mem c (hGT x hx))
+  have hzero : M x (F x - c • G x) = 0 := by
+    rw [map_sub, map_smul, h x hx, sub_self]
+  exact sub_eq_zero.1 (hM x hx _ hsub hzero)
+
+/-- Almost-everywhere version of `exterior_proportional_of_injective_analyser_on` for an
+`IsOpenPosMeasure` `μ`. -/
+theorem exterior_proportional_of_injective_analyser_on_ae
+    {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [AddCommGroup W] [Module ℂ W]
+    (hrank : 1 < Module.rank ℝ E) {F G : E → V}
+    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    {U : Set E} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
+    {T : E → Submodule ℂ V}
+    (hFT : ∀ᵐ x ∂μ.restrict U, F x ∈ T x) (hGT : ∀ᵐ x ∂μ.restrict U, G x ∈ T x)
+    {M : E → V →ₗ[ℂ] W} (hM : ∀ᵐ x ∂μ.restrict U, ∀ v ∈ T x, M x v = 0 → v = 0) {c : ℂ}
+    (h : ∀ᵐ x ∂μ.restrict U, M x (F x) = c • M x (G x)) :
+    EqOn F (c • G) {0}ᶜ := by
+  apply eqOn_punctured_of_ae_eqOn_open (μ := μ) hrank hF hG hU hne hU0
+  filter_upwards [hFT, hGT, hM, h] with x hFx hGx hMx hx
+  change F x = c • G x
+  have hsub : F x - c • G x ∈ T x := (T x).sub_mem hFx ((T x).smul_mem c hGx)
+  have hzero : M x (F x - c • G x) = 0 := by
+    rw [map_sub, map_smul, hx, sub_self]
+  exact sub_eq_zero.1 (hMx _ hsub hzero)
+
 /-- The same conclusion for a common angularly varying complex-linear analyser
-which is injective on the represented polarization space on the open patch.
+which is injective on the entire ambient space `V` on the open patch.
 It may mix polarization components; it need not have analytic entries. -/
 theorem exterior_proportional_of_injective_analyser
     {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,6 +131,55 @@ theorem exterior_proportional_of_injective_analyser
   apply hM x hx
   rw [map_smul]
   exact h x hx
+
+/-- The complex transverse subspace `k⊥ = {v ∈ ℂ^ι | ∑ i, k_i v_i = 0}` at direction `k ∈ ℝ^ι`. -/
+noncomputable def transverseSubspace {ι : Type*} [Fintype ι] (k : ι → ℝ) : Submodule ℂ (ι → ℂ) where
+  carrier := {v | ∑ i, (k i : ℂ) * v i = 0}
+  add_mem' {u v} hu hv := by
+    simp only [Set.mem_setOf_eq, Pi.add_apply, mul_add, Finset.sum_add_distrib] at hu hv ⊢
+    rw [hu, hv, add_zero]
+  zero_mem' := by simp
+  smul_mem' c {v} hv := by
+    simp only [Set.mem_setOf_eq, Pi.smul_apply, smul_eq_mul] at hv ⊢
+    calc
+      ∑ i, (k i : ℂ) * (c * v i) = c * ∑ i, (k i : ℂ) * v i := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        ring
+      _ = 0 := by rw [hv, mul_zero]
+
+/-- **Transverse far-field analyser theorem.** A common analyser that is injective on the
+transverse plane `k⊥` (e.g. a polarization-preserving optical system or 2-channel transverse
+detector `ℂ³ → ℂ²`) cannot make distinct analytic transverse far fields proportional on an
+open patch. -/
+theorem exterior_transverse_proportional_of_analyser
+    {ι W : Type*} [Fintype ι] [AddCommGroup W] [Module ℂ W]
+    (hcard : 1 < Fintype.card ι) {F G : (ι → ℝ) → (ι → ℂ)}
+    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    {U : Set (ι → ℝ)} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
+    (hFt : ∀ x ∈ U, F x ∈ transverseSubspace x) (hGt : ∀ x ∈ U, G x ∈ transverseSubspace x)
+    {M : (ι → ℝ) → (ι → ℂ) →ₗ[ℂ] W}
+    (hM : ∀ x ∈ U, ∀ v ∈ transverseSubspace x, M x v = 0 → v = 0) {c : ℂ}
+    (h : ∀ x ∈ U, M x (F x) = c • M x (G x)) :
+    EqOn F (c • G) {0}ᶜ :=
+  exterior_proportional_of_injective_analyser_on (one_lt_rank_pi hcard) hF hG hU hne hU0
+    hFt hGt hM h
+
+/-- Almost-everywhere version of `exterior_transverse_proportional_of_analyser`. -/
+theorem exterior_transverse_proportional_of_analyser_ae
+    {ι W : Type*} [Fintype ι] [MeasurableSpace (ι → ℝ)] {μ : Measure (ι → ℝ)}
+    [μ.IsOpenPosMeasure] [AddCommGroup W] [Module ℂ W]
+    (hcard : 1 < Fintype.card ι) {F G : (ι → ℝ) → (ι → ℂ)}
+    (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
+    {U : Set (ι → ℝ)} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
+    (hFt : ∀ᵐ x ∂μ.restrict U, F x ∈ transverseSubspace x)
+    (hGt : ∀ᵐ x ∂μ.restrict U, G x ∈ transverseSubspace x)
+    {M : (ι → ℝ) → (ι → ℂ) →ₗ[ℂ] W}
+    (hM : ∀ᵐ x ∂μ.restrict U, ∀ v ∈ transverseSubspace x, M x v = 0 → v = 0) {c : ℂ}
+    (h : ∀ᵐ x ∂μ.restrict U, M x (F x) = c • M x (G x)) :
+    EqOn F (c • G) {0}ᶜ :=
+  exterior_proportional_of_injective_analyser_on_ae (μ := μ) (one_lt_rank_pi hcard) hF hG hU hne
+    hU0 hFt hGt hM h
 
 /-- A Cartesian component of the outgoing unit direction, regarded as complex,
 is real-analytic off the origin. Products and finite sums of these coordinates give
