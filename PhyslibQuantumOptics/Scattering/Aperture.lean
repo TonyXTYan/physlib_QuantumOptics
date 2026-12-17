@@ -74,7 +74,8 @@ share that proportionality globally. It may mix polarization components and need
 analytic entries. -/
 theorem exterior_proportional_of_injective_analyser_on
     {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [AddCommGroup W] [Module ℂ W]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V] [SMulCommClass ℝ ℂ V]
+    [AddCommGroup W] [Module ℂ W]
     (hrank : 1 < Module.rank ℝ E) {F G : E → V}
     (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
     {U : Set E} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
@@ -96,7 +97,8 @@ theorem exterior_proportional_of_injective_analyser_on
 theorem exterior_proportional_of_injective_analyser_on_ae
     {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] {μ : Measure E} [μ.IsOpenPosMeasure]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [AddCommGroup W] [Module ℂ W]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V] [SMulCommClass ℝ ℂ V]
+    [AddCommGroup W] [Module ℂ W]
     (hrank : 1 < Module.rank ℝ E) {F G : E → V}
     (hF : AnalyticOnNhd ℝ F {0}ᶜ) (hG : AnalyticOnNhd ℝ G {0}ᶜ)
     {U : Set E} (hU : IsOpen U) (hne : U.Nonempty) (hU0 : U ⊆ {0}ᶜ)
