@@ -4,3 +4,10 @@ import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
 import PhyslibQuantumOptics.LinearOptics.BeamSplitter
 import PhyslibQuantumOptics.LinearOptics.InducedCoherence
 import PhyslibQuantumOptics.LinearOptics.HongOuMandel
+import PhyslibQuantumOptics.FrequencyComb.Comb
+import PhyslibQuantumOptics.FrequencyComb.BeatNote
+import PhyslibQuantumOptics.FrequencyComb.Lines
+import PhyslibQuantumOptics.FrequencyComb.Poisson
+import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
+import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
+import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
