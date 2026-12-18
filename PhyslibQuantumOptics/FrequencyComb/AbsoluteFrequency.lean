@@ -15,7 +15,9 @@ import Mathlib.Algebra.Order.Round
   `f_cw - fₙ` and the mode number `n`.
 * A coarse measurement (e.g. a wavemeter) reads `w` with `|w - f_cw| < f_rep / 2`. The sign of
   `f_cw - fₙ` is taken as known (e.g. from the direction the beat moves when `f_rep` is tuned);
-  it enters as the sign `σ ∈ {1, -1}`.
+  it enters as the sign `σ ∈ {1, -1}`. The comb and signed beat inputs are exact in this model;
+  the wavemeter bound is not a composite measurement uncertainty. In particular, an error in
+  `f_rep` moves the predicted optical line by `n` times that error.
 
 ## Results
 

@@ -11,3 +11,4 @@ import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
 import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
+import PhyslibQuantumOptics.FrequencyComb.Detection

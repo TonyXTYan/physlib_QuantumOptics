@@ -30,7 +30,7 @@ import Mathlib.Algebra.Order.Round
   `|a|² + |b|² + 2 |a| |b| cos(2π (f₂ - f₁) t + arg b - arg a)`: a beat at `f₂ - f₁`.
 * `f2f_beat` : for any pulse train `E` and arms `A` (charge 1), `B` (charge 2), the cross term
   `conj (A E) · B E` is a pulse train with the *same* phase step `Δφ`, while `|A E|²` and
-  `|B E|²` are `T`-periodic. So every beat between the arms sits at `f_ceo` modulo `f_rep`, and
+  `|B E|²` are `T`-periodic. So every candidate beat frequency between the arms sits at `f_ceo` modulo `f_rep`, and
   the self terms sit at multiples of `f_rep`.
 * `combLine_two_sub_combLine` / `conj_combField_mul_combField` : the explicit comb version: the
   doubled comb (offset `2 f_ceo`) beats against the fundamental comb at
@@ -38,13 +38,14 @@ import Mathlib.Algebra.Order.Round
   exactly `f_ceo`.
 * `norm_beatAmplitude_le` : the `f_ceo` beat amplitude `C₀ = ∑ₖ conj aₖ bₖ` obeys
   `|C₀| ≤ √(∑ |aₖ|²) √(∑ |bₖ|²) = √(P₁ P₂)` (Cauchy–Schwarz).
-* `exists_abs_combLine_le` : some beat `|j f_rep + f_ceo|` lies in `[0, f_rep / 2]`.
+* `exists_abs_combLine_le` : some candidate frequency `|j f_rep + f_ceo|` lies in `[0, f_rep / 2]`.
+  This does not require a nonzero coefficient there; matched, nonzero teeth can cancel.
 * `abs_combLine_neg` / `range_abs_combLine_neg` : `f_ceo` and `-f_ceo` give the same set of RF
-  beat frequencies, so the RF spectrum alone does not fix the sign of `f_ceo`.
+  candidate beat frequencies. This identity concerns frequency locations, not amplitudes.
 
-Not formalised: the Fourier-series step from "pulse train with phase step `Δφ`" to "lines at
-`f_ceo + j f_rep`" for a general (non-finite) pulse train, and the amplitudes of the lines
-(Poisson summation). The finite comb results above do not need it.
+See `Lines.lean` for the Fourier-series step under its summability hypothesis and `Poisson.lean`
+for line amplitudes under its decay and summability hypotheses. The finite comb results above do
+not need either statement.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
@@ -152,7 +153,7 @@ theorem norm_beatAmplitude_le (s : Finset ℤ) (a b : ℤ → ℂ) :
     _ ≤ √(∑ k ∈ s, ‖a k‖ ^ 2) * √(∑ k ∈ s, ‖b k‖ ^ 2) := Real.sum_mul_le_sqrt_mul_sqrt _ _ _
     _ = _ := by simp [Complex.normSq_eq_norm_sq]
 
-/-- Some beat lies in `[0, frep / 2]`: `|j frep + fceo| ≤ frep / 2` for `j = -round (fceo/frep)`. -/
+/-- A candidate frequency lies in `[0, frep / 2]`: `|j frep + fceo| ≤ frep / 2` for `j = -round (fceo/frep)`. -/
 theorem exists_abs_combLine_le (frep fceo : ℝ) (hf : 0 < frep) :
     ∃ j : ℤ, |combLine frep fceo j| ≤ frep / 2 := by
   refine ⟨-round (fceo / frep), ?_⟩
@@ -166,7 +167,7 @@ theorem exists_abs_combLine_le (frep fceo : ℝ) (hf : 0 < frep) :
         mul_le_mul_of_nonneg_left (abs_sub_round _) hf.le
     _ = frep / 2 := by ring
 
-/-- The sign of `fceo` is not seen in the RF spectrum: `|j frep + fceo| = |(-j) frep - fceo|`. -/
+/-- Reflection preserves candidate RF frequency magnitudes: `|j frep + fceo| = |(-j) frep - fceo|`. -/
 theorem abs_combLine_neg (frep fceo : ℝ) (j : ℤ) :
     |combLine frep (-fceo) (-j)| = |combLine frep fceo j| := by
   rw [← abs_neg]
@@ -175,7 +176,7 @@ theorem abs_combLine_neg (frep fceo : ℝ) (j : ℤ) :
   push_cast
   ring
 
-/-- `fceo` and `-fceo` give the same set of beat frequencies `|j frep ± fceo|`. -/
+/-- `fceo` and `-fceo` give the same set of candidate beat frequencies `|j frep ± fceo|`. -/
 theorem range_abs_combLine_neg (frep fceo : ℝ) :
     Set.range (fun j => |combLine frep (-fceo) j|) = Set.range (fun j => |combLine frep fceo j|) := by
   ext f
