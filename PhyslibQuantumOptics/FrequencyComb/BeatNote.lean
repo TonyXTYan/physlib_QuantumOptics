@@ -148,7 +148,7 @@ theorem norm_beatAmplitude_le (s : Finset ℤ) (a b : ℤ → ℂ) :
     ‖beatAmplitude s a b‖ ≤
       √(∑ k ∈ s, Complex.normSq (a k)) * √(∑ k ∈ s, Complex.normSq (b k)) := by
   calc ‖beatAmplitude s a b‖ ≤ ∑ k ∈ s, ‖conj (a k) * b k‖ := norm_sum_le _ _
-    _ = ∑ k ∈ s, ‖a k‖ * ‖b k‖ := by simp [norm_mul]
+    _ = ∑ k ∈ s, ‖a k‖ * ‖b k‖ := by simp
     _ ≤ √(∑ k ∈ s, ‖a k‖ ^ 2) * √(∑ k ∈ s, ‖b k‖ ^ 2) := Real.sum_mul_le_sqrt_mul_sqrt _ _ _
     _ = _ := by simp [Complex.normSq_eq_norm_sq]
 
@@ -181,9 +181,7 @@ theorem range_abs_combLine_neg (frep fceo : ℝ) :
   ext f
   constructor
   · rintro ⟨j, rfl⟩
-    refine ⟨-j, ?_⟩
-    simp only
-    rw [← abs_combLine_neg, neg_neg, neg_neg]
+    exact ⟨-j, by simpa using abs_combLine_neg frep (-fceo) j⟩
   · rintro ⟨j, rfl⟩
     exact ⟨-j, abs_combLine_neg frep fceo j⟩
 

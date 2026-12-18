@@ -129,6 +129,7 @@ lemma sum {ι : Type*} (s : Finset ι) {G : ι → ℝ → ℂ} (h : ∀ i ∈ s
 /-- Phase steps add under (pointwise) products. -/
 lemma mul (hE : QuasiPeriodic E T Δφ) (hF : QuasiPeriodic F T Δψ) :
     QuasiPeriodic (fun t => E t * F t) T (Δφ + Δψ) := fun t => by
+  dsimp only
   rw [hE t, hF t]
   push_cast
   rw [add_mul, Complex.exp_add]
@@ -136,6 +137,7 @@ lemma mul (hE : QuasiPeriodic E T Δφ) (hF : QuasiPeriodic F T Δψ) :
 
 /-- Conjugation reverses the phase step. -/
 lemma conjugate (hE : QuasiPeriodic E T Δφ) : QuasiPeriodic (fun t => conj (E t)) T (-Δφ) := fun t => by
+  dsimp only
   rw [hE t, map_mul, ← Complex.exp_conj]
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast
@@ -233,12 +235,10 @@ lemma normSq : PhaseCovariant (fun h t => (Complex.normSq (h t) : ℂ)) 0 where
 lemma comp (hS : PhaseCovariant S p) (hR : PhaseCovariant R q) :
     PhaseCovariant (fun h => R (S h)) (q * p) where
   shift h τ t := by
-    simp only
     rw [← hR.shift]
     congr 1
     exact funext fun t => hS.shift h τ t
   phase h θ t := by
-    simp only
     rw [hS.phase_funext, hR.phase]
     congr 3
     push_cast
