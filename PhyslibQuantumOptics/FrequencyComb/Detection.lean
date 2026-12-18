@@ -50,7 +50,7 @@ theorem crossRFCoeff_at_ceo {frep fceo : ℝ} (hf : frep ≠ 0)
   rw [beatAmplitude, hu, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro j _
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq']
+  simp [Finset.sum_ite_eq']
 
 /-- A signed coefficient of the physical real interference term `2 Re Z`.
 The second contribution is required because the detector current is real. -/
@@ -94,7 +94,7 @@ private theorem rep_harmonic_ne_of_between_zero {frep ν : ℝ} (hν : 0 < ν)
 /-- Same-arm intensity coefficient, grouping differences of the teeth of one field.
 Its frequencies lie on the repetition lattice, independent of the arm's offset. -/
 def selfRFCoeff (frep : ℝ) (s : Finset ℤ) (a : ℤ → ℂ) (ν : ℝ) : ℂ :=
-  crossRFCoeff frep 0 s s a ν
+  crossRFCoeff frep 0 s s a a ν
 
 /-- Signed RF coefficient of the full ideal square-law signal, including self terms. -/
 def detectorRFCoeff (frep fceo : ℝ) (s u : Finset ℤ) (a b : ℤ → ℂ) (ν : ℝ) : ℂ :=
