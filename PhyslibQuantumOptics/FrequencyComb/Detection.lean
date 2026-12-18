@@ -77,6 +77,56 @@ theorem interferenceRFCoeff_at_ceo_ne_zero {frep fceo : ℝ} (hf : frep ≠ 0)
     interferenceRFCoeff frep fceo s u a b fceo ≠ 0 := by
   rwa [interferenceRFCoeff_at_ceo hf hAlias]
 
+/-- No repetition harmonic equals a frequency strictly between adjacent harmonics. -/
+private theorem rep_harmonic_ne_of_between_zero {frep ν : ℝ} (hν : 0 < ν)
+    (hlt : ν < frep) (m : ℤ) : (m : ℝ) * frep ≠ ν := by
+  have hr : 0 ≤ frep := by linarith
+  intro he
+  by_cases hm : m ≤ 0
+  · have hm' : (m : ℝ) ≤ 0 := by exact_mod_cast hm
+    have hprod := mul_nonpos_of_nonpos_of_nonneg hm' hr
+    linarith
+  · have hm' : (1 : ℤ) ≤ m := by omega
+    have hm'' : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm'
+    have hprod := mul_le_mul_of_nonneg_right hm'' hr
+    linarith
+
+/-- Same-arm intensity coefficient, grouping differences of the teeth of one field.
+Its frequencies lie on the repetition lattice, independent of the arm's offset. -/
+def selfRFCoeff (frep : ℝ) (s : Finset ℤ) (a : ℤ → ℂ) (ν : ℝ) : ℂ :=
+  crossRFCoeff frep 0 s s a ν
+
+/-- Signed RF coefficient of the full ideal square-law signal, including self terms. -/
+def detectorRFCoeff (frep fceo : ℝ) (s u : Finset ℤ) (a b : ℤ → ℂ) (ν : ℝ) : ℂ :=
+  selfRFCoeff frep s a ν + selfRFCoeff frep u b ν +
+    interferenceRFCoeff frep fceo s u a b ν
+
+/-- In the open first half-band the CEO is isolated from both self terms and
+the reflected cross family, so the full coefficient equals the matched-line sum. -/
+theorem detectorRFCoeff_at_ceo {frep fceo : ℝ} (hpos : 0 < fceo)
+    (hhalf : 2 * fceo < frep) (s u : Finset ℤ) (a b : ℤ → ℂ) :
+    detectorRFCoeff frep fceo s u a b fceo = beatAmplitude (s ∩ u) a b := by
+  have hfrep : frep ≠ 0 := by linarith
+  have hSelf (m : ℤ) : combLine frep 0 m ≠ fceo := by
+    simpa [combLine] using rep_harmonic_ne_of_between_zero hpos (by linarith) m
+  have hAlias (m : ℤ) : combLine frep fceo m ≠ -fceo := by
+    intro he
+    apply rep_harmonic_ne_of_between_zero (show 0 < 2 * fceo by linarith) hhalf (-m)
+    simp only [combLine] at he
+    push_cast
+    linarith
+  have hzero (v : Finset ℤ) (c : ℤ → ℂ) : selfRFCoeff frep v c fceo = 0 := by
+    simp [selfRFCoeff, crossRFCoeff, hSelf]
+  rw [detectorRFCoeff, hzero s a, hzero u b, zero_add, zero_add,
+    interferenceRFCoeff_at_ceo hfrep hAlias]
+
+/-- In the isolated first half-band, an ideal CEO line survives if and only
+if the coherent sum over the common teeth is nonzero. -/
+theorem detectorRFCoeff_at_ceo_ne_zero_iff {frep fceo : ℝ} (hpos : 0 < fceo)
+    (hhalf : 2 * fceo < frep) (s u : Finset ℤ) (a b : ℤ → ℂ) :
+    detectorRFCoeff frep fceo s u a b fceo ≠ 0 ↔ beatAmplitude (s ∩ u) a b ≠ 0 := by
+  rw [detectorRFCoeff_at_ceo hpos hhalf]
+
 /-- Two overlapping tooth pairs with opposite amplitudes cancel at CEO,
 even though neither pair has zero amplitude. -/
 theorem beatAmplitude_two_tooth_cancel :
