@@ -19,9 +19,9 @@ import Mathlib.Algebra.Order.Round
 * **f-2f interferometer.** One pulse train `E` (period `T = 1/f_rep`, phase step `Δφ`) feeds two
   arms. Arm 1 (e.g. supercontinuum generation, then linear filters and delays) is a map of phase
   charge `1`; arm 2 (doubling of the long-wavelength part, then linear optics) has phase charge
-  `2`. **That arm 1 has charge `1` is the one physical hypothesis** behind `f_beat = f_ceo`: it
-  says supercontinuum generation is deterministic and time-invariant and keeps `f_rep` and
-  `f_ceo`. It enters as the explicit hypothesis `hA : PhaseCovariant A 1`.
+  `2`. Arm 1 having charge `1` is an explicit model assumption (`hA : PhaseCovariant A 1`),
+  not a result derived from a supercontinuum model. It encodes time invariance and covariance
+  under a global phase, preserving `f_rep` and `f_ceo` for this input.
 
 ## Results
 
