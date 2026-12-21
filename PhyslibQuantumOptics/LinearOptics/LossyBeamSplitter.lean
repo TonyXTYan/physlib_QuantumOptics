@@ -167,7 +167,7 @@ theorem abs_hom_visibility_lossy_le (L : LossyBeamSplitter) (φ₀ φ₁ : Eucli
     (hP : 0 < normSq L.a + normSq L.b) :
     |-2 * (conj L.a * L.b).re / (normSq L.a + normSq L.b) * ‖inner ℂ φ₀ φ₁‖ ^ 2| ≤
       ‖inner ℂ φ₀ φ₁‖ ^ 2 := by
-  rw [abs_mul, abs_of_nonneg (sq_nonneg _), abs_div, abs_of_pos hP, abs_mul]
+  rw [abs_mul, abs_of_nonneg (sq_nonneg ‖inner ℂ φ₀ φ₁‖), abs_div, abs_of_pos hP, abs_mul]
   refine mul_le_of_le_one_left (sq_nonneg _) ?_
   rw [div_le_one hP, abs_neg, abs_two]
   exact two_abs_re_conj_mul_le _ _
@@ -209,18 +209,15 @@ theorem isContraction_symmetric_iff (t r : ℂ) :
     simp [symmetricMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   constructor
   · intro h
+    have h4 : normSq ((1 : ℂ) + 1) = 4 := by norm_num [Complex.normSq_apply]
     have h1 := h ![1, 1]
     have h2 := h ![1, -1]
     rw [hmv, symmetric_normSq] at h1 h2
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h1 h2
-    norm_num [Complex.normSq_apply] at h1 h2
-    have e1 : normSq (t + r) ≤ 1 := by
-      have : normSq ((1 : ℂ) + 1) = 4 := by norm_num [Complex.normSq_apply]
-      simp only [Complex.normSq_apply] at this ⊢
-      nlinarith [h1]
-    have e2 : normSq (t - r) ≤ 1 := by
-      simp only [Complex.normSq_apply] at ⊢
-      nlinarith [h2]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      sub_self, add_neg_cancel, sub_neg_eq_add, Complex.normSq_zero, Complex.normSq_neg,
+      Complex.normSq_one, h4] at h1 h2
+    have e1 : normSq (t + r) ≤ 1 := by linarith
+    have e2 : normSq (t - r) ≤ 1 := by linarith
     rw [Complex.normSq_eq_norm_sq] at e1 e2
     exact ⟨by nlinarith [norm_nonneg (t + r)], by nlinarith [norm_nonneg (t - r)]⟩
   · rintro ⟨h1, h2⟩ v

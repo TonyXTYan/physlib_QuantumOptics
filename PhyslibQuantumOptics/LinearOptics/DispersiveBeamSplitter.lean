@@ -70,7 +70,7 @@ theorem coincProb_dispersive (B : ι → BeamSplitter) (Φ : ι → ι → ℂ) 
     calc conj ((B x).e 0 0 * (B y).e 1 1) * ((B x).e 0 1 * (B y).e 1 0)
         = (conj ((B x).e 0 0) * (B x).e 0 1) * (conj ((B y).e 1 1) * (B y).e 1 0) := by
           rw [map_mul]; ring
-      _ = _ := by rw [h, BeamSplitter.crossAmp]; ring
+      _ = _ := by rw [h]; simp only [BeamSplitter.crossAmp]; ring
   have hT : ∀ x y, normSq (transAmp (dispMatrix B) x y) = (B x).T * (B y).T := by
     intro x y
     change normSq ((B x).e 0 0 * (B y).e 1 1) = _

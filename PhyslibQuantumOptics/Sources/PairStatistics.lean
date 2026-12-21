@@ -165,7 +165,7 @@ theorem heraldProb_eq {η : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (h0 : 0 ≤
   have hd : 1 - (1 - η) * q ≠ 0 := by linarith
   convert this using 1
   · funext n; simp only [pairProb, thresholdClick, mul_pow]; ring
-  · rw [eq_sub_iff_add_eq, ← div_eq_mul_inv, div_add_div_same, div_eq_one_iff_eq hd]; ring
+  · rw [eq_sub_iff_add_eq, ← div_eq_mul_inv, ← add_div, div_eq_one_iff_eq hd]; ring
 
 /-- **Multi-pair fraction given a herald click** (efficiency `η > 0`): the probability that more
 than one pair was emitted is `q (2 - η - (1 - η) q)`. Here `P(click, n = 1) = (1 - q) q η`. -/

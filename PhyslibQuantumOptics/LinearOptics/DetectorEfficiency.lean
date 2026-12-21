@@ -151,8 +151,8 @@ theorem hom_visibility_filtered (B : BeamSplitter) (e : ι → ℝ) (φ₀ φ₁
         (twoPhotonOut B (inputState fun x y => φ₀ x * φ₁ y)))) /
         ((B.T ^ 2 + B.R ^ 2) * (‖ψ₀‖ ^ 2 * ‖ψ₁‖ ^ 2)) =
       2 * B.R * B.T / (B.T ^ 2 + B.R ^ 2) * ‖overlap ψ₀ ψ₁‖ ^ 2 := by
-  rw [coincProb_hom_filtered B e φ₀ φ₁ ψ₀ ψ₁ hψ₀ hψ₁, overlap, norm_div, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  rw [coincProb_hom_filtered B e φ₀ φ₁ ψ₀ ψ₁ hψ₀ hψ₁, overlap, norm_div, norm_mul,
+    Complex.norm_real, Complex.norm_real, norm_norm, norm_norm]
   have := B.T_sq_add_R_sq_pos
   have n₀ : ‖ψ₀‖ ≠ 0 := norm_ne_zero_iff.2 h₀
   have n₁ : ‖ψ₁‖ ≠ 0 := norm_ne_zero_iff.2 h₁
@@ -205,7 +205,6 @@ theorem visibility_balanced_general (α β : ℂ) (φ₀ φ₁ : H) (hαβ : ‖
       1 / 2 * ‖α‖ ^ 2 * (‖φ₀‖ ^ 2 + ‖φ₁‖ ^ 2) by ring, h]
     simp
   · field_simp
-    ring
 
 /-- **ZWM with a filter `F` in front of the detector** (50:50, `|α| = |β|`):
 `V = 2|⟪Fφ₀, Fφ₁⟫| / (‖Fφ₀‖² + ‖Fφ₁‖²)`. -/
@@ -229,29 +228,16 @@ theorem visibility_efficiency (B : BeamSplitter) (α β : ℂ) (φ₀ φ₁ : H)
     have := detProb_filtered B (c • LinearMap.id) α β φ₀ φ₁ θ
     simp only [LinearMap.smul_apply, LinearMap.id_apply, norm_smul, mul_pow, hc] at this
     rw [← this]; rfl
-  rw [hfun, visibility_eq, visibility_eq, zwmOffset, zwmOffset, zwmAmp, zwmAmp]
-  simp only [norm_smul, mul_pow, hc, inner_smul_left, inner_smul_right, norm_mul,
-    Complex.norm_conj, Complex.norm_ofNat]
-  rw [show ‖c‖ = Real.sqrt η by rw [Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg (Real.sqrt_nonneg _)]]
-  have hs : Real.sqrt η * Real.sqrt η = η := Real.mul_self_sqrt hη.le
-  rcases eq_or_ne (normSq (B.e 0 0) * normSq α * ‖φ₀‖ ^ 2 + normSq (B.e 0 1) * normSq β * ‖φ₁‖ ^ 2)
-    0 with h | h
-  · rw [show normSq (B.e 0 0) * normSq α * (η * ‖φ₀‖ ^ 2) +
-        normSq (B.e 0 1) * normSq β * (η * ‖φ₁‖ ^ 2) =
-      η * (normSq (B.e 0 0) * normSq α * ‖φ₀‖ ^ 2 + normSq (B.e 0 1) * normSq β * ‖φ₁‖ ^ 2) by
-        ring, h]
-    simp
-  · rw [show 2 * (‖conj (B.e 0 0 * α) * (B.e 0 1 * β)‖ *
-          (Real.sqrt η * (Real.sqrt η * ‖⟪φ₀, φ₁⟫‖))) =
-        η * (2 * (‖conj (B.e 0 0 * α) * (B.e 0 1 * β)‖ * ‖⟪φ₀, φ₁⟫‖)) by
-        rw [← hs]; ring,
-      show normSq (B.e 0 0) * normSq α * (η * ‖φ₀‖ ^ 2) +
-        normSq (B.e 0 1) * normSq β * (η * ‖φ₁‖ ^ 2) =
-      η * (normSq (B.e 0 0) * normSq α * ‖φ₀‖ ^ 2 + normSq (B.e 0 1) * normSq β * ‖φ₁‖ ^ 2) by
-        ring]
-    rw [mul_div_mul_left _ _ hη.ne']
-    simp only [norm_mul]
+  have hconj : conj c = c := Complex.conj_ofReal _
+  have hcc : c * c = (η : ℂ) := by
+    simp only [c]; rw [← Complex.ofReal_mul, Real.mul_self_sqrt hη.le]
+  have hz : zwmAmp B α β (c • φ₀) (c • φ₁) = (η : ℂ) * zwmAmp B α β φ₀ φ₁ := by
+    simp only [zwmAmp, inner_smul_left, inner_smul_right, hconj]
+    rw [← hcc]; ring
+  have hA : zwmOffset B α β (c • φ₀) (c • φ₁) = η * zwmOffset B α β φ₀ φ₁ := by
+    simp only [zwmOffset, norm_smul, mul_pow, hc]; ring
+  rw [hfun, visibility_eq, visibility_eq, hz, hA, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos hη, mul_div_mul_left _ _ hη.ne']
 
 end ZWM
 
