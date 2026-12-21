@@ -166,11 +166,9 @@ theorem norm_swapInner_le (Φ : ι → ι → ℂ) : ‖swapInner Φ‖ ≤ norm
     _ ≤ ∑ x, ∑ y, (normSq (Φ x y) + normSq (Φ y x)) / 2 :=
         Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => h x y
     _ = normSqAmp Φ := by
-        simp only [Finset.sum_div, Finset.sum_add_distrib, normSqAmp]
-        rw [Finset.sum_comm (f := fun x y => normSq (Φ y x) / 2)]
-        simp only [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-        ring
+        have hc : ∑ x, ∑ y, normSq (Φ y x) = ∑ x, ∑ y, normSq (Φ x y) := Finset.sum_comm
+        simp only [add_div, Finset.sum_add_distrib, ← Finset.sum_div, normSqAmp]
+        rw [hc]; ring
 
 theorem re_swapInner_le (Φ : ι → ι → ℂ) : (swapInner Φ).re ≤ normSqAmp Φ :=
   (re_le_norm _).trans (norm_swapInner_le Φ)

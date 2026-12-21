@@ -65,19 +65,22 @@ variable {κ : Type*} [Fintype κ]
 
 theorem trace_ensembleDensity (w : κ → ℝ) (Φ : κ → ι → ι → ℂ) :
     (ensembleDensity w Φ).trace = ∑ k, ((w k * normSqAmp (Φ k) : ℝ) : ℂ) := by
-  simp only [Matrix.trace, Matrix.diag, ensembleDensity, Fintype.sum_prod_type, normSqAmp,
-    Complex.ofReal_mul, Complex.ofReal_sum, Complex.mul_conj, Finset.mul_sum]
-  rw [Finset.sum_comm]
+  simp only [Matrix.trace, Matrix.diag, ensembleDensity, Fintype.sum_prod_type]
+  rw [show (∑ x, ∑ y, ∑ k, (w k : ℂ) * (Φ k x y * conj (Φ k x y))) =
+      ∑ k, ∑ x, ∑ y, (w k : ℂ) * (Φ k x y * conj (Φ k x y)) from
+    (Finset.sum_congr rfl fun x _ => Finset.sum_comm).trans Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_comm]
+  simp only [normSqAmp, Complex.ofReal_mul, Complex.ofReal_sum, Complex.mul_conj, Finset.mul_sum]
 
 theorem swapTrace_ensembleDensity (w : κ → ℝ) (Φ : κ → ι → ι → ℂ) :
     swapTrace (ensembleDensity w Φ) = ∑ k, (w k : ℂ) * swapInner (Φ k) := by
-  simp only [swapTrace, ensembleDensity, swapInner, Finset.mul_sum]
-  rw [Finset.sum_comm]
+  simp only [swapTrace, ensembleDensity, swapInner]
+  rw [show (∑ x, ∑ y, ∑ k, (w k : ℂ) * (Φ k y x * conj (Φ k x y))) =
+      ∑ k, ∑ x, ∑ y, (w k : ℂ) * (Φ k y x * conj (Φ k x y)) from
+    (Finset.sum_congr rfl fun x _ => Finset.sum_comm).trans Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun x _ => ?_
+  simp only [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   ring
 
 /-- Coincidence probability of a mixed biphoton `ρ` (justified by `ensemble_coincProb`). -/

@@ -165,7 +165,7 @@ theorem heraldProb_eq {η : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (h0 : 0 ≤
   have hd : 1 - (1 - η) * q ≠ 0 := by linarith
   convert this using 1
   · funext n; simp only [pairProb, thresholdClick, mul_pow]; ring
-  · field_simp; ring
+  · rw [eq_sub_iff_add_eq, ← div_eq_mul_inv, div_add_div_same, div_eq_one_iff_eq hd]; ring
 
 /-- **Multi-pair fraction given a herald click** (efficiency `η > 0`): the probability that more
 than one pair was emitted is `q (2 - η - (1 - η) q)`. Here `P(click, n = 1) = (1 - q) q η`. -/
@@ -218,15 +218,13 @@ theorem factorialMoment_sum_indep (n : κ → Ω → ℝ) (hL2 : ∀ k, MemLp (n
   have hexp : (fun ω => (∑ k, n k ω) * ((∑ k, n k ω) - 1)) =
       fun ω => (∑ j, ∑ k, n j ω * n k ω) - ∑ k, n k ω := by
     funext ω; rw [mul_sub, mul_one, Finset.sum_mul_sum]
-  rw [hexp, integral_sub (integrable_finset_sum _ fun j _ =>
-      integrable_finset_sum _ fun k _ => hint2 j k) (integrable_finset_sum _ fun k _ => hint k),
-    integral_finsetSum _ fun j _ => integrable_finset_sum _ fun k _ => hint2 j k,
+  rw [hexp, integral_sub (integrable_finsetSum _ fun j _ =>
+      integrable_finsetSum _ fun k _ => hint2 j k) (integrable_finsetSum _ fun k _ => hint k),
+    integral_finsetSum _ fun j _ => integrable_finsetSum _ fun k _ => hint2 j k,
     integral_finsetSum _ fun k _ => hint k]
   simp_rw [integral_finsetSum _ fun k _ => hint2 _ k, hpair]
-  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  rw [← Finset.sum_mul_sum]
-  simp only [μ]
-  rw [sq]
+  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+    ← Finset.sum_mul_sum, μ]
   ring
 
 /-- **`g⁽²⁾` of a sum of independent thermal modes**: `1 + ∑ μ_k² / (∑ μ_k)²`. -/
@@ -258,7 +256,6 @@ theorem g2_schmidt {d₁ d₂ : Type*} [Fintype d₁] [Fintype d₂] [DecidableE
   rw [g2_sum_indep n hL2 hind hth hμ0, hsum, effectiveSchmidtNumber_eq ψ D, one_div_one_div]
   simp only [hμ, mul_pow, ← pow_mul, ← Finset.mul_sum]
   field_simp
-  norm_num
 
 end MultiMode
 
