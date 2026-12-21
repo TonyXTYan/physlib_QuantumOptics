@@ -74,7 +74,7 @@ theorem coincProb_detFilter_le (η : Fin 2 × ι → ℝ) (hη : ∀ a, 0 ≤ η
   have h : ∀ a b, normSq (detFilter η Ψ a b) ≤ normSq (Ψ a b) := by
     intro a b
     rw [normSq_detFilter η hη]
-    have : η a * η b ≤ 1 := mul_le_one₀ (hη1 a) (hη b) (hη1 b)
+    have : η a * η b ≤ 1 := by nlinarith [hη a, hη b, hη1 a, hη1 b]
     nlinarith [Complex.normSq_nonneg (Ψ a b), mul_nonneg (hη a) (hη b)]
   unfold coincProb
   exact Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => add_le_add (h _ _) (h _ _)
@@ -168,7 +168,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 /-- A linear filter in front of the detector moves onto the port amplitudes. -/
 theorem BeamSplitter.output_map (B : BeamSplitter) (F : H →ₗ[ℂ] H) (ψ : Fin 2 → H) (q : Fin 2) :
     F (B.output ψ q) = B.output (fun p => F (ψ p)) q := by
-  simp [BeamSplitter.output, map_sum, map_smul]
+  simp [BeamSplitter.output, map_smul]
 
 /-- ... and from there onto the pair states. -/
 theorem zwmState_map (F : H →ₗ[ℂ] H) (α β : ℂ) (φ₀ φ₁ : H) (θ : ℝ) :

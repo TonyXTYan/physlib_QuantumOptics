@@ -169,7 +169,7 @@ theorem heraldProb_eq {η : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1) (h0 : 0 ≤
 
 /-- **Multi-pair fraction given a herald click** (efficiency `η > 0`): the probability that more
 than one pair was emitted is `q (2 - η - (1 - η) q)`. Here `P(click, n = 1) = (1 - q) q η`. -/
-theorem multiPairFraction_eff {η : ℝ} (hη0 : 0 < η) (hη1 : η ≤ 1) (h0 : 0 < q) (h1 : q < 1) :
+theorem multiPairFraction_eff {η : ℝ} (hη0 : 0 < η) (h0 : 0 < q) (h1 : q < 1) :
     1 - pairProb q 1 * thresholdClick η 1 / (η * q / (1 - (1 - η) * q)) =
       q * (2 - η - (1 - η) * q) := by
   have hd : 1 - (1 - η) * q ≠ 0 := by nlinarith
@@ -210,9 +210,10 @@ theorem factorialMoment_sum_indep (n : κ → Ω → ℝ) (hL2 : ∀ k, MemLp (n
       have hi : Integrable (fun ω => n j ω * (n j ω - 1)) P := by
         have := (hint2 j j).sub (hint j)
         convert this using 1; funext ω; simp; ring
-      rw [h, integral_add hi (hint j), hth j, if_pos rfl]
+      rw [h, integral_add hi (hint j), hth j]
+      simp only [↓reduceIte]
       ring
-    · rw [if_neg hjk, add_zero]
+    · simp only [hjk, ↓reduceIte, add_zero]
       exact (hind hjk).integral_fun_mul_eq_mul_integral
         (hL2 j).aestronglyMeasurable (hL2 k).aestronglyMeasurable
   have hexp : (fun ω => (∑ k, n k ω) * ((∑ k, n k ω) - 1)) =
@@ -223,7 +224,7 @@ theorem factorialMoment_sum_indep (n : κ → Ω → ℝ) (hL2 : ∀ k, MemLp (n
     integral_finsetSum _ fun j _ => integrable_finsetSum _ fun k _ => hint2 j k,
     integral_finsetSum _ fun k _ => hint k]
   simp_rw [integral_finsetSum _ fun k _ => hint2 _ k, hpair]
-  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
     ← Finset.sum_mul_sum, μ]
   ring
 

@@ -79,13 +79,12 @@ theorem coincProb_dispersive (B : ι → BeamSplitter) (Φ : ι → ι → ℂ) 
     intro x y
     change normSq ((B x).e 0 1 * (B y).e 1 0) = _
     rw [Complex.normSq_mul, (B x).normSq_e01]; rfl
-  simp only [hcross, hT, hR, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  simp only [hcross, hT, hR, Finset.sum_add_distrib]
   have hre : ∑ x, ∑ y, 2 * (-((B x).crossAmp * conj (B y).crossAmp) *
       (conj (Φ x y) * Φ y x)).re =
       -(2 * (swapInner fun x y => conj (B x).crossAmp * Φ x y).re) := by
     simp only [swapInner, Complex.re_sum, Finset.mul_sum, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
-    congr 1
     simp only [map_mul, Complex.conj_conj, neg_mul, Complex.neg_re]
     ring_nf
   rw [hre]; ring

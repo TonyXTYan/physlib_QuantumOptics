@@ -213,7 +213,7 @@ theorem isContraction_symmetric_iff (t r : ℂ) :
     have h1 := h ![1, 1]
     have h2 := h ![1, -1]
     rw [hmv, symmetric_normSq] at h1 h2
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
       sub_self, add_neg_cancel, sub_neg_eq_add, Complex.normSq_zero, Complex.normSq_neg,
       Complex.normSq_one, h4] at h1 h2
     have e1 : normSq (t + r) ≤ 1 := by linarith
@@ -244,7 +244,7 @@ theorem coincProb_symmetric_identical (t r : ℂ) (h : ‖t + r‖ ≤ 1 ∧ ‖
   rw [coincProb_outGen]
   simp only [hΦ, transAmp, reflAmp, symmetric, symmetricMatrix]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
+    Matrix.empty_val', Matrix.cons_val_fin_one]
   rw [normSqAmp, Finset.mul_sum]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.mul_sum]
