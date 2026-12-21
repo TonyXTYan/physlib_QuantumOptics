@@ -211,8 +211,10 @@ lemma isBigO_abs_combLine_rpow {T : ℝ} (hT : 0 < T) (a : ℝ) {c : ℝ} (hc : 
     have hsplit : |(n : ℝ)| * (1 / T) = |(n : ℝ)| / (2 * T) + |(n : ℝ)| / (2 * T) := by
       field_simp; ring
     linarith
-  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (by positivity),
-    abs_of_nonneg (by positivity)]
+  have e1 : ‖|combLine (1 / T) a n| ^ (-c)‖ = |combLine (1 / T) a n| ^ (-c) :=
+    Real.norm_of_nonneg (by positivity)
+  have e2 : ‖|(n : ℝ)| ^ (-c)‖ = |(n : ℝ)| ^ (-c) := Real.norm_of_nonneg (by positivity)
+  rw [e1, e2]
   calc |combLine (1 / T) a n| ^ (-c) ≤ (|(n : ℝ)| / (2 * T)) ^ (-c) :=
         Real.rpow_le_rpow_of_nonpos hpos hlow (by linarith)
     _ = (2 * T) ^ c * |(n : ℝ)| ^ (-c) := by
@@ -297,7 +299,7 @@ def periodisedEnvelope (hc : Continuous g) (T fceo : ℝ) : C(ℝ, ℂ) :=
 lemma periodisedEnvelope_apply (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb : 1 < b)
     (hg : g =O[cocompact ℝ] (|·| ^ (-b))) (x : ℝ) :
     periodisedEnvelope hc T fceo x = tone (-fceo) (T * x) * pulseTrain g T fceo (T * x) := by
-  rw [periodisedEnvelope, tsum_apply (summable_of_locally_summable_norm
+  rw [periodisedEnvelope, ContinuousMap.tsum_apply (summable_of_locally_summable_norm
     (summable_norm_restrict_scaledEnvelope fceo hT hc hb hg)),
     ← tsum_scaledEnvelope g hT.ne' fceo (T * x), mul_div_cancel_left₀ x hT.ne']
   rfl
@@ -336,7 +338,8 @@ theorem lineCoeff_pulseTrain (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb :
     rw [intervalIntegral.integral_comp_mul_left
       (fun t => tone (-combLine (1 / T) fceo n) t * pulseTrain g T fceo t) hT.ne',
       mul_zero, mul_one, smul_inv_smul₀ hT.ne']
-  rw [hsub, one_div, inv_smul_smul₀ hT.ne', div_one, one_smul, zero_add]
+  rw [hsub, smul_smul, one_div_mul_cancel hT.ne', div_one, zero_add]
+  simp only [one_smul]
   refine intervalIntegral.integral_congr fun x _ => ?_
   have hP : (Function.Periodic.lift
       ((scaledEnvelopeCM hc T fceo).periodic_tsum_comp_add_zsmul 1)) (x : UnitAddCircle)
