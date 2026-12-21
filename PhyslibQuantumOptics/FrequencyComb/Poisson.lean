@@ -21,15 +21,22 @@ of a single pulse, sampled at the lines and scaled by `f_rep`.
 
 * `0 < T`; `g` continuous.
 * The single pulse is localised: `g =O(|t|^(-b))` at infinity for some `b > 1`.
-* The sampled spectrum is summable: `Summable (n ↦ ĝ(fₙ))`. This is a hypothesis on the pulse;
-  it holds e.g. when `ĝ` also decays like `|ν|^(-b)`, `b > 1` (any Schwartz pulse).
+* For the line expansion, the sampled spectrum is summable: `Summable (n ↦ ĝ(fₙ))`. This does
+  not follow from the decay of `g`; it follows from `ĝ = O(|ν|^(-c))`, `c > 1`
+  (`summable_fourier_combLine`), and so from a `C²` pulse with `g, g', g''` integrable
+  (`summable_fourier_combLine_of_contDiff`).
 
 ## Results
 
 * `pulseTrain_quasiPeriodic`: the train is quasi-periodic with phase step `2π f_ceo T`
   (no hypotheses on `g`).
 * `fourier_scaledEnvelope`: the Fourier transform of the rescaled, offset-free pulse.
-* `pulseTrain_eq_tsum_lines`: the line expansion above.
+* `pulseTrain_eq_tsum_lines`: the line expansion above;
+  `pulseTrain_eq_tsum_lines_of_contDiff`: the same for a `C²` pulse, no spectral hypothesis.
+* `lineCoeff_pulseTrain`: the Fourier line amplitude of `Lines.lean` is `cₙ = (1/T) ĝ(fₙ)`
+  (only continuity and decay of `g`), so the two descriptions of the comb agree;
+  `continuous_pulseTrain`, `pulseTrain_hasSum_lines`.
+* `pulseTrain_hasSum_norm_sq`: mean power `(1/T) ∫₀ᵀ |E|² = ∑ₙ |ĝ(fₙ)/T|²`.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
