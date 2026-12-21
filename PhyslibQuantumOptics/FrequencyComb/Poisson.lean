@@ -299,7 +299,7 @@ def periodisedEnvelope (hc : Continuous g) (T fceo : ℝ) : C(ℝ, ℂ) :=
 lemma periodisedEnvelope_apply (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb : 1 < b)
     (hg : g =O[cocompact ℝ] (|·| ^ (-b))) (x : ℝ) :
     periodisedEnvelope hc T fceo x = tone (-fceo) (T * x) * pulseTrain g T fceo (T * x) := by
-  rw [periodisedEnvelope, ContinuousMap.tsum_apply
+  rw [periodisedEnvelope, ← ContinuousMap.tsum_apply
     (ContinuousMap.summable_of_locally_summable_norm
       (summable_norm_restrict_scaledEnvelope fceo hT hc hb hg)),
     ← tsum_scaledEnvelope g hT.ne' fceo (T * x), mul_div_cancel_left₀ x hT.ne']
@@ -321,6 +321,7 @@ theorem continuous_pulseTrain (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb 
 lemma fourier_neg_mul_tone {T : ℝ} (hT : T ≠ 0) (fceo x : ℝ) (n : ℤ) :
     fourier (-n) (x : UnitAddCircle) * tone (-fceo) (T * x)
       = tone (-combLine (1 / T) fceo n) (T * x) := by
+  have hT' : (T : ℂ) ≠ 0 := by exact_mod_cast hT
   rw [fourier_coe_apply]
   simp only [tone, combLine, ← Complex.exp_add]
   congr 1
