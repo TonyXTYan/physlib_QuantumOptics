@@ -299,8 +299,9 @@ def periodisedEnvelope (hc : Continuous g) (T fceo : ℝ) : C(ℝ, ℂ) :=
 lemma periodisedEnvelope_apply (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb : 1 < b)
     (hg : g =O[cocompact ℝ] (|·| ^ (-b))) (x : ℝ) :
     periodisedEnvelope hc T fceo x = tone (-fceo) (T * x) * pulseTrain g T fceo (T * x) := by
-  rw [periodisedEnvelope, ContinuousMap.tsum_apply (summable_of_locally_summable_norm
-    (summable_norm_restrict_scaledEnvelope fceo hT hc hb hg)),
+  rw [periodisedEnvelope, ContinuousMap.tsum_apply
+    (ContinuousMap.summable_of_locally_summable_norm
+      (summable_norm_restrict_scaledEnvelope fceo hT hc hb hg)),
     ← tsum_scaledEnvelope g hT.ne' fceo (T * x), mul_div_cancel_left₀ x hT.ne']
   rfl
 
@@ -315,6 +316,17 @@ theorem continuous_pulseTrain (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb 
   rw [h]
   exact (continuous_tone _).mul
     ((periodisedEnvelope hc T fceo).continuous.comp (continuous_id.div_const T))
+
+/-- On the unit circle, `exp(-2π i n x) · exp(-2π i f_ceo T x) = exp(-2π i fₙ (T x))`. -/
+lemma fourier_neg_mul_tone {T : ℝ} (hT : T ≠ 0) (fceo x : ℝ) (n : ℤ) :
+    fourier (-n) (x : UnitAddCircle) * tone (-fceo) (T * x)
+      = tone (-combLine (1 / T) fceo n) (T * x) := by
+  rw [fourier_coe_apply]
+  simp only [tone, combLine, ← Complex.exp_add]
+  congr 1
+  push_cast
+  field_simp
+  ring
 
 /-- **Link 2: step 1's line amplitudes are step 2's.** For a continuous pulse with
 `g = O(|t|^(-b))`, `b > 1`, the Fourier line amplitude of the train (`lineCoeff`, step 1) is the
@@ -335,9 +347,11 @@ theorem lineCoeff_pulseTrain (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb :
   have hsub : ∫ t in (0 : ℝ)..T, tone (-combLine (1 / T) fceo n) t * pulseTrain g T fceo t
       = T • ∫ x in (0 : ℝ)..1,
           tone (-combLine (1 / T) fceo n) (T * x) * pulseTrain g T fceo (T * x) := by
-    rw [intervalIntegral.integral_comp_mul_left
-      (fun t => tone (-combLine (1 / T) fceo n) t * pulseTrain g T fceo t) hT.ne',
-      mul_zero, mul_one, smul_inv_smul₀ hT.ne']
+    have h := intervalIntegral.integral_comp_mul_left
+      (fun t => tone (-combLine (1 / T) fceo n) t * pulseTrain g T fceo t) hT.ne'
+      (a := 0) (b := 1)
+    simp only [mul_zero, mul_one] at h
+    rw [h, smul_inv_smul₀ hT.ne']
   rw [hsub, smul_smul, one_div_mul_cancel hT.ne', div_one, zero_add]
   simp only [one_smul]
   refine intervalIntegral.integral_congr fun x _ => ?_
@@ -347,10 +361,7 @@ theorem lineCoeff_pulseTrain (fceo : ℝ) (hT : 0 < T) (hc : Continuous g) (hb :
     rw [Function.Periodic.lift_coe]
     simp_rw [zsmul_one]
     exact periodisedEnvelope_apply fceo hT hc hb hg x
-  rw [hP, smul_eq_mul, tone_neg_combLine, fourier_coe_apply, ← mul_assoc]
-  congr 2
-  push_cast
-  field_simp
+  rw [hP, smul_eq_mul, ← mul_assoc, fourier_neg_mul_tone hT.ne' fceo x n]
 
 /-- **Step 1 applied to the train.** The pulse train is the sum of its comb lines with the
 step-1 amplitudes, which by `lineCoeff_pulseTrain` are `f_rep ĝ(fₙ)`; summability comes from
