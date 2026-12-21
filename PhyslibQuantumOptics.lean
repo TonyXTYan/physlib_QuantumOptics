@@ -11,3 +11,9 @@ import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
 import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
+import PhyslibQuantumOptics.LinearOptics.GeneralTwoPort
+import PhyslibQuantumOptics.LinearOptics.LossyBeamSplitter
+import PhyslibQuantumOptics.LinearOptics.DispersiveBeamSplitter
+import PhyslibQuantumOptics.LinearOptics.DetectorEfficiency
+import PhyslibQuantumOptics.LinearOptics.MixedInputs
+import PhyslibQuantumOptics.Sources.PairStatistics
