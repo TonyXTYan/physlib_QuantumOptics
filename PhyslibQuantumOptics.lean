@@ -4,5 +4,22 @@ import PhyslibQuantumOptics.Analysis.PuncturedIdentity
 import PhyslibQuantumOptics.Analysis.FourierAnalytic
 import PhyslibQuantumOptics.Analysis.Helmholtz
 import PhyslibQuantumOptics.Scattering.RadiationModel
-
 import PhyslibQuantumOptics.Scattering.Aperture
+import PhyslibQuantumOptics.QuantumInfo.Schmidt
+import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
+import PhyslibQuantumOptics.LinearOptics.BeamSplitter
+import PhyslibQuantumOptics.LinearOptics.InducedCoherence
+import PhyslibQuantumOptics.LinearOptics.HongOuMandel
+import PhyslibQuantumOptics.FrequencyComb.Comb
+import PhyslibQuantumOptics.FrequencyComb.BeatNote
+import PhyslibQuantumOptics.FrequencyComb.Lines
+import PhyslibQuantumOptics.FrequencyComb.Poisson
+import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
+import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
+import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
+import PhyslibQuantumOptics.LinearOptics.GeneralTwoPort
+import PhyslibQuantumOptics.LinearOptics.LossyBeamSplitter
+import PhyslibQuantumOptics.LinearOptics.DispersiveBeamSplitter
+import PhyslibQuantumOptics.LinearOptics.DetectorEfficiency
+import PhyslibQuantumOptics.LinearOptics.MixedInputs
+import PhyslibQuantumOptics.Sources.PairStatistics
