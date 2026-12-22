@@ -1,8 +1,13 @@
 name = "PhyslibQuantumOptics"
 defaultTargets = ["PhyslibQuantumOptics"]
 
-# Tony's Physlib fork, pinned. Its Mathlib pin (v4.36.0) is what we build against,
-# so `lake exe cache get` fetches prebuilt Mathlib.
+# Mathlib v4.36.0, pinned explicitly so this pin wins over TauCeti's (which tracks master).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Tony's Physlib fork, pinned (same Mathlib).
 [[require]]
 name = "Physlib"
 git = "https://github.com/TonyXTYan/physlib"
@@ -10,3 +15,12 @@ rev = "9e41c325e7102c87ca15c8f293f622672c34a3e3"
 
 [[lean_lib]]
 name = "PhyslibQuantumOptics"
+
+# Harmonic ⇒ real analytic (`InnerProductSpace.HarmonicAt.analyticAt`) and Osgood's lemma
+# (holomorphic on an open subset of ℂⁿ ⇒ analytic, `DifferentiableOn.analyticOnNhd_of_finiteDimensional`).
+# Pinned to the last upstream TauCeti commit on Lean v4.36.0 / Mathlib fc4f59e5 (2026-11-20),
+# the same Mathlib as Physlib above, so no port is needed. Fork of TauCetiProject/TauCeti.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TonyXTYan/TauCeti"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"

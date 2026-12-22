@@ -2,12 +2,20 @@
 
 Lean 4 formalisations of general results in quantum optics: mode overlap, the Schmidt
 decomposition, beam splitters with Zou–Wang–Mandel and Hong–Ou–Mandel interference (including
-lossy and dispersive splitters, detector efficiency, mixed inputs and multi-pair emission), and optical
-frequency combs with the f-2f measurement of the carrier-envelope offset. Work in
-progress on a scattering framework, Fourier/Paley–Wiener analyticity of radiated fields and unique
-continuation for the Helmholtz equation lives on the branch `formalise/nogo-sup`, not on `main`.
+lossy and dispersive splitters, detector efficiency, mixed inputs and multi-pair emission), optical
+frequency combs with the f-2f measurement of the carrier-envelope offset, and scattering: an abstract
+radiation problem, Fourier/Paley–Wiener analyticity of radiated fields, exterior aperture and
+analyser identities, and unique continuation for the free-space Helmholtz equation.
 Built on [TonyXTYan/physlib](https://github.com/TonyXTYan/physlib) (fork of
 leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathlib `v4.36.0`).
+
+Further dependency (Lake `require`, pinned by commit; fork of the upstream project, credited
+there):
+
+* [TonyXTYan/TauCeti](https://github.com/TonyXTYan/TauCeti) (fork of TauCetiProject/TauCeti) at
+  `aa3cfad1`, the last upstream commit on Lean `v4.36.0` / Mathlib `fc4f59e5` (same Mathlib as
+  above), for Osgood's lemma (holomorphic ⇒ analytic in several variables) and
+  harmonic ⇒ real-analytic. Its modules build unchanged here.
 
 ## Contents
 
@@ -34,9 +42,23 @@ leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathl
 | Finite trains: spectrum = array factor × `ĝ`; Dirichlet kernel `D_N` is `N` on the lines, zero at `f_rep/N` from a line, bounded between lines; `𝓕E_N/N → ĝ` on lines and `→ 0` off lines; symmetric trains converge to the infinite train | `trainOn`, `fourier_trainOn`, `dirichlet`, `dirichlet_mul`, `dirichlet_int`, `dirichlet_eq_zero`, `norm_dirichlet_le`, `norm_dirichlet_le_of_ne`, `tendsto_fourier_nPulseTrain_div_of_line`, `tendsto_fourier_nPulseTrain_div_of_not_line`, `tendsto_symmetricTrain` | proved; hypothesis: `g` integrable |
 | Origin of `f_ceo`: a cavity steady state `A(t)e^{iω_c t}` reproduced after one round trip of length `L` (envelope at `v_g`, carrier at `v_p`) is quasi-periodic with `T = L/v_g` and `Δφ = ω_c L (1/v_g − 1/v_p)`, so `f_ceo = Δφ/(2πT) = f_c (1 − v_g/v_p) = f_c (1 − n/n_g)` | `propagate`, `roundTripSlip`, `quasiPeriodic_of_steadyState`, `roundTripSlip_div`, `roundTripSlip_div_index` | proved; hypothesis: the steady-state round-trip model (no dispersion model derived) |
 | Absolute frequency: from `f_cw − fₙ = ±f_beat`, a wavemeter reading within `f_rep/2` of `f_cw` fixes the mode number, `n = round((w − f_ceo ∓ f_beat)/f_rep)`, and so `f_cw` | `modeNumber_unique`, `modeNumber_eq_round`, `absoluteFrequency_eq` | proved; hypotheses: sign of the beat known (`f_cw − fₙ = σ f_beat`), wavemeter error `< f_rep/2` |
+| 1D Paley–Wiener: ∫₋ᴿᴿ f(z)e^{iωz}dz is entire, so real-analytic in ω | `differentiable_fourierCompact`, `analyticAt_fourierCompact` | proved |
+| Identity theorem for such transforms (equal on an open band ⇒ equal) | `eq_of_eqOn_interval` | proved |
+| Several-variable Paley–Wiener: ∫ f e^{i z·φ} dμ (φ bounded μ-a.e.) is entire on ℂⁿ, its restriction to ℝⁿ real-analytic; in particular for f integrable on a bounded set with φ = id | `analyticOnNhd_fourierLaplace`, `analyticOnNhd_fourierBounded`, `analyticOnNhd_fourierBounded_restrict` | proved (Osgood's lemma from TauCeti) |
+| Far field of a bounded source, extended homogeneously, is degree-0 homogeneous and real-analytic on ℝⁿ∖{0} | `farFieldExt_smul_pos`, `analyticOnNhd_farFieldExt`, `analyticOnNhd_farFieldExt_euclidean` | proved |
+| Identity theorem on E∖{0}, dim E ≥ 2 (pointwise, `IsOpenPosMeasure` a.e., or lifted from an open patch on the unit sphere), for two independent sources | `eqOn_punctured_of_eqOn_open`, `eqOn_punctured_of_ae_eqOn_open`, `farFieldExt_eqOn_of_eqOn_open`, `farFieldExt_eqOn_of_eqOn_sphere_open`, `one_lt_rank_pi`, `one_lt_rank_pi_fin_three` | proved |
+| Free-space Helmholtz Δu + κ²u = 0: solutions are real-analytic | `analyticOnNhd_of_helmholtz` | proved (harmonic ⇒ analytic from TauCeti) |
+| Unique continuation for free-space Helmholtz on a connected open set | `eqOn_zero_of_helmholtz` | proved |
+| Shared angular mask on an open patch (pointwise or a.e.): retaining all components cannot create exact proportionality between different analytic exterior patterns | `exterior_components_proportional_of_common_mask`, `exterior_components_proportional_of_common_mask_ae` | exterior result; see [scope](APERTURE-SCOPE.md) |
+| Common angular polarisation mixing: the same identity holds if the analyser is injective on a direction-dependent subspace (in particular the 2D transverse plane `k⊥ ⊂ ℂ³`, pointwise or a.e.) | `exterior_proportional_of_injective_analyser`, `exterior_proportional_of_injective_analyser_on`, `exterior_proportional_of_injective_analyser_on_ae`, `transverseSubspace`, `exterior_transverse_proportional_of_analyser`, `exterior_transverse_proportional_of_analyser_ae` | exterior result |
+| Exterior patterns expressed as finite analytic combinations of bounded-source Fourier far fields are analytic | `analyticOnNhd_exterior_fourier_mix` | given the exterior representation |
+| Abstract fixed-frequency radiation problem (locality, radiation condition, energy balance, Rellich + unique continuation as explicit hypotheses) | `RadiationModel`, `RadiationModel.trivialModel` (hypotheses jointly satisfiable) | framework |
+| Uniqueness and disjoint-support cut-and-glue no-go (`farField F₁ ≠ c • farField F₂` and `\|𝒪\| < 1` for radiating disjoint sources) | `RadiationModel.uniqueness`, `RadiationModel.eqOn_zero_of_proportional_disjoint`, `RadiationModel.farField_ne_smul_of_disjoint`, `RadiationModel.norm_overlap_farField_lt_one_of_disjoint` | proved from the model's hypotheses |
+| Energy balance + passivity ⇒ zero far field | `farField_eq_zero_of_energy` | proved |
 
 No `sorry` and no added axioms: `scripts/CheckAxioms.lean` checks every declaration in the
-library and fails unless it uses only `propext`, `Classical.choice` and `Quot.sound`.
+library, including what it uses from TauCeti, and fails unless it uses only `propext`,
+`Classical.choice` and `Quot.sound`.
 
 ## Building
 

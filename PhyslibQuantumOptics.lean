@@ -1,4 +1,10 @@
 import PhyslibQuantumOptics.ModeOverlap.Overlap
+import PhyslibQuantumOptics.Analysis.PaleyWiener
+import PhyslibQuantumOptics.Analysis.PuncturedIdentity
+import PhyslibQuantumOptics.Analysis.FourierAnalytic
+import PhyslibQuantumOptics.Analysis.Helmholtz
+import PhyslibQuantumOptics.Scattering.RadiationModel
+import PhyslibQuantumOptics.Scattering.Aperture
 import PhyslibQuantumOptics.QuantumInfo.Schmidt
 import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
 import PhyslibQuantumOptics.LinearOptics.BeamSplitter
