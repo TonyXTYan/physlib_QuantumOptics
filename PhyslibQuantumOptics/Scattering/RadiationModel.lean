@@ -61,7 +61,7 @@ structure RadiationModel (P V A : Type*) [MetricSpace P] [AddCommGroup V] [Modul
     farField W = farField W'
   /-- Energy balance + passivity: a source-free outgoing field radiates nothing. -/
   poynting : ∀ {W : P → V}, W ∈ Outgoing → W ∈ SourceFree univ → farField W = 0
-  /-- (S1) Rellich + (S3) unique continuation through a connected exterior. -/
+  /-- Rellich's lemma + unique continuation through a connected exterior. -/
   rellich_ucp : ∀ {Ω : Set P} {F : P → V}, IsOpen Ω → IsConnected Ω → IsBounded Ωᶜ →
     F ∈ Outgoing → F ∈ SourceFree Ω → farField F = 0 → EqOn F 0 Ω
 
@@ -178,8 +178,10 @@ theorem norm_overlap_farField_lt_one_of_disjoint
   exact norm_overlap_lt_one_of_not_proportional
     (M.farField_ne_smul_of_disjoint hK₁c hK₂c hK₁b hK₂b hdisj hconn hF₁o hF₂o hF₁s hF₂s hF₁ne)
 
-/-- Sanity check that the hypotheses of `RadiationModel` are jointly satisfiable (results built
-on it are not vacuous): the model whose "source-free" fields are those vanishing on `U`. -/
+/-- Sanity check that the hypotheses of `RadiationModel` are jointly satisfiable: the model whose
+"source-free" fields are those vanishing on `U`. Its far field is zero, so it does not by itself
+give an example of the radiating sources (`farField F₁ ≠ 0`) assumed in
+`farField_ne_smul_of_disjoint`. -/
 def trivialModel (P V A : Type*) [MetricSpace P] [AddCommGroup V] [Module ℂ V]
     [AddCommGroup A] [Module ℂ A] : RadiationModel P V A where
   SourceFree U :=

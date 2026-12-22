@@ -25,8 +25,8 @@ analyticity component by component. Analogous transverse projections have
 polynomial angular coefficients. No continuation through a material interface
 is required for this exterior conclusion. The Lean Fourier-mix lemma checks
 the analytic step **given** that representation and analytic coefficients; it
-does not formalise Maxwell trace conditions, derive a representation for the
-paper's exact geometry, or establish it for infinite substrates or waveguides.
+does not formalise Maxwell trace conditions, derive the representation for any
+particular geometry, or establish it for infinite substrates or waveguides.
 
 ## Connecting to normalized visibility
 
@@ -49,19 +49,24 @@ is distinct from limiting high overlap at low throughput: this theorem gives
 no quantitative gap below one and does not bound the supremum. Different
 interior sources can have proportional or even zero radiated far fields.
 
-## Which Wang-paper step this closes
+## What is proved, and what is still a hypothesis
 
-The manuscript's aperture corollary uses two independent steps. First, lift
-proportionality on retained directions to proportionality of the **full exterior
-far field** (S2). Second, apply the separate source-disjointness argument
-(Theorem No-go, steps 3–5) to rule out a pair of nonzero, proportional far fields.
-This branch addresses the first step, not the second. State that the accepted
-nonzero signal has positive weight on the same slices where the open-patch and
+Ruling out proportional far fields behind an aperture takes two independent
+steps, and both are proved here from stated hypotheses. First, proportionality
+on the retained directions lifts to the **full exterior far field**
+(`Scattering/Aperture.lean`, from analyticity of the exterior patterns). Second,
+two sources with disjoint bounded supports and connected exterior cannot have
+nonzero proportional far fields
+(`RadiationModel.eqOn_zero_of_proportional_disjoint`, from the hypotheses of
+`RadiationModel`). The two are not yet combined into one theorem about a
+concrete detector. When applying them slice by slice, the accepted nonzero
+signal must have positive weight on the same slices where the open-patch and
 polarization hypotheses hold; a positive-measure set of qualified slices with
 zero accepted signal alone yields no contradiction.
 
-For the separate step (S3), a promising interface proof is zero extension,
-rather than asserting every interface is non-characteristic. At a regular patch
+`RadiationModel.rellich_ucp` assumes unique continuation through the medium.
+For material interfaces a promising route is zero extension, rather than
+asserting every interface is non-characteristic. At a regular patch
 with no free sheet sources, if both fields vanish on one side, the transmission
 conditions force the tangential traces of E and H to vanish on the other.
 Extend E and H from the latter side by zero across the patch, using that
@@ -73,5 +78,4 @@ constraints and curl–curl identity reduce the components to Helmholtz; analyti
 continuation then forces them to vanish. This argument needs a weak regularity
 and trace theorem and appropriate regular interfaces. For anisotropic media,
 the corresponding constant-coefficient unique-continuation assertion needs
-its own proof for the constitutive class. This route is not yet mechanised and
-does not justify the manuscript's claim for arbitrary passive optics.
+its own proof for the constitutive class. None of this is formalised yet.
