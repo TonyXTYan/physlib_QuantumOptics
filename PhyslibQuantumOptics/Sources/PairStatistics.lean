@@ -12,15 +12,16 @@ import Mathlib.Probability.Independence.Integration
 
 * **Single Schmidt mode.** The source emits the two-mode squeezed vacuum
   `√(1 - q) ∑ₙ q^{n/2} |n⟩|n⟩`, `q = tanh² r ∈ [0, 1)`. The number of pairs `n` then has the
-  thermal (geometric) distribution `pairProb q n = (1 - q) qⁿ`; this distribution is the input
-  here (the squeezing Hamiltonian is not derived).
+  thermal (geometric) distribution `pairProb q n = (1 - q) qⁿ`; this file starts from the
+  distribution, and `SqueezedVacuum.lean` derives it from the squeezing Hamiltonian.
 * **Threshold herald.** A heralding detector of efficiency `η` clicks on `n` idler photons with
   probability `1 - (1 - η)ⁿ` (each photon is lost independently with probability `1 - η`, as in
   `DetectorEfficiency.lean`).
 * **Many Schmidt modes.** The photon numbers `n_k` of the Schmidt modes are pairwise independent
   random variables in `L²`, each thermal in the sense `E[n_k(n_k - 1)] = 2 E[n_k]²`. At low gain
   the mean photon numbers are proportional to the Schmidt weights, `E[n_k] = c s_k²` (hypothesis
-  of `g2_schmidt`).
+  of `g2_schmidt`). `MultimodeSqueezing.lean` derives these hypotheses for a product of two-mode
+  squeezed vacua.
 
 ## Results
 
