@@ -50,7 +50,7 @@ noncomputable def thermalPMF (q : ℝ) (h0 : 0 ≤ q) (h1 : q < 1) : PMF ℕ :=
     have := ENNReal.ofReal_tsum_of_nonneg hn hs.summable
     rw [hs.tsum_eq, ENNReal.ofReal_one] at this
     rw [this]
-    exact ENNReal.summable.hasSum⟩
+    exact CompleteLattice.summable.hasSum⟩
 
 lemma pairProb_nonneg (h0 : 0 ≤ q) (h1 : q < 1) (n : ℕ) : 0 ≤ pairProb q n := by
   have : 0 ≤ 1 - q := by linarith
@@ -70,7 +70,7 @@ lemma integral_thermal (h0 : 0 ≤ q) (h1 : q < 1) {f : ℕ → ℝ} (hf : ∀ n
     have e : ∀ n, ‖f n‖ₑ * (thermalPMF q h0 h1).toMeasure {n} =
         ENNReal.ofReal (f n * pairProb q n) := fun n => by
       rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton n), thermalPMF_apply,
-        Real.enorm_eq_ofReal (hf n), ENNReal.ofReal_mul (hf n)]
+        Real.eNorm_eq_ofReal (hf n), ENNReal.ofReal_mul (hf n)]
     simp only [e]
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => mul_nonneg (hf n) (hp n)) hs.summable]
     exact ENNReal.ofReal_lt_top
