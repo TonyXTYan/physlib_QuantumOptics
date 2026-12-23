@@ -217,7 +217,7 @@ theorem tendsto_g2_schmidt {d₁ d₂ : Type*} [Fintype d₁] [Fintype d₂] [De
   have hx' : x ≠ 0 := hx
   obtain ⟨k, hk⟩ : ∃ k, D.s k ≠ 0 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hs (by simp [hcon])
   rw [g2_squeezed _ ⟨k, mul_ne_zero hx' hk⟩]
 
