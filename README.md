@@ -74,3 +74,7 @@ lake env lean scripts/CheckAxioms.lean
 
 CI (`.github/workflows/build.yml`) builds and checks axioms on every push and pull request,
 using the prebuilt Mathlib cache; superseded runs are cancelled.
+
+## Licence
+
+Released under the Apache License 2.0, the same licence as Physlib; see [LICENSE](LICENSE).
