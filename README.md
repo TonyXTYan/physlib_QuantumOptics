@@ -10,6 +10,10 @@ analyser identities, and unique continuation for the free-space Helmholtz equati
 Built on [TonyXTYan/physlib](https://github.com/TonyXTYan/physlib) (fork of
 leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathlib `v4.36.0`).
 
+**Read the proofs:** [documentation website](https://tonyxtyan.github.io/physlib_QuantumOptics/), with every
+statement and its hypotheses. AI agents: start at [docs/README.md](docs/README.md), the same reference as
+plain text.
+
 Further dependency (Lake `require`, pinned by commit; fork of the upstream project, credited
 there):
 
@@ -85,6 +89,9 @@ lake exe cache get   # prebuilt Mathlib, if your network allows cache.mathlib.or
 lake build
 lake env lean scripts/CheckAxioms.lean
 ```
+
+After a change to a statement or a docstring, run `lake env lean --run scripts/AgentDocs.lean` and commit
+`docs/`: the build fails if it is out of date. The website is made again when `main` changes.
 
 CI (`.github/workflows/build.yml`) builds and checks axioms on every push and pull request,
 using the prebuilt Mathlib cache; superseded runs are cancelled.
