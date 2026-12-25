@@ -82,6 +82,8 @@ These libraries share one Physlib commit and one version of Lean and Mathlib, so
 - [physlib_Relativity](https://github.com/TonyXTYan/physlib_Relativity): special relativity and light and
   orbits around a Schwarzschild black hole.
 
+An overview of all four is at [tonyxtyan.github.io/lean](https://tonyxtyan.github.io/lean/).
+
 ## Building
 
 ```
