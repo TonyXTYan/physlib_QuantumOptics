@@ -133,6 +133,18 @@
    "inputRev": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
    "inherited": false,
    "configFile": "lakefile.toml"
+  },
+  {
+   "url": "https://github.com/SheenaAsuka/Lean4EM.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "ea1eae85a532908b0585b1697b163cabf729b8c1",
+   "name": "maxwell_helmholtz",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "ea1eae85a532908b0585b1697b163cabf729b8c1",
+   "inherited": false,
+   "configFile": "lakefile.toml"
   }
  ],
  "name": "PhyslibQuantumOptics",

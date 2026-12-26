@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-434 theorems and 115 definitions (with structures and instances) in
-28 files.
+443 theorems and 117 definitions (with structures and instances) in
+30 files.
 
 **How to find something**
 
@@ -38,6 +38,8 @@ they are out of date.
 - [Paley–Wiener analyticity in several variables](PhyslibQuantumOptics/Analysis/FourierAnalytic.md): `PhyslibQuantumOptics.Analysis.FourierAnalytic`, 31 theorems, 8 definitions
 - [Free-space Helmholtz equation: analyticity and unique continuation](PhyslibQuantumOptics/Analysis/Helmholtz.md): `PhyslibQuantumOptics.Analysis.Helmholtz`, 8 theorems, 4 definitions
 - [One-dimensional Paley–Wiener: analyticity of Fourier transforms of compact profiles](PhyslibQuantumOptics/Analysis/PaleyWiener.md): `PhyslibQuantumOptics.Analysis.PaleyWiener`, 4 theorems, 1 definition
+- [Analyticity of source-free Maxwell phasors](PhyslibQuantumOptics/Analysis/Phasor.md): `PhyslibQuantumOptics.Analysis.Phasor`, 7 theorems, 1 definition
+- [A nonzero source-free Maxwell phasor](PhyslibQuantumOptics/Analysis/PhasorPlaneWave.md): `PhyslibQuantumOptics.Analysis.PhasorPlaneWave`, 2 theorems, 1 definition
 - [Identity theorem on a punctured space](PhyslibQuantumOptics/Analysis/PuncturedIdentity.md): `PhyslibQuantumOptics.Analysis.PuncturedIdentity`, 5 theorems, 0 definitions
 
 `FrequencyComb/`

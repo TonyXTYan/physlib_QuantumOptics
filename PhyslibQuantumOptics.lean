@@ -3,6 +3,8 @@ import PhyslibQuantumOptics.Analysis.PaleyWiener
 import PhyslibQuantumOptics.Analysis.PuncturedIdentity
 import PhyslibQuantumOptics.Analysis.FourierAnalytic
 import PhyslibQuantumOptics.Analysis.Helmholtz
+import PhyslibQuantumOptics.Analysis.Phasor
+import PhyslibQuantumOptics.Analysis.PhasorPlaneWave
 import PhyslibQuantumOptics.Scattering.RadiationModel
 import PhyslibQuantumOptics.Scattering.Aperture
 import PhyslibQuantumOptics.QuantumInfo.Schmidt
