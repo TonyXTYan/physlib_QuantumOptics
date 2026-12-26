@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-449 theorems and 124 definitions (with structures and instances) in
-31 files.
+468 theorems and 131 definitions (with structures and instances) in
+33 files.
 
 **How to find something**
 
@@ -49,7 +49,9 @@ they are out of date.
 - [When the finite f–2f beat survives](PhyslibQuantumOptics/FrequencyComb/Detection.md): `PhyslibQuantumOptics.FrequencyComb.Detection`, 9 theorems, 4 definitions
 - [Finite pulse trains: line shape (Dirichlet kernel)](PhyslibQuantumOptics/FrequencyComb/FiniteTrain.md): `PhyslibQuantumOptics.FrequencyComb.FiniteTrain`, 17 theorems, 4 definitions
 - [Comb lines from a pulse train (Fourier series)](PhyslibQuantumOptics/FrequencyComb/Lines.md): `PhyslibQuantumOptics.FrequencyComb.Lines`, 8 theorems, 3 definitions
+- [Recovering a comb beat with a limited detector bandwidth](PhyslibQuantumOptics/FrequencyComb/Passband.md): `PhyslibQuantumOptics.FrequencyComb.Passband`, 8 theorems, 1 definition
 - [Line amplitudes of a pulse train (Poisson summation)](PhyslibQuantumOptics/FrequencyComb/Poisson.md): `PhyslibQuantumOptics.FrequencyComb.Poisson`, 21 theorems, 4 definitions
+- [A finite observation of the f–2f detector](PhyslibQuantumOptics/FrequencyComb/Window.md): `PhyslibQuantumOptics.FrequencyComb.Window`, 11 theorems, 6 definitions
 
 `LinearOptics/`
 
