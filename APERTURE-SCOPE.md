@@ -28,25 +28,30 @@ the analytic step **given** that representation and analytic coefficients; it
 does not formalise Maxwell trace conditions, derive the representation for any
 particular geometry, or establish it for infinite substrates or waveguides.
 
-## Connecting to normalized visibility
+## Connecting to normalised overlap
 
-For positive-throughput outputs, equality in Cauchy–Schwarz gives a single
-complex constant and almost-everywhere proportionality. With a mask nonzero
-almost everywhere on an open patch (or an analyser injective on the transverse
-subspace `k⊥` almost everywhere on the patch), cancel almost everywhere, then
-use continuity of analytic functions and `IsOpenPosMeasure` to upgrade to
-pointwise proportionality (`eqOn_punctured_of_ae_eqOn_open`,
-`exterior_components_proportional_of_common_mask_ae`,
-`exterior_transverse_proportional_of_analyser_ae`). Connecting a concrete
-physical detector Hilbert space to those `L²` slices remains outside this
-module. For multiple frequencies or unresolved ancillary variables the
-hypotheses and the common proportionality must be checked on the accepted
-fibres; a one-frequency theorem is not automatically a broadband result.
+[Detector.lean](PhyslibQuantumOptics/Scattering/Detector.lean) compares two
+square-integrable outputs at one frequency. A scalar mask is multiplication
+by the same complex weight in every component. More generally, the common
+linear analyser may mix components. It must be injective on the subspace
+occupied by both fields almost everywhere on a nonempty open patch. For
+transverse light this subspace can be the plane `k⊥`.
 
-A rank-one polarizer, mode-selective collection, or a diffracting aperture
-not modeled by multiplication is not covered by that argument. Exact equality
-is distinct from limiting high overlap at low throughput: this theorem gives
-no quantitative gap below one and does not bound the supremum. Different
+For two outputs with positive power, unit overlap modulus gives a single
+complex ratio almost everywhere by equality in Cauchy–Schwarz. Cancelling
+the analyser on the patch recovers that ratio for the incident fields.
+Continuity then gives pointwise equality because every nonempty open part
+of the patch has positive measure. For a detector integrating directly on
+the unit sphere, `eqOn_of_proportional_sphere_detector` lifts that equality
+to the open cone of rays before continuing the analytic extensions. Here
+the open-set condition applies to the **sphere measure on the sphere**.
+The ambient version, `eqOn_of_proportional_detector`, instead requires a
+measure positive on every nonempty open set of the ambient space.
+
+A rank-one polariser on a two-dimensional occupied plane, mode-selective
+collection and diffracting apertures that couple different directions are
+outside this argument. A sequence of masks may have increasing overlap and
+falling throughput. The theorem gives no uniform gap below one. Different
 interior sources can have proportional or even zero radiated far fields.
 
 ## What is proved, and what is still a hypothesis
@@ -58,11 +63,19 @@ on the retained directions lifts to the **full exterior far field**
 two sources with disjoint bounded supports and connected exterior cannot have
 nonzero proportional far fields
 (`RadiationModel.eqOn_zero_of_proportional_disjoint`, from the hypotheses of
-`RadiationModel`). The two are not yet combined into one theorem about a
-concrete detector. When applying them slice by slice, the accepted nonzero
-signal must have positive weight on the same slices where the open-patch and
-polarization hypotheses hold; a positive-measure set of qualified slices with
-zero accepted signal alone yields no contradiction.
+`RadiationModel`). The two steps are combined in
+`RadiationModel.norm_overlap_sphere_detector_lt_one_of_disjoint` and
+`RadiationModel.norm_overlap_detector_lt_one_of_disjoint`. Both require
+a faithful linear representation of the far fields by the exterior patterns.
+The two-channel [example](PhyslibQuantumOptics/Scattering/DetectorExample.lean)
+satisfies all the abstract radiation axioms, with nonzero outputs through a
+common mask in the ambient version. Its locally constant fields serve as a
+consistency check. They do not model Maxwell propagation.
+
+For multiple frequencies or unresolved variables, the same ratio must apply
+across the accepted slices. The single-frequency results give no broadband
+claim. In a slice-by-slice argument, signal must have positive weight on the
+same slices where the open-patch and polarisation hypotheses hold.
 
 `RadiationModel.rellich_ucp` assumes unique continuation through the medium.
 For material interfaces a promising route is zero extension, rather than
