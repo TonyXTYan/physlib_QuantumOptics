@@ -98,6 +98,8 @@ After a change to a statement or a docstring, run `lake env lean --run scripts/A
 CI (`.github/workflows/build.yml`) builds and checks axioms on every push and pull request,
 using the prebuilt Mathlib cache; superseded runs are cancelled.
 
+Notes for agents who change this library: [AGENTS.md](AGENTS.md). Settled decisions: `.ai/memory/results/`.
+
 ## Licence
 
 Released under the Apache License 2.0, the same licence as Physlib; see [LICENSE](LICENSE).
