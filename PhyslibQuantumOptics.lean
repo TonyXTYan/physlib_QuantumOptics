@@ -16,6 +16,8 @@ import PhyslibQuantumOptics.FrequencyComb.Comb
 import PhyslibQuantumOptics.FrequencyComb.BeatNote
 import PhyslibQuantumOptics.FrequencyComb.Detection
 import PhyslibQuantumOptics.FrequencyComb.Lines
+import PhyslibQuantumOptics.FrequencyComb.Window
+import PhyslibQuantumOptics.FrequencyComb.Passband
 import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
