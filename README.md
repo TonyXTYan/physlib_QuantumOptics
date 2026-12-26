@@ -12,4 +12,14 @@ The two-tooth example shows how the readout at 20 MHz depends on observation tim
 
 Extract the archive and follow `comb-window/README.md` to regenerate the chart and data.
 
+## Sampling a 20 MHz beat
+
+A 20 MHz beat in quadrature with the reference can disappear at 40 million samples per second. At twice the rate, every positive even sample count recovers the beat exactly in the absence of noise. The [proofs](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/2655004f4215e9b7df86488a422d2d8c03da9efc/PhyslibQuantumOptics/FrequencyComb/SampledCEO.lean) also bound the readout with errors up to 0.1 per sample.
+
+![Samples at 40 MS/s hit every zero of the 20 MHz beat. At 80 MS/s they also capture the peaks.](frequency-comb/sampled-comb/sampling.png)
+
+[Chart](frequency-comb/sampled-comb/sampling.png) · [Data](frequency-comb/sampled-comb/comparison.csv) · [Reproduction archive](frequency-comb/sampled-comb/sampled-comb.zip)
+
+Extract the archive and follow `sampled-comb/README.md` to regenerate the chart and data.
+
 These files use the library’s [Apache 2.0 licence](LICENSE).
