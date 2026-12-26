@@ -14,13 +14,17 @@ leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathl
 statement and its hypotheses. AI agents: start at [docs/README.md](docs/README.md), the same reference as
 plain text.
 
-Further dependency (Lake `require`, pinned by commit; fork of the upstream project, credited
-there):
+Further dependencies are pinned by commit through Lake.
 
 * [TonyXTYan/TauCeti](https://github.com/TonyXTYan/TauCeti) (fork of TauCetiProject/TauCeti) at
   `aa3cfad1`, the last upstream commit on Lean `v4.36.0` / Mathlib `fc4f59e5` (same Mathlib as
   above), for Osgood's lemma (holomorphic ⇒ analytic in several variables) and
   harmonic ⇒ real-analytic. Its modules build unchanged here.
+* [SheenaAsuka/Lean4EM](https://github.com/SheenaAsuka/Lean4EM/tree/ea1eae85a532908b0585b1697b163cabf729b8c1)
+  at `ea1eae85` supplies the source-free phasor equations, their vector Helmholtz equations and
+  plane waves. Its Lean and Mathlib pins are `v4.33.0`. The modules build unchanged with our
+  direct `v4.36.0` pin. Copies or substantial portions of Lean4EM must retain Sheena Asuka’s
+  [MIT notice](https://github.com/SheenaAsuka/Lean4EM/blob/ea1eae85a532908b0585b1697b163cabf729b8c1/LICENSE).
 
 ## Contents
 
@@ -57,6 +61,8 @@ there):
 | Identity theorem on E∖{0}, dim E ≥ 2 (pointwise, `IsOpenPosMeasure` a.e., or lifted from an open patch on the unit sphere), for two independent sources | `eqOn_punctured_of_eqOn_open`, `eqOn_punctured_of_ae_eqOn_open`, `farFieldExt_eqOn_of_eqOn_open`, `farFieldExt_eqOn_of_eqOn_sphere_open`, `one_lt_rank_pi`, `one_lt_rank_pi_fin_three` | proved |
 | Free-space Helmholtz Δu + κ²u = 0: solutions are real-analytic | `analyticOnNhd_of_helmholtz` | proved (harmonic ⇒ analytic from TauCeti) |
 | Unique continuation for free-space Helmholtz on a connected open set | `eqOn_zero_of_helmholtz` | proved |
+| Source-free Maxwell phasors with time factor `exp(−iωt)` and constant positive μ, ε. Each complex electric or magnetic component satisfies scalar Helmholtz with κ² = ω²με and is real-analytic in space. A component zero near one point vanishes throughout a connected open set. | `laplacian_phasorComponent`, `helmholtz_phasorComponent`, `analyticOnNhd_phasorComponent`, `analyticOnNhd_electricComponent`, `analyticOnNhd_magneticComponent`, `eqOn_zero_electricComponent`, `eqOn_zero_magneticComponent` | proved for a global Lean4EM Maxwell system with the field under study componentwise C² everywhere and the other field componentwise differentiable on the open set. Radiation conditions and scattering uniqueness remain separate. |
+| A nonzero plane wave with ω = μ = ε = 1, E along x, H along y and propagation along z satisfies these hypotheses. | `unitPlaneWave`, `unitPlaneWave_electric_origin`, `unitPlaneWave_analytic` | proved |
 | Shared angular mask, nonzero on an open patch (pointwise or a.e.), in dimension at least 2: retaining all components cannot create exact proportionality between different analytic exterior patterns | `exterior_components_proportional_of_common_mask`, `exterior_components_proportional_of_common_mask_ae` | exterior result; see [scope](APERTURE-SCOPE.md) |
 | Common angular polarisation mixing: the same identity holds if the analyser is injective on a direction-dependent subspace (in particular the 2D transverse plane `k⊥ ⊂ ℂ³`, pointwise or a.e.) | `exterior_proportional_of_injective_analyser`, `exterior_proportional_of_injective_analyser_on`, `exterior_proportional_of_injective_analyser_on_ae`, `transverseSubspace`, `exterior_transverse_proportional_of_analyser`, `exterior_transverse_proportional_of_analyser_ae` | exterior result |
 | Exterior patterns expressed as finite analytic combinations of bounded-source Fourier far fields are analytic | `analyticOnNhd_exterior_fourier_mix` | given the exterior representation |
@@ -68,7 +74,7 @@ The rows on the Schmidt decomposition, Hong–Ou–Mandel interference and many-
 many modes. The Zou–Wang–Mandel rows hold for pair states in any inner product space, with finite ensembles.
 
 No `sorry` and no added axioms: `scripts/CheckAxioms.lean` checks every declaration in the
-library, including what it uses from TauCeti, and fails unless it uses only `propext`,
+library, including what it uses from TauCeti and Lean4EM, and fails unless it uses only `propext`,
 `Classical.choice` and `Quot.sound`.
 
 ## Related libraries

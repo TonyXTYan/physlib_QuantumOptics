@@ -24,3 +24,9 @@ name = "PhyslibQuantumOptics"
 name = "TauCeti"
 git = "https://github.com/TonyXTYan/TauCeti"
 rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+# Source-free phasors. The direct Mathlib pin above overrides Lean4EM's v4.33.0.
+[[require]]
+name = "maxwell_helmholtz"
+git = "https://github.com/SheenaAsuka/Lean4EM.git"
+rev = "ea1eae85a532908b0585b1697b163cabf729b8c1"
