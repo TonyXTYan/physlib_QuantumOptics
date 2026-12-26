@@ -20,6 +20,8 @@ import PhyslibQuantumOptics.FrequencyComb.Window
 import PhyslibQuantumOptics.FrequencyComb.Passband
 import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
+import PhyslibQuantumOptics.FrequencyComb.Sampling
+import PhyslibQuantumOptics.FrequencyComb.SampledCEO
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
 import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
 import PhyslibQuantumOptics.LinearOptics.GeneralTwoPort
