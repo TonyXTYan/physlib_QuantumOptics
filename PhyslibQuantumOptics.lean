@@ -5,6 +5,8 @@ import PhyslibQuantumOptics.Analysis.FourierAnalytic
 import PhyslibQuantumOptics.Analysis.Helmholtz
 import PhyslibQuantumOptics.Scattering.RadiationModel
 import PhyslibQuantumOptics.Scattering.Aperture
+import PhyslibQuantumOptics.Scattering.Detector
+import PhyslibQuantumOptics.Scattering.DetectorExample
 import PhyslibQuantumOptics.QuantumInfo.Schmidt
 import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
 import PhyslibQuantumOptics.LinearOptics.BeamSplitter
