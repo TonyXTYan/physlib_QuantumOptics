@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-434 theorems and 115 definitions (with structures and instances) in
-28 files.
+449 theorems and 124 definitions (with structures and instances) in
+31 files.
 
 **How to find something**
 
@@ -46,6 +46,7 @@ they are out of date.
 - [Beat notes and the f-2f measurement of the carrier-envelope offset](PhyslibQuantumOptics/FrequencyComb/BeatNote.md): `PhyslibQuantumOptics.FrequencyComb.BeatNote`, 11 theorems, 1 definition
 - [Origin of the carrier-envelope offset: group and phase velocity in the cavity](PhyslibQuantumOptics/FrequencyComb/CarrierEnvelope.md): `PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope`, 4 theorems, 3 definitions
 - [Optical frequency combs, the carrier-envelope phase and second-harmonic generation](PhyslibQuantumOptics/FrequencyComb/Comb.md): `PhyslibQuantumOptics.FrequencyComb.Comb`, 39 theorems, 6 definitions
+- [When the finite f–2f beat survives](PhyslibQuantumOptics/FrequencyComb/Detection.md): `PhyslibQuantumOptics.FrequencyComb.Detection`, 9 theorems, 4 definitions
 - [Finite pulse trains: line shape (Dirichlet kernel)](PhyslibQuantumOptics/FrequencyComb/FiniteTrain.md): `PhyslibQuantumOptics.FrequencyComb.FiniteTrain`, 17 theorems, 4 definitions
 - [Comb lines from a pulse train (Fourier series)](PhyslibQuantumOptics/FrequencyComb/Lines.md): `PhyslibQuantumOptics.FrequencyComb.Lines`, 8 theorems, 3 definitions
 - [Line amplitudes of a pulse train (Poisson summation)](PhyslibQuantumOptics/FrequencyComb/Poisson.md): `PhyslibQuantumOptics.FrequencyComb.Poisson`, 21 theorems, 4 definitions
@@ -73,6 +74,8 @@ they are out of date.
 `Scattering/`
 
 - [Exact aperture proportionality for analytic exterior fields](PhyslibQuantumOptics/Scattering/Aperture.md): `PhyslibQuantumOptics.Scattering.Aperture`, 10 theorems, 1 definition
+- [Overlap after a common aperture at one frequency](PhyslibQuantumOptics/Scattering/Detector.md): `PhyslibQuantumOptics.Scattering.Detector`, 4 theorems, 1 definition
+- [Two nonzero outputs in an abstract radiation model](PhyslibQuantumOptics/Scattering/DetectorExample.md): `PhyslibQuantumOptics.Scattering.DetectorExample`, 2 theorems, 4 definitions
 - [Abstract fixed-frequency radiation problem](PhyslibQuantumOptics/Scattering/RadiationModel.md): `PhyslibQuantumOptics.Scattering.RadiationModel`, 5 theorems, 2 definitions
 
 `Sources/`
