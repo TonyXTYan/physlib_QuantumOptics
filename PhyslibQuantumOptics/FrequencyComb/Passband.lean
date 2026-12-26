@@ -57,28 +57,29 @@ theorem detectorRFCoeff_neg (frep fceo : ℝ) (s u : Finset ℤ) (a b : ℤ → 
     map_add, Complex.conj_conj]
   ring
 
-/-- In the first half-band a detector of limited bandwidth leaves just
-the CEO, its reflection and DC. The two unwanted terms enter with frequency
-differences `-2 fceo` and `-fceo`. -/
-theorem ceoReadout_in_band {frep fceo T : ℝ} (hpos : 0 < fceo)
-    (hhalf : 2 * fceo < frep) (hT : 0 < T) {H : ℝ → ℂ}
+/-- Only the offset pair and DC can contribute in the first half-band.
+This reduction applies to any response `W` as a function of signed
+frequency difference, normalised to one at zero. -/
+theorem ceo_weighted_sum {frep fceo : ℝ} (hpos : 0 < fceo)
+    (hhalf : 2 * fceo < frep) {W H : ℝ → ℂ} (hW : W 0 = 1)
     (hband : ∀ ν, frep < 2 * |ν| → H ν = 0) (s u : Finset ℤ) (a b : ℤ → ℂ) :
-    rfReadout T fceo (filteredDetector H frep fceo s u a b) =
+    (∑ ν ∈ detectorRFSet frep fceo s u,
+      H ν * detectorRFCoeff frep fceo s u a b ν * W (ν - fceo)) =
       H fceo * beatAmplitude (s ∩ u) a b +
-      H (-fceo) * conj (beatAmplitude (s ∩ u) a b) * windowResponse T (-2 * fceo) +
-      H 0 * detectorRFCoeff frep fceo s u a b 0 * windowResponse T (-fceo) := by
+      H (-fceo) * conj (beatAmplitude (s ∩ u) a b) * W (-2 * fceo) +
+      H 0 * detectorRFCoeff frep fceo s u a b 0 * W (-fceo) := by
   let S : Finset ℝ := {fceo, -fceo, 0}
   have hs : S ⊆ detectorRFSet frep fceo s u := by
     intro ν hν
     simp only [S, Finset.mem_insert, Finset.mem_singleton] at hν
     rcases hν with rfl | rfl | rfl <;> simp [detectorRFSet]
-  rw [filteredDetector, rfReadout_eq_sum, ← Finset.sum_subset hs]
+  rw [← Finset.sum_subset hs]
   · have hp : fceo ∉ ({-fceo, 0} : Finset ℝ) := by
       simp [hpos.ne', show fceo ≠ -fceo by linarith]
     have hn : -fceo ∉ ({0} : Finset ℝ) := by simp [hpos.ne']
     unfold S
     rw [Finset.sum_insert hp, Finset.sum_insert hn, Finset.sum_singleton,
-      detectorRFCoeff_neg, detectorRFCoeff_at_ceo hpos hhalf, sub_self, windowResponse_zero hT,
+      detectorRFCoeff_neg, detectorRFCoeff_at_ceo hpos hhalf, sub_self, hW,
       show -fceo - fceo = -2 * fceo by ring, zero_sub, mul_one, add_assoc]
   · intro ν _ hν
     by_cases h : frep < 2 * |ν|
@@ -93,6 +94,19 @@ theorem ceoReadout_in_band {frep fceo T : ℝ} (hpos : 0 < fceo)
       · rw [abs_of_pos hpos'] at hle
         exact detectorRFCoeff_eq_zero_off_ceo hpos hhalf hpos' hle hν.1 _ _ _ _
     rw [hz, mul_zero, zero_mul]
+
+/-- In the first half-band a detector of limited bandwidth leaves just
+the CEO, its reflection and DC. The two unwanted terms enter with frequency
+differences `-2 fceo` and `-fceo`. -/
+theorem ceoReadout_in_band {frep fceo T : ℝ} (hpos : 0 < fceo)
+    (hhalf : 2 * fceo < frep) (hT : 0 < T) {H : ℝ → ℂ}
+    (hband : ∀ ν, frep < 2 * |ν| → H ν = 0) (s u : Finset ℤ) (a b : ℤ → ℂ) :
+    rfReadout T fceo (filteredDetector H frep fceo s u a b) =
+      H fceo * beatAmplitude (s ∩ u) a b +
+      H (-fceo) * conj (beatAmplitude (s ∩ u) a b) * windowResponse T (-2 * fceo) +
+      H 0 * detectorRFCoeff frep fceo s u a b 0 * windowResponse T (-fceo) := by
+  rw [filteredDetector, rfReadout_eq_sum]
+  exact ceo_weighted_sum hpos hhalf (windowResponse_zero hT) hband s u a b
 
 /-- For any positive duration, a DC-rejecting filter confined to the first
 half-band, with conjugate gains at opposite offsets, gives a nonzero

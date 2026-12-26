@@ -34,6 +34,31 @@ theorem PhyslibQuantumOptics.detectorRFCoeff_neg (frep fceo : ℝ) (s u : Finset
     (starRingEnd ℂ) (PhyslibQuantumOptics.detectorRFCoeff frep fceo s u a b ν)
 ```
 
+### `PhyslibQuantumOptics.ceo_weighted_sum`
+
+Only the offset pair and DC can contribute in the first half-band.
+This reduction applies to any response `W` as a function of signed
+frequency difference, normalised to one at zero.
+
+```lean
+theorem PhyslibQuantumOptics.ceo_weighted_sum {frep fceo : ℝ} (hpos : 0 < fceo) (hhalf : 2 * fceo < frep)
+  {W H : ℝ → ℂ} (hW : W 0 = 1) (hband : ∀ (ν : ℝ), frep < 2 * |ν| → H ν = 0) (s u : Finset ℤ)
+  (a b : ℤ → ℂ) :
+  ∑ ν ∈ PhyslibQuantumOptics.detectorRFSet frep fceo s u,
+      H ν * PhyslibQuantumOptics.detectorRFCoeff frep fceo s u a b ν * W (ν - fceo) =
+    H fceo * PhyslibQuantumOptics.beatAmplitude (s ∩ u) a b +
+        H (-fceo) * (starRingEnd ℂ) (PhyslibQuantumOptics.beatAmplitude (s ∩ u) a b) *
+          W (-2 * fceo) +
+      H 0 * PhyslibQuantumOptics.detectorRFCoeff frep fceo s u a b 0 * W (-fceo)
+```
+
+Hypotheses:
+
+- `hpos : 0 < fceo`
+- `hhalf : 2 * fceo < frep`
+- `hW : W 0 = 1`
+- `hband : ∀ (ν : ℝ), frep < 2 * |ν| → H ν = 0`
+
 ### `PhyslibQuantumOptics.ceoReadout_in_band`
 
 In the first half-band a detector of limited bandwidth leaves just
