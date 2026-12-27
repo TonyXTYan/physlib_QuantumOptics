@@ -12,4 +12,4 @@ Index of active memory files. One line per file.
 
 ## Session handoffs
 
-- [27 Dec 2026 · Sampled comb readout](../sessions/2026-12-27-sampled-comb/handoff.md) covers PR #16 and the sampling jitter bound proposed in #17.
+- [27 Dec 2026 · Sampled comb readout](../sessions/2026-12-27-sampled-comb/handoff.md) covers PR #16 and the sharp clock-jitter bounds for #17.
