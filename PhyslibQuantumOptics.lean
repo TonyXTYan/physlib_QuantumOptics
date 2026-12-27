@@ -31,3 +31,5 @@ import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence
 import PhyslibQuantumOptics.Sources.PhotonSequence
 import PhyslibQuantumOptics.Sources.FluorescenceReadout
+import PhyslibQuantumOptics.Sources.DrivenFluorescence
+import PhyslibQuantumOptics.Sources.CountWindows

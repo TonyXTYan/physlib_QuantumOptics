@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-471 theorems and 133 definitions (with structures and instances) in
-33 files.
+494 theorems and 140 definitions (with structures and instances) in
+35 files.
 
 **How to find something**
 
@@ -77,6 +77,8 @@ they are out of date.
 
 `Sources/`
 
+- [Antibunching and fluctuations in a counting window](PhyslibQuantumOptics/Sources/CountWindows.md): `PhyslibQuantumOptics.Sources.CountWindows`, 8 theorems, 3 definitions
+- [Counting photons from a driven atom](PhyslibQuantumOptics/Sources/DrivenFluorescence.md): `PhyslibQuantumOptics.Sources.DrivenFluorescence`, 15 theorems, 4 definitions
 - [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
 - [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
