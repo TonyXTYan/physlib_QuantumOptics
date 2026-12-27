@@ -39,3 +39,11 @@ import PhyslibQuantumOptics.Sources.Renewal
 import PhyslibQuantumOptics.Sources.RenewalMoments
 import PhyslibQuantumOptics.Sources.CountLaw
 import PhyslibQuantumOptics.Sources.CountTail
+import PhyslibQuantumOptics.Sources.CountBranches
+import PhyslibQuantumOptics.Sources.JointWindows
+import PhyslibQuantumOptics.Sources.CountRecords
+import PhyslibQuantumOptics.Sources.CountMoments
+import PhyslibQuantumOptics.Sources.JointCovariance
+import PhyslibQuantumOptics.Sources.IdealWindows
+import PhyslibQuantumOptics.Sources.WindowMemory
+import PhyslibQuantumOptics.Sources.MemoryBounds

@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-528 theorems and 151 definitions (with structures and instances) in
-41 files.
+578 theorems and 167 definitions (with structures and instances) in
+49 files.
 
 **How to find something**
 
@@ -77,13 +77,20 @@ they are out of date.
 
 `Sources/`
 
+- [Evolution resolved by the number of registered photons](PhyslibQuantumOptics/Sources/CountBranches.md): `PhyslibQuantumOptics.Sources.CountBranches`, 7 theorems, 1 definition
 - [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
 - [An ideal count distribution for a driven two-level atom](PhyslibQuantumOptics/Sources/CountLaw.md): `PhyslibQuantumOptics.Sources.CountLaw`, 7 theorems, 2 definitions
+- [A marked photon and the mean count](PhyslibQuantumOptics/Sources/CountMoments.md): `PhyslibQuantumOptics.Sources.CountMoments`, 5 theorems, 1 definition
+- [Any finite sequence of photon-count windows](PhyslibQuantumOptics/Sources/CountRecords.md): `PhyslibQuantumOptics.Sources.CountRecords`, 8 theorems, 2 definitions
 - [An exponential bound on omitted photon counts](PhyslibQuantumOptics/Sources/CountTail.md): `PhyslibQuantumOptics.Sources.CountTail`, 2 theorems, 0 definitions
 - [Antibunching and fluctuations in a counting window](PhyslibQuantumOptics/Sources/CountWindows.md): `PhyslibQuantumOptics.Sources.CountWindows`, 8 theorems, 3 definitions
 - [Counting photons from a driven atom](PhyslibQuantumOptics/Sources/DrivenFluorescence.md): `PhyslibQuantumOptics.Sources.DrivenFluorescence`, 15 theorems, 4 definitions
 - [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
 - [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
+- [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
+- [Covariance from two marked photons](PhyslibQuantumOptics/Sources/JointCovariance.md): `PhyslibQuantumOptics.Sources.JointCovariance`, 4 theorems, 1 definition
+- [Joint counts with an unobserved gap](PhyslibQuantumOptics/Sources/JointWindows.md): `PhyslibQuantumOptics.Sources.JointWindows`, 11 theorems, 5 definitions
+- [How a gap erases the memory of fluorescence counts](PhyslibQuantumOptics/Sources/MemoryBounds.md): `PhyslibQuantumOptics.Sources.MemoryBounds`, 3 theorems, 0 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
 - [First photon and renewal of the fluorescence rate](PhyslibQuantumOptics/Sources/NoJump.md): `PhyslibQuantumOptics.Sources.NoJump`, 13 theorems, 5 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
@@ -94,3 +101,4 @@ they are out of date.
 - [The return of a two-level atom to its steady population](PhyslibQuantumOptics/Sources/Resonance.md): `PhyslibQuantumOptics.Sources.Resonance`, 10 theorems, 5 definitions
 - [Bounds on the rise and decay of the fluorescence correlation](PhyslibQuantumOptics/Sources/ResonanceBounds.md): `PhyslibQuantumOptics.Sources.ResonanceBounds`, 6 theorems, 0 definitions
 - [The two-mode squeezed vacuum, from the squeezing Hamiltonian](PhyslibQuantumOptics/Sources/SqueezedVacuum.md): `PhyslibQuantumOptics.Sources.SqueezedVacuum`, 42 theorems, 14 definitions
+- [Covariance from one-window variances](PhyslibQuantumOptics/Sources/WindowMemory.md): `PhyslibQuantumOptics.Sources.WindowMemory`, 3 theorems, 2 definitions
