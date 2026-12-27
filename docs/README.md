@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-434 theorems and 115 definitions (with structures and instances) in
-28 files.
+471 theorems and 133 definitions (with structures and instances) in
+33 files.
 
 **How to find something**
 
@@ -77,7 +77,12 @@ they are out of date.
 
 `Sources/`
 
+- [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
+- [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
+- [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions
+- [The return of a two-level atom to its steady population](PhyslibQuantumOptics/Sources/Resonance.md): `PhyslibQuantumOptics.Sources.Resonance`, 10 theorems, 5 definitions
+- [Bounds on the rise and decay of the fluorescence correlation](PhyslibQuantumOptics/Sources/ResonanceBounds.md): `PhyslibQuantumOptics.Sources.ResonanceBounds`, 6 theorems, 0 definitions
 - [The two-mode squeezed vacuum, from the squeezing Hamiltonian](PhyslibQuantumOptics/Sources/SqueezedVacuum.md): `PhyslibQuantumOptics.Sources.SqueezedVacuum`, 42 theorems, 14 definitions
