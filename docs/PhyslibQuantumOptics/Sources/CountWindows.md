@@ -21,11 +21,12 @@ it is perfectly antibunched at the origin.
 
 ## Hypotheses
 
-Assume the stationary ideal photon-counting regression model. In a
+Use the stationary ideal photon-counting regression model. In a
 window of duration T the first moment is the rate times T, and the
 second factorial moment is the integral of the ordered pair density
-over distinct times. This models the moments directly. It does not
-construct a stochastic point process or model detector imperfections.
+over distinct times. The companion CountLaw module derives these
+moments for an ideal quantum jump count in one window. Neither
+result assumes a detector model with inefficiency or dead time.
 The drive is nonzero, Γ > 0 and all frequencies are angular.
 
 ### `PhyslibQuantumOptics.Fluorescence.factorialMoment`

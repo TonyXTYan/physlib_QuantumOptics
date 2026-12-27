@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-494 theorems and 140 definitions (with structures and instances) in
-35 files.
+528 theorems and 151 definitions (with structures and instances) in
+41 files.
 
 **How to find something**
 
@@ -77,14 +77,20 @@ they are out of date.
 
 `Sources/`
 
+- [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
+- [An ideal count distribution for a driven two-level atom](PhyslibQuantumOptics/Sources/CountLaw.md): `PhyslibQuantumOptics.Sources.CountLaw`, 7 theorems, 2 definitions
+- [An exponential bound on omitted photon counts](PhyslibQuantumOptics/Sources/CountTail.md): `PhyslibQuantumOptics.Sources.CountTail`, 2 theorems, 0 definitions
 - [Antibunching and fluctuations in a counting window](PhyslibQuantumOptics/Sources/CountWindows.md): `PhyslibQuantumOptics.Sources.CountWindows`, 8 theorems, 3 definitions
 - [Counting photons from a driven atom](PhyslibQuantumOptics/Sources/DrivenFluorescence.md): `PhyslibQuantumOptics.Sources.DrivenFluorescence`, 15 theorems, 4 definitions
 - [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
 - [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
+- [First photon and renewal of the fluorescence rate](PhyslibQuantumOptics/Sources/NoJump.md): `PhyslibQuantumOptics.Sources.NoJump`, 13 theorems, 5 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
 - [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions
+- [Photon counts from successive waiting times](PhyslibQuantumOptics/Sources/Renewal.md): `PhyslibQuantumOptics.Sources.Renewal`, 7 theorems, 3 definitions
+- [Factorial moments from a renewal equation](PhyslibQuantumOptics/Sources/RenewalMoments.md): `PhyslibQuantumOptics.Sources.RenewalMoments`, 2 theorems, 0 definitions
 - [The return of a two-level atom to its steady population](PhyslibQuantumOptics/Sources/Resonance.md): `PhyslibQuantumOptics.Sources.Resonance`, 10 theorems, 5 definitions
 - [Bounds on the rise and decay of the fluorescence correlation](PhyslibQuantumOptics/Sources/ResonanceBounds.md): `PhyslibQuantumOptics.Sources.ResonanceBounds`, 6 theorems, 0 definitions
 - [The two-mode squeezed vacuum, from the squeezing Hamiltonian](PhyslibQuantumOptics/Sources/SqueezedVacuum.md): `PhyslibQuantumOptics.Sources.SqueezedVacuum`, 42 theorems, 14 definitions
