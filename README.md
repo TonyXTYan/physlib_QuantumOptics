@@ -22,4 +22,16 @@ A 20 MHz beat in quadrature with the reference can disappear at 40 million sampl
 
 Extract the archive and follow `sampled-comb/README.md` to regenerate the chart and data.
 
+## Clock jitter in a quadrature readout
+
+With 1 ns of timing error and additive errors up to 0.1 per sample, the 20 MHz example still has magnitude below 0.61 at 40 MS/s and above 1.88 at 80 MS/s. Any positive even sample count works. [The jitter estimate](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/e9a929e3cdf179f896380139fc946d5cc6cd6e3b/PhyslibQuantumOptics/FrequencyComb/TimingJitter.lean#L110) uses the nominal clock for mixing and the actual sampling times for the current.
+
+[The sharp threshold criterion](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/e9a929e3cdf179f896380139fc946d5cc6cd6e3b/PhyslibQuantumOptics/FrequencyComb/QuadratureTiming.lean#L203) characterises all strict separating thresholds. With the same additive error budget, numerical evaluation places the limit for threshold one near 1.806 ns. The last gap between the two magnitude ranges closes near 3.334 ns.
+
+![A common delay rotates the complex readout when the mixer uses nominal times. The sharp threshold interval shrinks as the timing budget grows.](frequency-comb/clock-jitter/clock-jitter.png)
+
+[Chart](frequency-comb/clock-jitter/clock-jitter.png) · [Data](frequency-comb/clock-jitter/comparison.csv) · [Reproduction archive](frequency-comb/clock-jitter/clock-jitter.zip)
+
+Extract the archive and follow `clock-jitter/README.md` to check the error records, repeat the 401-point sweep and regenerate the files.
+
 These files use the library’s [Apache 2.0 licence](LICENSE).
