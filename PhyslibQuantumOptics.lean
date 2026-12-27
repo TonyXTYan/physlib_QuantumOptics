@@ -22,6 +22,9 @@ import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
 import PhyslibQuantumOptics.FrequencyComb.Sampling
 import PhyslibQuantumOptics.FrequencyComb.SampledCEO
+import PhyslibQuantumOptics.FrequencyComb.TimingJitter
+import PhyslibQuantumOptics.FrequencyComb.JitteredCEO
+import PhyslibQuantumOptics.FrequencyComb.QuadratureTiming
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
 import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
 import PhyslibQuantumOptics.LinearOptics.GeneralTwoPort
