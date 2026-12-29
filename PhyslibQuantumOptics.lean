@@ -39,6 +39,12 @@ import PhyslibQuantumOptics.Sources.SqueezedVacuum
 import PhyslibQuantumOptics.Sources.CVSource
 import PhyslibQuantumOptics.Sources.CVMehler
 import PhyslibQuantumOptics.Sources.GaussianPair
+import PhyslibQuantumOptics.Sources.ParityProjector
+import PhyslibQuantumOptics.Sources.ParityNumber
+import PhyslibQuantumOptics.Sources.ParityBell
+import PhyslibQuantumOptics.Sources.ParityReadout
+import PhyslibQuantumOptics.Sources.CVLimit
+import PhyslibQuantumOptics.Sources.ParityExample
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
 import PhyslibQuantumOptics.Sources.ClauserHorne

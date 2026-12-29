@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-983 theorems and 360 definitions (with structures and instances) in
-96 files.
+1024 theorems and 376 definitions (with structures and instances) in
+102 files.
 
 **How to find something**
 
@@ -94,6 +94,7 @@ they are out of date.
 - [Two unequal threshold counters with background](PhyslibQuantumOptics/Sources/BellReadout.md): `PhyslibQuantumOptics.Sources.BellReadout`, 13 theorems, 8 definitions
 - [Bell trials with local time tags](PhyslibQuantumOptics/Sources/BellTiming.md): `PhyslibQuantumOptics.Sources.BellTiming`, 14 theorems, 18 definitions
 - [Deterministic analysis of time and frequency bins](PhyslibQuantumOptics/Sources/BinBell.md): `PhyslibQuantumOptics.Sources.BinBell`, 10 theorems, 4 definitions
+- [A family of displaced parity settings approaching the CHSH supremum](PhyslibQuantumOptics/Sources/CVLimit.md): `PhyslibQuantumOptics.Sources.CVLimit`, 3 theorems, 3 definitions
 - [From the pair creation Hamiltonian to the position wavefunction](PhyslibQuantumOptics/Sources/CVMehler.md): `PhyslibQuantumOptics.Sources.CVMehler`, 2 theorems, 0 definitions
 - [Continuous variables of a squeezed pair](PhyslibQuantumOptics/Sources/CVSource.md): `PhyslibQuantumOptics.Sources.CVSource`, 6 theorems, 6 definitions
 - [A Clauser–Horne test that keeps every trial](PhyslibQuantumOptics/Sources/ClauserHorne.md): `PhyslibQuantumOptics.Sources.ClauserHorne`, 9 theorems, 5 definitions
@@ -132,6 +133,11 @@ they are out of date.
 - [Optical click laws as binary Bell tables](PhyslibQuantumOptics/Sources/OpticalTable.md): `PhyslibQuantumOptics.Sources.OpticalTable`, 10 theorems, 2 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
+- [CHSH for displaced parity on two squeezed modes](PhyslibQuantumOptics/Sources/ParityBell.md): `PhyslibQuantumOptics.Sources.ParityBell`, 12 theorems, 1 definition
+- [A finite displaced-parity experiment](PhyslibQuantumOptics/Sources/ParityExample.md): `PhyslibQuantumOptics.Sources.ParityExample`, 7 theorems, 5 definitions
+- [Reflection measures the parity of the displaced number](PhyslibQuantumOptics/Sources/ParityNumber.md): `PhyslibQuantumOptics.Sources.ParityNumber`, 4 theorems, 2 definitions
+- [Joint displaced-parity projections on the position wavefunction](PhyslibQuantumOptics/Sources/ParityProjector.md): `PhyslibQuantumOptics.Sources.ParityProjector`, 5 theorems, 3 definitions
+- [Independent dropout of parity records](PhyslibQuantumOptics/Sources/ParityReadout.md): `PhyslibQuantumOptics.Sources.ParityReadout`, 10 theorems, 2 definitions
 - [Path Bell pairs in two Mach–Zehnder interferometers](PhyslibQuantumOptics/Sources/PathBell.md): `PhyslibQuantumOptics.Sources.PathBell`, 9 theorems, 2 definitions
 - [From four misaligned analysers to monitored Bell evidence](PhyslibQuantumOptics/Sources/PhotonBudget.md): `PhyslibQuantumOptics.Sources.PhotonBudget`, 10 theorems, 2 definitions
 - [Visibility, finite extinction and threshold counters](PhyslibQuantumOptics/Sources/PhotonNoise.md): `PhyslibQuantumOptics.Sources.PhotonNoise`, 13 theorems, 8 definitions
