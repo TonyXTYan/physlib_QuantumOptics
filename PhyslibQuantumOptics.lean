@@ -38,6 +38,11 @@ import PhyslibQuantumOptics.Sources.PairStatistics
 import PhyslibQuantumOptics.Sources.SqueezedVacuum
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
+import PhyslibQuantumOptics.Sources.ClauserHorne
+import PhyslibQuantumOptics.Sources.BellTiming
+import PhyslibQuantumOptics.Sources.BellPhotons
+import PhyslibQuantumOptics.Sources.BellReadout
+import PhyslibQuantumOptics.Sources.Eberhard
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence
