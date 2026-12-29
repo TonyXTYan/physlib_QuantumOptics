@@ -664,6 +664,22 @@ PhyslibQuantumOptics.Counting.marked_add	theorem	docs/PhyslibQuantumOptics/Sourc
 PhyslibQuantumOptics.Counting.hasSum_marked	theorem	docs/PhyslibQuantumOptics/Sources/CountMoments.md	PhyslibQuantumOptics/Sources/CountMoments.lean	The mean output weighted by the count equals the integral with one marked jump.
 PhyslibQuantumOptics.Counting.mean_count	theorem	docs/PhyslibQuantumOptics/Sources/CountMoments.md	PhyslibQuantumOptics/Sources/CountMoments.lean	Mean count for an arbitrary initial state, retaining the dependence of the bright rate on the dynamics during the window.
 PhyslibQuantumOptics.Counting.stationary_mean	theorem	docs/PhyslibQuantumOptics/Sources/CountMoments.md	PhyslibQuantumOptics/Sources/CountMoments.lean	Under stationary input the expected registered count is the initial registration rate times the duration.
+PhyslibQuantumOptics.CountParity.report	def	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	Recursively sum both possible decisions at every gate.
+PhyslibQuantumOptics.CountParity.nonneg	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.total	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.response	def	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	Mean of the reported sign at one position.
+PhyslibQuantumOptics.CountParity.moment	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.report_eq	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.perm	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	Exchangeability of resolved gates is a consequence of the model.
+PhyslibQuantumOptics.CountParity.kernel	def	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	k designated signals among N positions, with k ≤ N in applications.
+PhyslibQuantumOptics.CountParity.kernel_eq	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.bias	def	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	A fair random input sign gives this output mean.
+PhyslibQuantumOptics.CountParity.response_sum	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.response_difference	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.gain_mem	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.bias_gain_le	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	
+PhyslibQuantumOptics.CountParity.clean	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	With zero background the bias is the probability of missing the designated signal, while the transverse gain equals the efficiency.
+PhyslibQuantumOptics.CountParity.blind	theorem	docs/PhyslibQuantumOptics/Sources/CountParity.md	PhyslibQuantumOptics/Sources/CountParity.lean	A blind counter without background returns even on every string.
 PhyslibQuantumOptics.Counting.record	def	docs/PhyslibQuantumOptics/Sources/CountRecords.md	PhyslibQuantumOptics/Sources/CountRecords.lean	Joint weight of a finite count record x, starting from ρ.
 PhyslibQuantumOptics.Counting.record_nonneg	theorem	docs/PhyslibQuantumOptics/Sources/CountRecords.md	PhyslibQuantumOptics/Sources/CountRecords.lean	Nonnegative weight of every possible record.
 PhyslibQuantumOptics.Counting.hasSum_record	theorem	docs/PhyslibQuantumOptics/Sources/CountRecords.md	PhyslibQuantumOptics/Sources/CountRecords.lean	The weights of all complete records sum to the initial weight, including when the input itself is conditional on earlier counts.

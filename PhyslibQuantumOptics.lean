@@ -119,6 +119,7 @@ import PhyslibQuantumOptics.Sources.WindowMemory
 import PhyslibQuantumOptics.Sources.MemoryBounds
 import PhyslibQuantumOptics.Sources.DetectedDynamics
 import PhyslibQuantumOptics.Sources.CountResponse
+import PhyslibQuantumOptics.Sources.CountParity
 import PhyslibQuantumOptics.Sources.DetectorCovariance
 import PhyslibQuantumOptics.Sources.DetectorEffect
 import PhyslibQuantumOptics.Sources.QuietWindows

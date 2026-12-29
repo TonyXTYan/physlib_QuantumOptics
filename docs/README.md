@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1159 theorems and 441 definitions (with structures and instances) in
-126 files.
+1171 theorems and 445 definitions (with structures and instances) in
+127 files.
 
 **How to find something**
 
@@ -104,6 +104,7 @@ they are out of date.
 - [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
 - [An ideal count distribution for a driven two-level atom](PhyslibQuantumOptics/Sources/CountLaw.md): `PhyslibQuantumOptics.Sources.CountLaw`, 7 theorems, 2 definitions
 - [A marked photon and the mean count](PhyslibQuantumOptics/Sources/CountMoments.md): `PhyslibQuantumOptics.Sources.CountMoments`, 5 theorems, 1 definition
+- [Parity from independent threshold gates](PhyslibQuantumOptics/Sources/CountParity.md): `PhyslibQuantumOptics.Sources.CountParity`, 12 theorems, 4 definitions
 - [Any finite sequence of photon-count windows](PhyslibQuantumOptics/Sources/CountRecords.md): `PhyslibQuantumOptics.Sources.CountRecords`, 8 theorems, 2 definitions
 - [The distribution seen by an inefficient photon counter](PhyslibQuantumOptics/Sources/CountResponse.md): `PhyslibQuantumOptics.Sources.CountResponse`, 8 theorems, 5 definitions
 - [An exponential bound on omitted photon counts](PhyslibQuantumOptics/Sources/CountTail.md): `PhyslibQuantumOptics.Sources.CountTail`, 2 theorems, 0 definitions
