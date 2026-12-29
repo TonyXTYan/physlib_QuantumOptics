@@ -61,6 +61,11 @@ import PhyslibQuantumOptics.Sources.ParityPhase
 import PhyslibQuantumOptics.Sources.PhaseBorn
 import PhyslibQuantumOptics.Sources.PhaseGeometry
 import PhyslibQuantumOptics.Sources.PhaseOptimum
+import PhyslibQuantumOptics.Sources.ReferenceAxes
+import PhyslibQuantumOptics.Sources.ReferenceBell
+import PhyslibQuantumOptics.Sources.ReferenceNoise
+import PhyslibQuantumOptics.Sources.ReferenceTest
+import PhyslibQuantumOptics.Sources.ReferenceTwirl
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
 import PhyslibQuantumOptics.Sources.ClauserHorne

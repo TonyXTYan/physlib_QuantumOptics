@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1103 theorems and 417 definitions (with structures and instances) in
-118 files.
+1145 theorems and 437 definitions (with structures and instances) in
+123 files.
 
 **How to find something**
 
@@ -161,6 +161,11 @@ they are out of date.
 - [Exact local threshold with visibility, finite extinction and loss](PhyslibQuantumOptics/Sources/PhotonThreshold.md): `PhyslibQuantumOptics.Sources.PhotonThreshold`, 3 theorems, 0 definitions
 - [Polarisation Bell pairs and the four joint output probabilities](PhyslibQuantumOptics/Sources/PolarisationBell.md): `PhyslibQuantumOptics.Sources.PolarisationBell`, 14 theorems, 14 definitions
 - [Distinguishing shelving by two empty windows](PhyslibQuantumOptics/Sources/QuietWindows.md): `PhyslibQuantumOptics.Sources.QuietWindows`, 6 theorems, 2 definitions
+- [CHSH with a finite shared phase reference](PhyslibQuantumOptics/Sources/ReferenceAxes.md): `PhyslibQuantumOptics.Sources.ReferenceAxes`, 15 theorems, 1 definition
+- [Born probabilities with two finite phase references](PhyslibQuantumOptics/Sources/ReferenceBell.md): `PhyslibQuantumOptics.Sources.ReferenceBell`, 7 theorems, 5 definitions
+- [Independent phase slips in the references](PhyslibQuantumOptics/Sources/ReferenceNoise.md): `PhyslibQuantumOptics.Sources.ReferenceNoise`, 5 theorems, 4 definitions
+- [A finite phase reference for a single delocalised particle](PhyslibQuantumOptics/Sources/ReferenceTest.md): `PhyslibQuantumOptics.Sources.ReferenceTest`, 5 theorems, 7 definitions
+- [Sharing a phase without sharing an entangled reference](PhyslibQuantumOptics/Sources/ReferenceTwirl.md): `PhyslibQuantumOptics.Sources.ReferenceTwirl`, 10 theorems, 3 definitions
 - [Remote CHSH with an optical herald and two atomic readouts](PhyslibQuantumOptics/Sources/RemoteBell.md): `PhyslibQuantumOptics.Sources.RemoteBell`, 15 theorems, 8 definitions
 - [Conditioning on a central herald before the settings](PhyslibQuantumOptics/Sources/RemoteHerald.md): `PhyslibQuantumOptics.Sources.RemoteHerald`, 10 theorems, 9 definitions
 - [Remote-spin signal and packet mismatch](PhyslibQuantumOptics/Sources/RemoteSignal.md): `PhyslibQuantumOptics.Sources.RemoteSignal`, 7 theorems, 1 definition

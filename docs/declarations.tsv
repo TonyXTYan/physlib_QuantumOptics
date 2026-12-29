@@ -1367,6 +1367,68 @@ PhyslibQuantumOptics.Detector.shelved	def	docs/PhyslibQuantumOptics/Sources/Quie
 PhyslibQuantumOptics.Detector.gate_comparison	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	A numerical bound for two live gates of twenty lifetimes each.
 PhyslibQuantumOptics.Detector.ordinary_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	The two-level probability is below 1.3 per cent throughout the detuning band.
 PhyslibQuantumOptics.Detector.shelved_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	More than a tenth of the matched shelving records are empty in both gates, even counting only atoms initially dark that never returned.
+PhyslibQuantumOptics.Reference.visibility_range	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.contrast_bound	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.table_eq	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Equivalent table with unit weight and signed transverse contrast.
+PhyslibQuantumOptics.Reference.valid	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.marginals	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.corr	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.tilted	def	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Alice measures Z and X.
+PhyslibQuantumOptics.Reference.tilted_score	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.bound	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Every facet and all polar angles obey the same bound.
+PhyslibQuantumOptics.Reference.maximum	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	The exact maximum for this family of analysers at fixed phases.
+PhyslibQuantumOptics.Reference.tilted_violation_iff	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
+PhyslibQuantumOptics.Reference.all_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	A missing reference or a phase difference in quadrature removes all interference accessible to the fixed real measurement planes.
+PhyslibQuantumOptics.Reference.nine	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Each reference occupies just ten levels, zero through nine.
+PhyslibQuantumOptics.Reference.strict	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	At finite cut-offs even the best real-plane score is strictly below the Tsirelson bound.
+PhyslibQuantumOptics.Reference.aligned_limit	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Equal, aligned references recover the Tsirelson score in the limit.
+PhyslibQuantumOptics.Reference.visibility	def	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	A single reference's transverse visibility.
+PhyslibQuantumOptics.Reference.contrast	def	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Signed transverse contrast in the two fixed real measurement planes.
+PhyslibQuantumOptics.Reference.overlap	def	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Reference overlap for a pair of signal labels at equal local total.
+PhyslibQuantumOptics.Reference.overlap_diag	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	
+PhyslibQuantumOptics.Reference.overlap_conj	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	
+PhyslibQuantumOptics.Reference.overlap_step	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Only neighbours survive, and each contributes the same phase.
+PhyslibQuantumOptics.Reference.reduced	def	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Row i, column j in the density-matrix contraction order.
+PhyslibQuantumOptics.Reference.reduce_test	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	
+PhyslibQuantumOptics.Reference.reduced_diag	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Every occupation contributes to the diagonal, including the singleton sectors at zero and N + 1.
+PhyslibQuantumOptics.Reference.reduced_cross	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	The transverse entry acquires one unit of the reference phase and the overlap of neighbouring occupations.
+PhyslibQuantumOptics.Reference.table	def	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	Born table for a single particle and the two product references.
+PhyslibQuantumOptics.Reference.probability	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceBell.md	PhyslibQuantumOptics/Sources/ReferenceBell.lean	The entire binary law, with fair marginals and no discarded sectors.
+PhyslibQuantumOptics.Reference.slip	def	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	Law of the independent binary error at one station.
+PhyslibQuantumOptics.Reference.shift	def	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	A phase change by half a turn reverses the sign of every odd-occupation amplitude.
+PhyslibQuantumOptics.Reference.noisy	def	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	The record without access to either error bit.
+PhyslibQuantumOptics.Reference.meanCos	def	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	The surviving cosine of the relative phase, averaged over the errors.
+PhyslibQuantumOptics.Reference.meanCos_bound	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	
+PhyslibQuantumOptics.Reference.noisy_eq	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	The effective phase is a parameter of the observed law.
+PhyslibQuantumOptics.Reference.noisy_maximum	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	
+PhyslibQuantumOptics.Reference.washed	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	A fair random sign at just one station removes the full transverse contribution to all sixteen probabilities.
+PhyslibQuantumOptics.Reference.noisy_all_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	A biased flip can reverse the preferred tilt.
+PhyslibQuantumOptics.Reference.Port	abbrev	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Logical signal label and physical reference occupation.
+PhyslibQuantumOptics.Reference.total	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Total local occupation.
+PhyslibQuantumOptics.Reference.flat	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	A flat superposition of the occupations from zero to N.
+PhyslibQuantumOptics.Reference.flat_norm	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	
+PhyslibQuantumOptics.Reference.flat_unit	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	
+PhyslibQuantumOptics.Reference.ket	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	The signal is (|01⟩ + |10⟩)/√2 in physical occupations.
+PhyslibQuantumOptics.Reference.density	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Joint signal and reference density at fixed phases.
+PhyslibQuantumOptics.Reference.density_positive	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	
+PhyslibQuantumOptics.Reference.density_trace	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	
+PhyslibQuantumOptics.Reference.kraus	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Record the local total and one bit.
+PhyslibQuantumOptics.Reference.kraus_effect	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	
+PhyslibQuantumOptics.Reference.test	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	A pair of local binary POVMs satisfying the number superselection rule.
+PhyslibQuantumOptics.Reference.count	def	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	Joint reference occupation, excluding the one signal particle.
+PhyslibQuantumOptics.Reference.count_lt	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.shifted	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.rotate	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.shared	def	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	The same uniformly random angle on both reference modes.
+PhyslibQuantumOptics.Reference.shared_mixture	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	Each term supplies one product of local reference vectors.
+PhyslibQuantumOptics.Reference.shared_positive	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.shared_trace	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.shared_conserves	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	The complete state respects global particle-number superselection.
+PhyslibQuantumOptics.Reference.shared_table	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	Common phase averaging is invisible even to arbitrary allowed tests.
+PhyslibQuantumOptics.Reference.independent	def	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	Two independently averaged reference phases.
+PhyslibQuantumOptics.Reference.independent_twirl_eq	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	
+PhyslibQuantumOptics.Reference.independent_local	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceTwirl.md	PhyslibQuantumOptics/Sources/ReferenceTwirl.lean	Once the reference occupations are incoherent, distinct signal occupations also cannot interfere in any legal experiment.
 PhyslibQuantumOptics.Remote.Setup.table	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Atomic decisions on the heralded ensemble, including accidental flags.
 PhyslibQuantumOptics.Remote.Setup.from_herald	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Both response matrices act on the entire conditional table.
 PhyslibQuantumOptics.Remote.Setup.equivalent	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Equality of equatorial data with a matched-contrast ion experiment.
