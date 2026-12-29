@@ -594,6 +594,9 @@ PhyslibQuantumOptics.PhotonCHSH.Bins.time_local_iff	theorem	docs/PhyslibQuantumO
 PhyslibQuantumOptics.PhotonCHSH.Bins.frequency_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	The same criterion holds with independently set converter phases.
 PhyslibQuantumOptics.PhotonCHSH.Bins.time_win	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	One pair per herald, with the visibility and detector parameters of `design` and at most 20 and 30 milliradians of differential phase error.
 PhyslibQuantumOptics.PhotonCHSH.Bins.frequency_win	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	The same detector and phase budgets for frequency conversion.
+PhyslibQuantumOptics.CV.ceiling	def	docs/PhyslibQuantumOptics/Sources/CVBound.md	PhyslibQuantumOptics/Sources/CVBound.lean	Supremum over squeezing and real displaced-parity settings.
+PhyslibQuantumOptics.CV.ceiling_gt	theorem	docs/PhyslibQuantumOptics/Sources/CVBound.md	PhyslibQuantumOptics/Sources/CVBound.lean	
+PhyslibQuantumOptics.CV.gaussian_bound	theorem	docs/PhyslibQuantumOptics/Sources/CVBound.md	PhyslibQuantumOptics/Sources/CVBound.lean	For any triple, including limits where some distance vanishes, the Gaussian CHSH expression is bounded by (8/3) times 3 to the power −1/8.
 PhyslibQuantumOptics.CV.spacing	def	docs/PhyslibQuantumOptics/Sources/CVLimit.md	PhyslibQuantumOptics/Sources/CVLimit.lean	Spacing in position units, parametrised by the negative logarithm of the central correlation.
 PhyslibQuantumOptics.CV.alice	def	docs/PhyslibQuantumOptics/Sources/CVLimit.md	PhyslibQuantumOptics/Sources/CVLimit.lean	First station, with the zero setting nearer to the origin.
 PhyslibQuantumOptics.CV.bob	def	docs/PhyslibQuantumOptics/Sources/CVLimit.md	PhyslibQuantumOptics/Sources/CVLimit.lean	Second station reflects the two first-station settings through zero.
@@ -602,6 +605,12 @@ PhyslibQuantumOptics.CV.layout_limit	theorem	docs/PhyslibQuantumOptics/Sources/C
 PhyslibQuantumOptics.CV.layout_sample	theorem	docs/PhyslibQuantumOptics/Sources/CVLimit.md	PhyslibQuantumOptics/Sources/CVLimit.lean	A finite implementation with an exact rational score.
 PhyslibQuantumOptics.CV.mehler_eq	theorem	docs/PhyslibQuantumOptics/Sources/CVMehler.md	PhyslibQuantumOptics/Sources/CVMehler.lean	The summation kernel with the physical vacuum coefficient.
 PhyslibQuantumOptics.CV.position_series	theorem	docs/PhyslibQuantumOptics/Sources/CVMehler.md	PhyslibQuantumOptics/Sources/CVMehler.lean	Position amplitude from the actual diagonal coefficients of the two-mode squeezed vacuum at pump phase zero.
+PhyslibQuantumOptics.CV.Parity.leg	def	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	Squeezed position coordinates represented by a vector in the plane.
+PhyslibQuantumOptics.CV.Parity.leg_eq	theorem	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	
+PhyslibQuantumOptics.CV.Parity.strict_length	theorem	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	
+PhyslibQuantumOptics.CV.Parity.strict_bound	theorem	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	Every finite squeezing and every choice of four real displacements gives a strict bound, including repeated settings and reversed signs.
+PhyslibQuantumOptics.CV.Parity.scores	def	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	Absolute scores allowed by arbitrary finite squeezing and real displacements, taking any corner as the positive reference setting.
+PhyslibQuantumOptics.CV.Parity.supremum	theorem	docs/PhyslibQuantumOptics/Sources/CVOptimum.md	PhyslibQuantumOptics/Sources/CVOptimum.lean	The sharp least upper bound is (8/3) · 3^(−1/8).
 PhyslibQuantumOptics.CV.A	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Twice the variance of either individual quadrature.
 PhyslibQuantumOptics.CV.B	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Twice the covariance of the position quadratures.
 PhyslibQuantumOptics.CV.det	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
@@ -1190,6 +1199,9 @@ PhyslibQuantumOptics.CV.Parity.design_win	theorem	docs/PhyslibQuantumOptics/Sour
 PhyslibQuantumOptics.CV.Parity.asymmetric	def	docs/PhyslibQuantumOptics/Sources/ParityExample.md	PhyslibQuantumOptics/Sources/ParityExample.lean	Concrete unequal retention rates, assigning every failure.
 PhyslibQuantumOptics.CV.Parity.asymmetric_win	theorem	docs/PhyslibQuantumOptics/Sources/ParityExample.md	PhyslibQuantumOptics/Sources/ParityExample.lean	
 PhyslibQuantumOptics.CV.Parity.selection_control	theorem	docs/PhyslibQuantumOptics/Sources/ParityExample.md	PhyslibQuantumOptics/Sources/ParityExample.lean	At two thirds retention on each arm, the full assigned table has a local model.
+PhyslibQuantumOptics.CV.Parity.inner_margin	theorem	docs/PhyslibQuantumOptics/Sources/ParityMargin.md	PhyslibQuantumOptics/Sources/ParityMargin.lean	Single-arm bias on the two inner settings.
+PhyslibQuantumOptics.CV.Parity.margin_score	theorem	docs/PhyslibQuantumOptics/Sources/ParityMargin.md	PhyslibQuantumOptics/Sources/ParityMargin.lean	Score floor on the rectangle of allowed retention probabilities.
+PhyslibQuantumOptics.CV.Parity.margin	theorem	docs/PhyslibQuantumOptics/Sources/ParityMargin.md	PhyslibQuantumOptics/Sources/ParityMargin.lean	All-trial uniform game floor with at least 99% and 99.5% independent record retention on the respective arms.
 PhyslibQuantumOptics.CV.Parity.numberBit	def	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	Outcome bit of a definite occupation number.
 PhyslibQuantumOptics.CV.Parity.number_sign	theorem	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	
 PhyslibQuantumOptics.CV.Parity.level	def	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	Hermite wave of oscillator length one centred at a.
@@ -1216,6 +1228,14 @@ PhyslibQuantumOptics.CV.Parity.recorded_score	theorem	docs/PhyslibQuantumOptics/
 PhyslibQuantumOptics.CV.Parity.score_floor	theorem	docs/PhyslibQuantumOptics/Sources/ParityReadout.md	PhyslibQuantumOptics/Sources/ParityReadout.lean	At least 99% retention on both arms preserves a score of 2.2 whenever the chosen ideal settings give at least 2.26.
 PhyslibQuantumOptics.CV.Parity.win_floor	theorem	docs/PhyslibQuantumOptics/Sources/ParityReadout.md	PhyslibQuantumOptics/Sources/ParityReadout.lean	
 PhyslibQuantumOptics.CV.Parity.dropout_local	theorem	docs/PhyslibQuantumOptics/Sources/ParityReadout.md	PhyslibQuantumOptics/Sources/ParityReadout.lean	At equal retention this includes all efficiencies up to 2/3.
+PhyslibQuantumOptics.CV.Parity.smallAlice	def	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	Alice measures at zero and √t.
+PhyslibQuantumOptics.CV.Parity.smallBob	def	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	Bob measures at zero and at distance √t, using opposite centres for positive squeezing and equal centres for negative squeezing.
+PhyslibQuantumOptics.CV.Parity.small_score	theorem	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	Exact score of the four settings on the full record.
+PhyslibQuantumOptics.CV.Parity.window	def	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	A sufficient upper limit on the squared displacement.
+PhyslibQuantumOptics.CV.Parity.window_pos	theorem	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	
+PhyslibQuantumOptics.CV.Parity.small_violation	theorem	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	Every squared displacement inside the window works.
+PhyslibQuantumOptics.CV.Parity.violation_iff	theorem	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	Nonzero squeezing is necessary and sufficient for a violation with some pair of real centres per station.
+PhyslibQuantumOptics.CV.Parity.nonlocal_iff	theorem	docs/PhyslibQuantumOptics/Sources/ParitySqueeze.md	PhyslibQuantumOptics/Sources/ParitySqueeze.lean	The same criterion using locality of the whole probability table.
 PhyslibQuantumOptics.PhotonCHSH.interferometer	def	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	A balanced splitter, a differential phase and a second balanced splitter.
 PhyslibQuantumOptics.PhotonCHSH.interferometer_matrix	theorem	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	The two amplitudes at each exit are the sum and difference of the two arms.
 PhyslibQuantumOptics.PhotonCHSH.path	def	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	The input Φ⁺ has equal amplitudes for paths 00 and 11.

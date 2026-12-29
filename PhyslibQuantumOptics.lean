@@ -51,6 +51,10 @@ import PhyslibQuantumOptics.Sources.HomodyneBell
 import PhyslibQuantumOptics.Sources.HomodyneControl
 import PhyslibQuantumOptics.Sources.HomodyneRanks
 import PhyslibQuantumOptics.Sources.HomodyneExample
+import PhyslibQuantumOptics.Sources.CVBound
+import PhyslibQuantumOptics.Sources.CVOptimum
+import PhyslibQuantumOptics.Sources.ParitySqueeze
+import PhyslibQuantumOptics.Sources.ParityMargin
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
 import PhyslibQuantumOptics.Sources.ClauserHorne
