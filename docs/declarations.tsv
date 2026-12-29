@@ -861,6 +861,65 @@ PhyslibQuantumOptics.CV.left_integrable	theorem	docs/PhyslibQuantumOptics/Source
 PhyslibQuantumOptics.CV.left_overlap	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Reflect only the first arm, integrating over all positions on the second.
 PhyslibQuantumOptics.CV.right_integrable	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	
 PhyslibQuantumOptics.CV.right_overlap	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Reflect only the second arm, integrating over all positions on the first.
+PhyslibQuantumOptics.Homodyne.binned	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Probability of a reported pair from any family of analogue readings.
+PhyslibQuantumOptics.Homodyne.table	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	The phase in either arm can be chosen freely for each of its settings.
+PhyslibQuantumOptics.Homodyne.cell	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Every cell follows from a single common sample law independent of the chosen settings.
+PhyslibQuantumOptics.Homodyne.joint_answers	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	A single probability distribution over the four local answers exists.
+PhyslibQuantumOptics.Homodyne.local_table	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	The entire table is in the local polytope for every choice of squeezing, phases and local probability kernels.
+PhyslibQuantumOptics.Homodyne.valid	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	
+PhyslibQuantumOptics.Homodyne.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	
+PhyslibQuantumOptics.Homodyne.facets	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	
+PhyslibQuantumOptics.Homodyne.local_of_spectrum	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	For measured distributions only the four pairwise Weyl calibrations are needed.
+PhyslibQuantumOptics.Homodyne.threshold	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Return +1 for a reading at or above the setting's threshold.
+PhyslibQuantumOptics.Homodyne.signBin	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Sign binning with a tie assigned to +1.
+PhyslibQuantumOptics.Homodyne.inefficient	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Keep a local bit with probability η, otherwise register −1.
+PhyslibQuantumOptics.Homodyne.constant	def	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	A permissible coarse graining assigning +1 to the whole real line.
+PhyslibQuantumOptics.Homodyne.saturated	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	The class includes the local extremal score even for entangled states.
+PhyslibQuantumOptics.Homodyne.maximum	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneBell.md	PhyslibQuantumOptics/Sources/HomodyneBell.lean	Exact maximum for each fixed squeezing and each fixed choice of phases when arbitrary local binnings are allowed.
+PhyslibQuantumOptics.Homodyne.variance	def	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	Single-mode output variance.
+PhyslibQuantumOptics.Homodyne.variance_pos	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	
+PhyslibQuantumOptics.Homodyne.independent	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	At zero cross covariance the full law is the product of two Gaussians.
+PhyslibQuantumOptics.Homodyne.sign_balanced	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	A centred Gaussian with positive variance assigns equal probability to the sign bins.
+PhyslibQuantumOptics.Homodyne.orthogonal_cell	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	At orthogonal phases, each setting-conditioned cell is exactly 1/4.
+PhyslibQuantumOptics.Homodyne.lostSign	def	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	Sign probabilities when a failed detector reports −1.
+PhyslibQuantumOptics.Homodyne.loss_cell	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	Unequal efficiencies may also depend on the local setting.
+PhyslibQuantumOptics.Homodyne.loss_score	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	For setting-independent efficiencies and orthogonal phase sums, only the product of the two loss biases contributes to the score.
+PhyslibQuantumOptics.Homodyne.orthogonal_example	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneControl.md	PhyslibQuantumOptics/Sources/HomodyneControl.lean	One position and one momentum measurement, 90% and 80% efficient.
+PhyslibQuantumOptics.Homodyne.gain	def	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	Squeezing with tanh(2r) = 1/√2.
+PhyslibQuantumOptics.Homodyne.gain_eq	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	
+PhyslibQuantumOptics.Homodyne.alice	def	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	Alice measures position or momentum.
+PhyslibQuantumOptics.Homodyne.bob	def	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	Bob measures the two intermediate phases.
+PhyslibQuantumOptics.Homodyne.analogue	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	
+PhyslibQuantumOptics.Homodyne.exampleTable	def	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	Both arms use the sign bin at each of their two distinct phases.
+PhyslibQuantumOptics.Homodyne.example_eq	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	Complete distribution of the sign decisions.
+PhyslibQuantumOptics.Homodyne.example_score	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	
+PhyslibQuantumOptics.Homodyne.example_game	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneExample.md	PhyslibQuantumOptics/Sources/HomodyneExample.lean	
+PhyslibQuantumOptics.Homodyne.Sample	abbrev	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	Vacuum positions followed by vacuum momenta.
+PhyslibQuantumOptics.Homodyne.vacuum	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	One real coordinate of the vacuum.
+PhyslibQuantumOptics.Homodyne.instIsProbabilityMeasureRealVacuum	instance	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	
+PhyslibQuantumOptics.Homodyne.source	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	Draw once before the choice of phases.
+PhyslibQuantumOptics.Homodyne.instIsProbabilityMeasureSampleSource	instance	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	
+PhyslibQuantumOptics.Homodyne.left	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	The left position and momentum after squeezing, rotated through θ.
+PhyslibQuantumOptics.Homodyne.right	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	The right station reads only its own mode at phase φ.
+PhyslibQuantumOptics.Homodyne.left_measurable	theorem	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	
+PhyslibQuantumOptics.Homodyne.right_measurable	theorem	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	
+PhyslibQuantumOptics.Homodyne.law	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	Joint probability law of the two analogue readings.
+PhyslibQuantumOptics.Homodyne.instIsProbabilityMeasureProdRealLaw	instance	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	
+PhyslibQuantumOptics.Homodyne.transform	def	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	Two real frequencies in the characteristic function.
+PhyslibQuantumOptics.Homodyne.spectrum	theorem	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	The covariance term has the sum of the phases, including its sign.
+PhyslibQuantumOptics.Homodyne.law_unique	theorem	docs/PhyslibQuantumOptics/Sources/HomodynePair.md	PhyslibQuantumOptics/Sources/HomodynePair.lean	A measured joint law with the predicted spectrum equals the law of the two local functions of a setting-independent sample.
+PhyslibQuantumOptics.Homodyne.first_gaussian	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	The first coordinate has the expected Gaussian law at any phases.
+PhyslibQuantumOptics.Homodyne.first_nonzero	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	A sign threshold has no atom at the tie.
+PhyslibQuantumOptics.Homodyne.cycle	def	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	Changing the reference from u to v takes (u−v,u−w) to (v−w,v−u).
+PhyslibQuantumOptics.Homodyne.sign_reversal	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	Simultaneous reversal of the two signs preserves the analogue law.
+PhyslibQuantumOptics.Homodyne.cyclic	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	Cyclic invariance is specific to correlation 1/2.
+PhyslibQuantumOptics.Homodyne.ranked	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	Exactly two of the six ranks produce each same-sign pair and one produces each specified opposite-sign pair.
+PhyslibQuantumOptics.Homodyne.ranked_neg	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneRanks.md	PhyslibQuantumOptics/Sources/HomodyneRanks.lean	Reversing the sign of the correlation interchanges one arm’s two bins almost surely.
+PhyslibQuantumOptics.Homodyne.weyl	def	docs/PhyslibQuantumOptics/Sources/HomodyneWeyl.md	PhyslibQuantumOptics/Sources/HomodyneWeyl.lean	Midpoint form of the two-mode Weyl overlap.
+PhyslibQuantumOptics.Homodyne.weyl_eq	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneWeyl.md	PhyslibQuantumOptics/Sources/HomodyneWeyl.lean	Weyl overlap at all four real arguments.
+PhyslibQuantumOptics.Homodyne.weyl_spectrum	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneWeyl.md	PhyslibQuantumOptics/Sources/HomodyneWeyl.lean	The Gaussian sample reproduces the Weyl overlap at every pair of homodyne phases.
+PhyslibQuantumOptics.Homodyne.Reads	def	docs/PhyslibQuantumOptics/Sources/HomodyneWeyl.md	PhyslibQuantumOptics/Sources/HomodyneWeyl.lean	Ideal homodyne calibration, stated entirely in terms of the measured law and the source amplitude.
+PhyslibQuantumOptics.Homodyne.reads_iff	theorem	docs/PhyslibQuantumOptics/Sources/HomodyneWeyl.md	PhyslibQuantumOptics/Sources/HomodyneWeyl.lean	There is exactly one calibrated law and the explicit sample realises it.
 PhyslibQuantumOptics.Fluorescence.Ideal.gain	def	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	One registered emission in the radiative channel.
 PhyslibQuantumOptics.Fluorescence.Ideal.quiet	def	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	The master equation without the gain from a photon count.
 PhyslibQuantumOptics.Fluorescence.Ideal.quiet_eq	theorem	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	The no-count semigroup agrees with propagation by the effective non-Hermitian Hamiltonian.

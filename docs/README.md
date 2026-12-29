@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1024 theorems and 376 definitions (with structures and instances) in
-102 files.
+1058 theorems and 401 definitions (with structures and instances) in
+108 files.
 
 **How to find something**
 
@@ -117,6 +117,12 @@ they are out of date.
 - [Franson interference with a passive splitter at each entrance](PhyslibQuantumOptics/Sources/Franson.md): `PhyslibQuantumOptics.Sources.Franson`, 10 theorems, 5 definitions
 - [A local simulation of the three Franson peaks](PhyslibQuantumOptics/Sources/FransonSelection.md): `PhyslibQuantumOptics.Sources.FransonSelection`, 3 theorems, 7 definitions
 - [Gaussian overlaps of a two-mode squeezed vacuum](PhyslibQuantumOptics/Sources/GaussianPair.md): `PhyslibQuantumOptics.Sources.GaussianPair`, 10 theorems, 0 definitions
+- [Locality of all binary homodyne binnings on a squeezed pair](PhyslibQuantumOptics/Sources/HomodyneBell.md): `PhyslibQuantumOptics.Sources.HomodyneBell`, 9 theorems, 6 definitions
+- [Independent quadrature controls and unequal efficiencies](PhyslibQuantumOptics/Sources/HomodyneControl.md): `PhyslibQuantumOptics.Sources.HomodyneControl`, 7 theorems, 2 definitions
+- [A squeezed source with exactly solvable sign binning](PhyslibQuantumOptics/Sources/HomodyneExample.md): `PhyslibQuantumOptics.Sources.HomodyneExample`, 5 theorems, 4 definitions
+- [Joint quadrature law in two-mode squeezing](PhyslibQuantumOptics/Sources/HomodynePair.md): `PhyslibQuantumOptics.Sources.HomodynePair`, 4 theorems, 10 definitions
+- [Exact sign probabilities for a correlated pair](PhyslibQuantumOptics/Sources/HomodyneRanks.md): `PhyslibQuantumOptics.Sources.HomodyneRanks`, 6 theorems, 1 definition
+- [Homodyne characteristic function from the squeezed wavefunction](PhyslibQuantumOptics/Sources/HomodyneWeyl.md): `PhyslibQuantumOptics.Sources.HomodyneWeyl`, 3 theorems, 2 definitions
 - [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
 - [Fluorescence on the atom and counting on the photon](PhyslibQuantumOptics/Sources/InterfaceAnalyser.md): `PhyslibQuantumOptics.Sources.InterfaceAnalyser`, 15 theorems, 4 definitions
 - [Arbitrary spin axes and photon polarisations](PhyslibQuantumOptics/Sources/InterfaceAxes.md): `PhyslibQuantumOptics.Sources.InterfaceAxes`, 9 theorems, 3 definitions
