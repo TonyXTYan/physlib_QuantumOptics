@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-804 theorems and 262 definitions (with structures and instances) in
-75 files.
+867 theorems and 296 definitions (with structures and instances) in
+82 files.
 
 **How to find something**
 
@@ -89,6 +89,7 @@ they are out of date.
 
 `Sources/`
 
+- [Sharp calibration tolerances for optimal Bell analysers](PhyslibQuantumOptics/Sources/AnalyserTolerance.md): `PhyslibQuantumOptics.Sources.AnalyserTolerance`, 7 theorems, 0 definitions
 - [The full Bell table from a pair of two-mode photons](PhyslibQuantumOptics/Sources/BellPhotons.md): `PhyslibQuantumOptics.Sources.BellPhotons`, 3 theorems, 4 definitions
 - [Two unequal threshold counters with background](PhyslibQuantumOptics/Sources/BellReadout.md): `PhyslibQuantumOptics.Sources.BellReadout`, 13 theorems, 8 definitions
 - [Bell trials with local time tags](PhyslibQuantumOptics/Sources/BellTiming.md): `PhyslibQuantumOptics.Sources.BellTiming`, 14 theorems, 18 definitions
@@ -112,6 +113,7 @@ they are out of date.
 - [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
 - [Covariance from two marked photons](PhyslibQuantumOptics/Sources/JointCovariance.md): `PhyslibQuantumOptics.Sources.JointCovariance`, 4 theorems, 1 definition
 - [Joint counts with an unobserved gap](PhyslibQuantumOptics/Sources/JointWindows.md): `PhyslibQuantumOptics.Sources.JointWindows`, 11 theorems, 5 definitions
+- [Jones analysers for two orthogonal photon modes](PhyslibQuantumOptics/Sources/JonesPlate.md): `PhyslibQuantumOptics.Sources.JonesPlate`, 7 theorems, 8 definitions
 - [Matched count rates with different probabilities of silence](PhyslibQuantumOptics/Sources/MatchedRecords.md): `PhyslibQuantumOptics.Sources.MatchedRecords`, 5 theorems, 1 definition
 - [How a gap erases the memory of fluorescence counts](PhyslibQuantumOptics/Sources/MemoryBounds.md): `PhyslibQuantumOptics.Sources.MemoryBounds`, 3 theorems, 0 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
@@ -120,7 +122,12 @@ they are out of date.
 - [Optical click laws as binary Bell tables](PhyslibQuantumOptics/Sources/OpticalTable.md): `PhyslibQuantumOptics.Sources.OpticalTable`, 10 theorems, 2 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
+- [Path Bell pairs in two Mach–Zehnder interferometers](PhyslibQuantumOptics/Sources/PathBell.md): `PhyslibQuantumOptics.Sources.PathBell`, 9 theorems, 2 definitions
+- [From four misaligned analysers to monitored Bell evidence](PhyslibQuantumOptics/Sources/PhotonBudget.md): `PhyslibQuantumOptics.Sources.PhotonBudget`, 10 theorems, 2 definitions
+- [Visibility, finite extinction and threshold counters](PhyslibQuantumOptics/Sources/PhotonNoise.md): `PhyslibQuantumOptics.Sources.PhotonNoise`, 13 theorems, 8 definitions
 - [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions
+- [Exact local threshold with visibility, finite extinction and loss](PhyslibQuantumOptics/Sources/PhotonThreshold.md): `PhyslibQuantumOptics.Sources.PhotonThreshold`, 3 theorems, 0 definitions
+- [Polarisation Bell pairs and the four joint output probabilities](PhyslibQuantumOptics/Sources/PolarisationBell.md): `PhyslibQuantumOptics.Sources.PolarisationBell`, 14 theorems, 14 definitions
 - [Distinguishing shelving by two empty windows](PhyslibQuantumOptics/Sources/QuietWindows.md): `PhyslibQuantumOptics.Sources.QuietWindows`, 6 theorems, 2 definitions
 - [Photon counts from successive waiting times](PhyslibQuantumOptics/Sources/Renewal.md): `PhyslibQuantumOptics.Sources.Renewal`, 7 theorems, 3 definitions
 - [Factorial moments from a renewal equation](PhyslibQuantumOptics/Sources/RenewalMoments.md): `PhyslibQuantumOptics.Sources.RenewalMoments`, 2 theorems, 0 definitions

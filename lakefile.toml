@@ -36,4 +36,4 @@ rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 [[require]]
 name = "PhyslibQuantumMechanics"
 git = "https://github.com/TonyXTYan/physlib_QuantumMechanics"
-rev = "ba2c8b8c95310462af80df74df4ca92073e96aff"
+rev = "f1c7276b64d2452855362d82318800687605ecca"

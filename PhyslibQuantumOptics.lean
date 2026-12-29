@@ -45,6 +45,13 @@ import PhyslibQuantumOptics.Sources.BellReadout
 import PhyslibQuantumOptics.Sources.Eberhard
 import PhyslibQuantumOptics.Sources.OpticalTable
 import PhyslibQuantumOptics.Sources.OpticalEvidence
+import PhyslibQuantumOptics.Sources.JonesPlate
+import PhyslibQuantumOptics.Sources.PolarisationBell
+import PhyslibQuantumOptics.Sources.PathBell
+import PhyslibQuantumOptics.Sources.AnalyserTolerance
+import PhyslibQuantumOptics.Sources.PhotonNoise
+import PhyslibQuantumOptics.Sources.PhotonThreshold
+import PhyslibQuantumOptics.Sources.PhotonBudget
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence
