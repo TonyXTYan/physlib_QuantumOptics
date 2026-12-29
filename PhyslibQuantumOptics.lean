@@ -5,6 +5,8 @@ import PhyslibQuantumOptics.Analysis.FourierAnalytic
 import PhyslibQuantumOptics.Analysis.Helmholtz
 import PhyslibQuantumOptics.Scattering.RadiationModel
 import PhyslibQuantumOptics.Scattering.Aperture
+import PhyslibQuantumOptics.Scattering.Detector
+import PhyslibQuantumOptics.Scattering.DetectorExample
 import PhyslibQuantumOptics.QuantumInfo.Schmidt
 import PhyslibQuantumOptics.QuantumInfo.SchmidtNumber
 import PhyslibQuantumOptics.LinearOptics.BeamSplitter
@@ -12,9 +14,17 @@ import PhyslibQuantumOptics.LinearOptics.InducedCoherence
 import PhyslibQuantumOptics.LinearOptics.HongOuMandel
 import PhyslibQuantumOptics.FrequencyComb.Comb
 import PhyslibQuantumOptics.FrequencyComb.BeatNote
+import PhyslibQuantumOptics.FrequencyComb.Detection
 import PhyslibQuantumOptics.FrequencyComb.Lines
+import PhyslibQuantumOptics.FrequencyComb.Window
+import PhyslibQuantumOptics.FrequencyComb.Passband
 import PhyslibQuantumOptics.FrequencyComb.Poisson
 import PhyslibQuantumOptics.FrequencyComb.FiniteTrain
+import PhyslibQuantumOptics.FrequencyComb.Sampling
+import PhyslibQuantumOptics.FrequencyComb.SampledCEO
+import PhyslibQuantumOptics.FrequencyComb.TimingJitter
+import PhyslibQuantumOptics.FrequencyComb.JitteredCEO
+import PhyslibQuantumOptics.FrequencyComb.QuadratureTiming
 import PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope
 import PhyslibQuantumOptics.FrequencyComb.AbsoluteFrequency
 import PhyslibQuantumOptics.LinearOptics.GeneralTwoPort
