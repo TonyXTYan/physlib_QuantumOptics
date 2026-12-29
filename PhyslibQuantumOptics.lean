@@ -52,6 +52,9 @@ import PhyslibQuantumOptics.Sources.AnalyserTolerance
 import PhyslibQuantumOptics.Sources.PhotonNoise
 import PhyslibQuantumOptics.Sources.PhotonThreshold
 import PhyslibQuantumOptics.Sources.PhotonBudget
+import PhyslibQuantumOptics.Sources.BinBell
+import PhyslibQuantumOptics.Sources.Franson
+import PhyslibQuantumOptics.Sources.FransonSelection
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence

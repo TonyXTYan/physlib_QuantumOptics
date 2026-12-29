@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-867 theorems and 296 definitions (with structures and instances) in
-82 files.
+890 theorems and 312 definitions (with structures and instances) in
+85 files.
 
 **How to find something**
 
@@ -93,6 +93,7 @@ they are out of date.
 - [The full Bell table from a pair of two-mode photons](PhyslibQuantumOptics/Sources/BellPhotons.md): `PhyslibQuantumOptics.Sources.BellPhotons`, 3 theorems, 4 definitions
 - [Two unequal threshold counters with background](PhyslibQuantumOptics/Sources/BellReadout.md): `PhyslibQuantumOptics.Sources.BellReadout`, 13 theorems, 8 definitions
 - [Bell trials with local time tags](PhyslibQuantumOptics/Sources/BellTiming.md): `PhyslibQuantumOptics.Sources.BellTiming`, 14 theorems, 18 definitions
+- [Deterministic analysis of time and frequency bins](PhyslibQuantumOptics/Sources/BinBell.md): `PhyslibQuantumOptics.Sources.BinBell`, 10 theorems, 4 definitions
 - [A Clauser–Horne test that keeps every trial](PhyslibQuantumOptics/Sources/ClauserHorne.md): `PhyslibQuantumOptics.Sources.ClauserHorne`, 9 theorems, 5 definitions
 - [Evolution resolved by the number of registered photons](PhyslibQuantumOptics/Sources/CountBranches.md): `PhyslibQuantumOptics.Sources.CountBranches`, 7 theorems, 1 definition
 - [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
@@ -110,6 +111,8 @@ they are out of date.
 - [The Eberhard efficiency boundary with two unequal detectors](PhyslibQuantumOptics/Sources/Eberhard.md): `PhyslibQuantumOptics.Sources.Eberhard`, 21 theorems, 6 definitions
 - [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
 - [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
+- [Franson interference with a passive splitter at each entrance](PhyslibQuantumOptics/Sources/Franson.md): `PhyslibQuantumOptics.Sources.Franson`, 10 theorems, 5 definitions
+- [A local simulation of the three Franson peaks](PhyslibQuantumOptics/Sources/FransonSelection.md): `PhyslibQuantumOptics.Sources.FransonSelection`, 3 theorems, 7 definitions
 - [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
 - [Covariance from two marked photons](PhyslibQuantumOptics/Sources/JointCovariance.md): `PhyslibQuantumOptics.Sources.JointCovariance`, 4 theorems, 1 definition
 - [Joint counts with an unobserved gap](PhyslibQuantumOptics/Sources/JointWindows.md): `PhyslibQuantumOptics.Sources.JointWindows`, 11 theorems, 5 definitions
