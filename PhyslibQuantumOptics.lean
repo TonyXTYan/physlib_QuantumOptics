@@ -59,6 +59,10 @@ import PhyslibQuantumOptics.Sources.InterfaceState
 import PhyslibQuantumOptics.Sources.InterfaceAnalyser
 import PhyslibQuantumOptics.Sources.InterfaceAxes
 import PhyslibQuantumOptics.Sources.InterfaceBell
+import PhyslibQuantumOptics.Sources.RemoteSplitter
+import PhyslibQuantumOptics.Sources.RemoteSignal
+import PhyslibQuantumOptics.Sources.RemoteHerald
+import PhyslibQuantumOptics.Sources.RemoteBell
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence

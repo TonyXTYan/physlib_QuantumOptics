@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-929 theorems and 332 definitions (with structures and instances) in
-89 files.
+965 theorems and 354 definitions (with structures and instances) in
+93 files.
 
 **How to find something**
 
@@ -136,6 +136,10 @@ they are out of date.
 - [Exact local threshold with visibility, finite extinction and loss](PhyslibQuantumOptics/Sources/PhotonThreshold.md): `PhyslibQuantumOptics.Sources.PhotonThreshold`, 3 theorems, 0 definitions
 - [Polarisation Bell pairs and the four joint output probabilities](PhyslibQuantumOptics/Sources/PolarisationBell.md): `PhyslibQuantumOptics.Sources.PolarisationBell`, 14 theorems, 14 definitions
 - [Distinguishing shelving by two empty windows](PhyslibQuantumOptics/Sources/QuietWindows.md): `PhyslibQuantumOptics.Sources.QuietWindows`, 6 theorems, 2 definitions
+- [Remote CHSH with an optical herald and two atomic readouts](PhyslibQuantumOptics/Sources/RemoteBell.md): `PhyslibQuantumOptics.Sources.RemoteBell`, 15 theorems, 8 definitions
+- [Conditioning on a central herald before the settings](PhyslibQuantumOptics/Sources/RemoteHerald.md): `PhyslibQuantumOptics.Sources.RemoteHerald`, 10 theorems, 9 definitions
+- [Remote-spin signal and packet mismatch](PhyslibQuantumOptics/Sources/RemoteSignal.md): `PhyslibQuantumOptics.Sources.RemoteSignal`, 7 theorems, 1 definition
+- [Two matter–photon links at a central splitter](PhyslibQuantumOptics/Sources/RemoteSplitter.md): `PhyslibQuantumOptics.Sources.RemoteSplitter`, 4 theorems, 4 definitions
 - [Photon counts from successive waiting times](PhyslibQuantumOptics/Sources/Renewal.md): `PhyslibQuantumOptics.Sources.Renewal`, 7 theorems, 3 definitions
 - [Factorial moments from a renewal equation](PhyslibQuantumOptics/Sources/RenewalMoments.md): `PhyslibQuantumOptics.Sources.RenewalMoments`, 2 theorems, 0 definitions
 - [The return of a two-level atom to its steady population](PhyslibQuantumOptics/Sources/Resonance.md): `PhyslibQuantumOptics.Sources.Resonance`, 10 theorems, 5 definitions

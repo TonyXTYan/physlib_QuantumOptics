@@ -1166,6 +1166,64 @@ PhyslibQuantumOptics.Detector.shelved	def	docs/PhyslibQuantumOptics/Sources/Quie
 PhyslibQuantumOptics.Detector.gate_comparison	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	A numerical bound for two live gates of twenty lifetimes each.
 PhyslibQuantumOptics.Detector.ordinary_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	The two-level probability is below 1.3 per cent throughout the detuning band.
 PhyslibQuantumOptics.Detector.shelved_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	More than a tenth of the matched shelving records are empty in both gates, even counting only atoms initially dark that never returned.
+PhyslibQuantumOptics.Remote.Setup.table	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Atomic decisions on the heralded ensemble, including accidental flags.
+PhyslibQuantumOptics.Remote.Setup.from_herald	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Both response matrices act on the entire conditional table.
+PhyslibQuantumOptics.Remote.Setup.equivalent	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Equality of equatorial data with a matched-contrast ion experiment.
+PhyslibQuantumOptics.Remote.Setup.valid	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.Setup.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.Setup.score	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.Setup.local_iff	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.Setup.control	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Distinguishable photons or a pure background sample give a local table under arbitrary local readout errors.
+PhyslibQuantumOptics.Remote.Setup.observedCorr	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Correlation of the recorded outcomes at arbitrary azimuths.
+PhyslibQuantumOptics.Remote.Setup.optimal	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.perfect	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Matched packets, perfect transport and no false flags.
+PhyslibQuantumOptics.Remote.ideal	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.ideal_eq	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.exampleSetup	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Unequal arm transmissions of 80% and 50%, a 1/600 chance of a false flag conditional on loss, and 99% two-photon interference visibility.
+PhyslibQuantumOptics.Remote.design_success	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.design_fidelity	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.design_visibility	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.aliceReadout	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Alice's bright trigger probability is 99% and her dark trigger probability is 1%.
+PhyslibQuantumOptics.Remote.bobReadout	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	Bob has a 98% bright trigger probability and a 1% dark trigger probability.
+PhyslibQuantumOptics.Remote.robust	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.design	def	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.design_valid	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.design_win	theorem	docs/PhyslibQuantumOptics/Sources/RemoteBell.md	PhyslibQuantumOptics/Sources/RemoteBell.lean	
+PhyslibQuantumOptics.Remote.Setup	structure	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Per-photon survival, accidental probability given erasure, and squared wave-packet overlap.
+PhyslibQuantumOptics.Remote.Setup.survive	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Survival of both photons under independent transport.
+PhyslibQuantumOptics.Remote.Setup.signal	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Probability that one of the two genuine herald patterns occurs.
+PhyslibQuantumOptics.Remote.Setup.background	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Probability of an accidental herald per source attempt.
+PhyslibQuantumOptics.Remote.Setup.success	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Probability of the central flag, before either endpoint chooses.
+PhyslibQuantumOptics.Remote.Setup.trueFraction	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Population fraction of flagged trials from a true coincidence.
+PhyslibQuantumOptics.Remote.Setup.visibility	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Signed transverse correlation at equal zero azimuths.
+PhyslibQuantumOptics.Remote.Setup.fidelity	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Probability that a Φ⁺ projection succeeds on the heralded pair.
+PhyslibQuantumOptics.Remote.Setup.survive_mem	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.dark_nonneg	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.success_mem	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.trueFraction_mem	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.visibility_mem	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.visible_eq	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	The visibility equals the mode factor without false heralds, regardless of how unequal the efficiencies are.
+PhyslibQuantumOptics.Remote.Setup.fidelity_visibility	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	
+PhyslibQuantumOptics.Remote.Setup.flagged	def	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Joint rate of the central flag and a rank-one spin projection, with genuine rate w conditional on both photons reaching the station.
+PhyslibQuantumOptics.Remote.Setup.herald_total	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Summing all spin projections gives the pre-choice flag probability.
+PhyslibQuantumOptics.Remote.Setup.fidelity_eq	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Conditional Φ⁺ probability including all accidental flags.
+PhyslibQuantumOptics.Remote.Setup.condition	theorem	docs/PhyslibQuantumOptics/Sources/RemoteHerald.md	PhyslibQuantumOptics/Sources/RemoteHerald.lean	Use equatorial rotations on every flagged trial.
+PhyslibQuantumOptics.Remote.spin	def	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	Joint weight for a remote spin outcome and an accepted central coincidence.
+PhyslibQuantumOptics.Remote.projected	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	
+PhyslibQuantumOptics.Remote.spin_joint	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	The accepted state retains its Z correlation.
+PhyslibQuantumOptics.Remote.quarter	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	All atomic outcomes sum to the same herald probability, regardless of mismatch and the later choices of analysers.
+PhyslibQuantumOptics.Remote.signal_fidelity	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	Conditional probability to pass the Φ⁺ test given a genuine herald.
+PhyslibQuantumOptics.Remote.equator	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	Restriction to equatorial spins, with no latent spin output rejected.
+PhyslibQuantumOptics.Remote.overlap_mem	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	
+PhyslibQuantumOptics.Remote.realise	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSignal.md	PhyslibQuantumOptics/Sources/RemoteSignal.lean	A basis of two orthogonal modes suffices to realise any mismatch.
+PhyslibQuantumOptics.Remote.histories	def	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	H is false and V is true.
+PhyslibQuantumOptics.Remote.input	def	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	Contract the atomic indices of the two matter–photon links with a test bra M.
+PhyslibQuantumOptics.Remote.opposite	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	
+PhyslibQuantumOptics.Remote.preserves	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	Selecting the opposite-polarisation sector before the splitter agrees with testing the two output labels after it.
+PhyslibQuantumOptics.Remote.weight	def	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	Joint weight of the accepted optical event and the atomic bra.
+PhyslibQuantumOptics.Remote.overlapSq	def	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	The squared wave-packet overlap, also the visibility of the two-photon interference dip for equal polarisations.
+PhyslibQuantumOptics.Remote.joint	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	
+PhyslibQuantumOptics.Remote.bell_weight	theorem	docs/PhyslibQuantumOptics/Sources/RemoteSplitter.md	PhyslibQuantumOptics/Sources/RemoteSplitter.lean	The Φ⁺ ket has equal real coefficients on the two accepted histories.
 PhyslibQuantumOptics.Fluorescence.Renewal.conv	def	docs/PhyslibQuantumOptics/Sources/Renewal.md	PhyslibQuantumOptics/Sources/Renewal.lean	Convolution over the time available since the window opened.
 PhyslibQuantumOptics.Fluorescence.Renewal.continuous_conv	theorem	docs/PhyslibQuantumOptics/Sources/Renewal.md	PhyslibQuantumOptics/Sources/Renewal.lean	With continuous inputs, the time convolution is continuous.
 PhyslibQuantumOptics.Fluorescence.Renewal.Waiting	structure	docs/PhyslibQuantumOptics/Sources/Renewal.md	PhyslibQuantumOptics/Sources/Renewal.lean	A waiting density with positive survival at every finite time.
