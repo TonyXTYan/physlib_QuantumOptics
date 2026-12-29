@@ -65,3 +65,4 @@ import PhyslibQuantumOptics.Sources.DetectorCovariance
 import PhyslibQuantumOptics.Sources.DetectorEffect
 import PhyslibQuantumOptics.Sources.QuietWindows
 import PhyslibQuantumOptics.Sources.MatchedRecords
+import PhyslibQuantumOptics.Sources.DeadTime

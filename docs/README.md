@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-704 theorems and 210 definitions (with structures and instances) in
-67 files.
+725 theorems and 219 definitions (with structures and instances) in
+68 files.
 
 **How to find something**
 
@@ -97,6 +97,7 @@ they are out of date.
 - [The distribution seen by an inefficient photon counter](PhyslibQuantumOptics/Sources/CountResponse.md): `PhyslibQuantumOptics.Sources.CountResponse`, 8 theorems, 5 definitions
 - [An exponential bound on omitted photon counts](PhyslibQuantumOptics/Sources/CountTail.md): `PhyslibQuantumOptics.Sources.CountTail`, 2 theorems, 0 definitions
 - [Antibunching and fluctuations in a counting window](PhyslibQuantumOptics/Sources/CountWindows.md): `PhyslibQuantumOptics.Sources.CountWindows`, 8 theorems, 3 definitions
+- [A non-paralysable photon counter across two gates](PhyslibQuantumOptics/Sources/DeadTime.md): `PhyslibQuantumOptics.Sources.DeadTime`, 21 theorems, 9 definitions
 - [A counter with finite efficiency and independent background](PhyslibQuantumOptics/Sources/DetectedDynamics.md): `PhyslibQuantumOptics.Sources.DetectedDynamics`, 11 theorems, 6 definitions
 - [Covariance after photon loss and background counts](PhyslibQuantumOptics/Sources/DetectorCovariance.md): `PhyslibQuantumOptics.Sources.DetectorCovariance`, 3 theorems, 2 definitions
 - [A uniform bound on long gaps in a photon record](PhyslibQuantumOptics/Sources/DetectorEffect.md): `PhyslibQuantumOptics.Sources.DetectorEffect`, 6 theorems, 4 definitions
