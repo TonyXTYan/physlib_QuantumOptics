@@ -1,10 +1,17 @@
 name = "PhyslibQuantumOptics"
 defaultTargets = ["PhyslibQuantumOptics"]
 
-# Mathlib v4.36.0, pinned explicitly so this pin wins over TauCeti's (which tracks master).
+# Source-free phasors. Pin Mathlib after Lean4EM so that Lake resolves
+# the v4.36.0 dependencies before those of Lean4EM (v4.33.0).
+[[require]]
+name = "maxwell_helmholtz"
+git = "https://github.com/SheenaAsuka/Lean4EM.git"
+rev = "ea1eae85a532908b0585b1697b163cabf729b8c1"
+
+# Match Physlib and override TauCeti’s moving Mathlib requirement.
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.36.0"
 
 # Tony's Physlib fork, pinned (same Mathlib).
@@ -29,4 +36,4 @@ rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 [[require]]
 name = "PhyslibQuantumMechanics"
 git = "https://github.com/TonyXTYan/physlib_QuantumMechanics"
-rev = "6706dc7f50c0547516ba92451b113d499bc12cf8"
+rev = "e0db03bca015c7c6741b94e64cac0637aa2cb726"

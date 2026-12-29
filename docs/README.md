@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-617 theorems and 187 definitions (with structures and instances) in
-55 files.
+704 theorems and 210 definitions (with structures and instances) in
+67 files.
 
 **How to find something**
 
@@ -38,6 +38,8 @@ they are out of date.
 - [Paley–Wiener analyticity in several variables](PhyslibQuantumOptics/Analysis/FourierAnalytic.md): `PhyslibQuantumOptics.Analysis.FourierAnalytic`, 31 theorems, 8 definitions
 - [Free-space Helmholtz equation: analyticity and unique continuation](PhyslibQuantumOptics/Analysis/Helmholtz.md): `PhyslibQuantumOptics.Analysis.Helmholtz`, 8 theorems, 4 definitions
 - [One-dimensional Paley–Wiener: analyticity of Fourier transforms of compact profiles](PhyslibQuantumOptics/Analysis/PaleyWiener.md): `PhyslibQuantumOptics.Analysis.PaleyWiener`, 4 theorems, 1 definition
+- [Analyticity of source-free Maxwell phasors](PhyslibQuantumOptics/Analysis/Phasor.md): `PhyslibQuantumOptics.Analysis.Phasor`, 7 theorems, 1 definition
+- [A nonzero source-free Maxwell phasor](PhyslibQuantumOptics/Analysis/PhasorPlaneWave.md): `PhyslibQuantumOptics.Analysis.PhasorPlaneWave`, 2 theorems, 1 definition
 - [Identity theorem on a punctured space](PhyslibQuantumOptics/Analysis/PuncturedIdentity.md): `PhyslibQuantumOptics.Analysis.PuncturedIdentity`, 5 theorems, 0 definitions
 
 `FrequencyComb/`
@@ -46,9 +48,17 @@ they are out of date.
 - [Beat notes and the f-2f measurement of the carrier-envelope offset](PhyslibQuantumOptics/FrequencyComb/BeatNote.md): `PhyslibQuantumOptics.FrequencyComb.BeatNote`, 11 theorems, 1 definition
 - [Origin of the carrier-envelope offset: group and phase velocity in the cavity](PhyslibQuantumOptics/FrequencyComb/CarrierEnvelope.md): `PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope`, 4 theorems, 3 definitions
 - [Optical frequency combs, the carrier-envelope phase and second-harmonic generation](PhyslibQuantumOptics/FrequencyComb/Comb.md): `PhyslibQuantumOptics.FrequencyComb.Comb`, 39 theorems, 6 definitions
+- [When the finite f–2f beat survives](PhyslibQuantumOptics/FrequencyComb/Detection.md): `PhyslibQuantumOptics.FrequencyComb.Detection`, 9 theorems, 4 definitions
 - [Finite pulse trains: line shape (Dirichlet kernel)](PhyslibQuantumOptics/FrequencyComb/FiniteTrain.md): `PhyslibQuantumOptics.FrequencyComb.FiniteTrain`, 17 theorems, 4 definitions
+- [Reading a carrier-envelope offset with bounded clock jitter](PhyslibQuantumOptics/FrequencyComb/JitteredCEO.md): `PhyslibQuantumOptics.FrequencyComb.JitteredCEO`, 8 theorems, 0 definitions
 - [Comb lines from a pulse train (Fourier series)](PhyslibQuantumOptics/FrequencyComb/Lines.md): `PhyslibQuantumOptics.FrequencyComb.Lines`, 8 theorems, 3 definitions
+- [Recovering a comb beat with a limited detector bandwidth](PhyslibQuantumOptics/FrequencyComb/Passband.md): `PhyslibQuantumOptics.FrequencyComb.Passband`, 9 theorems, 1 definition
 - [Line amplitudes of a pulse train (Poisson summation)](PhyslibQuantumOptics/FrequencyComb/Poisson.md): `PhyslibQuantumOptics.FrequencyComb.Poisson`, 21 theorems, 4 definitions
+- [Sharp timing margins for a beat in quadrature](PhyslibQuantumOptics/FrequencyComb/QuadratureTiming.md): `PhyslibQuantumOptics.FrequencyComb.QuadratureTiming`, 7 theorems, 0 definitions
+- [A sampled f–2f detector and the loss of a quadrature at the Nyquist rate](PhyslibQuantumOptics/FrequencyComb/SampledCEO.md): `PhyslibQuantumOptics.FrequencyComb.SampledCEO`, 10 theorems, 1 definition
+- [Uniform sampling of signed RF lines](PhyslibQuantumOptics/FrequencyComb/Sampling.md): `PhyslibQuantumOptics.FrequencyComb.Sampling`, 7 theorems, 3 definitions
+- [Sampling-clock jitter with a reference on the nominal grid](PhyslibQuantumOptics/FrequencyComb/TimingJitter.md): `PhyslibQuantumOptics.FrequencyComb.TimingJitter`, 11 theorems, 1 definition
+- [A finite observation of the f–2f detector](PhyslibQuantumOptics/FrequencyComb/Window.md): `PhyslibQuantumOptics.FrequencyComb.Window`, 11 theorems, 6 definitions
 
 `LinearOptics/`
 
@@ -73,6 +83,8 @@ they are out of date.
 `Scattering/`
 
 - [Exact aperture proportionality for analytic exterior fields](PhyslibQuantumOptics/Scattering/Aperture.md): `PhyslibQuantumOptics.Scattering.Aperture`, 10 theorems, 1 definition
+- [Overlap after a common aperture at one frequency](PhyslibQuantumOptics/Scattering/Detector.md): `PhyslibQuantumOptics.Scattering.Detector`, 4 theorems, 1 definition
+- [Two nonzero outputs in an abstract radiation model](PhyslibQuantumOptics/Scattering/DetectorExample.md): `PhyslibQuantumOptics.Scattering.DetectorExample`, 2 theorems, 4 definitions
 - [Abstract fixed-frequency radiation problem](PhyslibQuantumOptics/Scattering/RadiationModel.md): `PhyslibQuantumOptics.Scattering.RadiationModel`, 5 theorems, 2 definitions
 
 `Sources/`

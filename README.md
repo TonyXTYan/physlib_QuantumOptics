@@ -15,13 +15,11 @@ leanprover-community/physlib), pinned to commit `9e41c32` (Lean `v4.36.0`, Mathl
 statement and its hypotheses. AI agents: start at [docs/README.md](docs/README.md), the same reference as
 plain text.
 
-Two further dependencies are pinned by commit.
+Three further dependencies are pinned by commit through Lake.
 
 * [Quantum Mechanics](https://github.com/TonyXTYan/physlib_QuantumMechanics) supplies the
   driven two-level and shelving atoms, their stationary states and the completely positive
   evolution used between counts.
-Further dependencies are pinned by commit through Lake.
-
 * [TonyXTYan/TauCeti](https://github.com/TonyXTYan/TauCeti) (fork of TauCetiProject/TauCeti) at
   `aa3cfad1`, the last upstream commit on Lean `v4.36.0` / Mathlib `fc4f59e5` (same Mathlib as
   above), for Osgood's lemma (holomorphic ⇒ analytic in several variables) and
