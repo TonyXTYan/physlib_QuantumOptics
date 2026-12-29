@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-785 theorems and 260 definitions (with structures and instances) in
-73 files.
+804 theorems and 262 definitions (with structures and instances) in
+75 files.
 
 **How to find something**
 
@@ -116,6 +116,8 @@ they are out of date.
 - [How a gap erases the memory of fluorescence counts](PhyslibQuantumOptics/Sources/MemoryBounds.md): `PhyslibQuantumOptics.Sources.MemoryBounds`, 3 theorems, 0 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
 - [First photon and renewal of the fluorescence rate](PhyslibQuantumOptics/Sources/NoJump.md): `PhyslibQuantumOptics.Sources.NoJump`, 13 theorems, 5 definitions
+- [Monitoring a Bell test with unequal optical detectors](PhyslibQuantumOptics/Sources/OpticalEvidence.md): `PhyslibQuantumOptics.Sources.OpticalEvidence`, 9 theorems, 0 definitions
+- [Optical click laws as binary Bell tables](PhyslibQuantumOptics/Sources/OpticalTable.md): `PhyslibQuantumOptics.Sources.OpticalTable`, 10 theorems, 2 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
 - [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions

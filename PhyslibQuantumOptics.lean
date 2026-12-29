@@ -43,6 +43,8 @@ import PhyslibQuantumOptics.Sources.BellTiming
 import PhyslibQuantumOptics.Sources.BellPhotons
 import PhyslibQuantumOptics.Sources.BellReadout
 import PhyslibQuantumOptics.Sources.Eberhard
+import PhyslibQuantumOptics.Sources.OpticalTable
+import PhyslibQuantumOptics.Sources.OpticalEvidence
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence

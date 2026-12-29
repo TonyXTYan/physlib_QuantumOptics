@@ -32,8 +32,8 @@ name = "TauCeti"
 git = "https://github.com/TonyXTYan/TauCeti"
 rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 
-# The driven atom and radiative jump for the fluorescence model.
+# Driven atoms, radiative jumps and monitored CHSH tests.
 [[require]]
 name = "PhyslibQuantumMechanics"
 git = "https://github.com/TonyXTYan/physlib_QuantumMechanics"
-rev = "b06594e89acadab544fdb3d1aad34d705a96649a"
+rev = "ba2c8b8c95310462af80df74df4ca92073e96aff"
