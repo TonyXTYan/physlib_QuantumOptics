@@ -36,6 +36,9 @@ import PhyslibQuantumOptics.LinearOptics.DetectorEfficiency
 import PhyslibQuantumOptics.LinearOptics.MixedInputs
 import PhyslibQuantumOptics.Sources.PairStatistics
 import PhyslibQuantumOptics.Sources.SqueezedVacuum
+import PhyslibQuantumOptics.Sources.CVSource
+import PhyslibQuantumOptics.Sources.CVMehler
+import PhyslibQuantumOptics.Sources.GaussianPair
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
 import PhyslibQuantumOptics.Sources.ClauserHorne

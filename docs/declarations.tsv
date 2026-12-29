@@ -594,6 +594,20 @@ PhyslibQuantumOptics.PhotonCHSH.Bins.time_local_iff	theorem	docs/PhyslibQuantumO
 PhyslibQuantumOptics.PhotonCHSH.Bins.frequency_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	The same criterion holds with independently set converter phases.
 PhyslibQuantumOptics.PhotonCHSH.Bins.time_win	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	One pair per herald, with the visibility and detector parameters of `design` and at most 20 and 30 milliradians of differential phase error.
 PhyslibQuantumOptics.PhotonCHSH.Bins.frequency_win	theorem	docs/PhyslibQuantumOptics/Sources/BinBell.md	PhyslibQuantumOptics/Sources/BinBell.lean	The same detector and phase budgets for frequency conversion.
+PhyslibQuantumOptics.CV.mehler_eq	theorem	docs/PhyslibQuantumOptics/Sources/CVMehler.md	PhyslibQuantumOptics/Sources/CVMehler.lean	The summation kernel with the physical vacuum coefficient.
+PhyslibQuantumOptics.CV.position_series	theorem	docs/PhyslibQuantumOptics/Sources/CVMehler.md	PhyslibQuantumOptics/Sources/CVMehler.lean	Position amplitude from the actual diagonal coefficients of the two-mode squeezed vacuum at pump phase zero.
+PhyslibQuantumOptics.CV.A	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Twice the variance of either individual quadrature.
+PhyslibQuantumOptics.CV.B	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Twice the covariance of the position quadratures.
+PhyslibQuantumOptics.CV.det	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
+PhyslibQuantumOptics.CV.A_pos	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
+PhyslibQuantumOptics.CV.one_le_A	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
+PhyslibQuantumOptics.CV.quad	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Position quadratic form of the real two-mode squeezed state.
+PhyslibQuantumOptics.CV.psi	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Position amplitude of the phase-zero source.
+PhyslibQuantumOptics.CV.joint	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Correlation kernel for two displaced reflections.
+PhyslibQuantumOptics.CV.marginal	def	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	Single-arm parity kernel.
+PhyslibQuantumOptics.CV.diagonal	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	The two normal coordinates squeeze in opposite directions.
+PhyslibQuantumOptics.CV.quad_nonneg	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
+PhyslibQuantumOptics.CV.joint_mem	theorem	docs/PhyslibQuantumOptics/Sources/CVSource.md	PhyslibQuantumOptics/Sources/CVSource.lean	
 PhyslibQuantumOptics.Eberhard.Law	structure	docs/PhyslibQuantumOptics/Sources/ClauserHorne.md	PhyslibQuantumOptics/Sources/ClauserHorne.lean	A binary two-setting table with no signalling.
 PhyslibQuantumOptics.Eberhard.Law.alice_mem	theorem	docs/PhyslibQuantumOptics/Sources/ClauserHorne.md	PhyslibQuantumOptics/Sources/ClauserHorne.lean	Each marginal probability on Alice's side is between zero and one.
 PhyslibQuantumOptics.Eberhard.Law.bob_mem	theorem	docs/PhyslibQuantumOptics/Sources/ClauserHorne.md	PhyslibQuantumOptics/Sources/ClauserHorne.lean	Each marginal probability on Bob's side is between zero and one.
@@ -831,6 +845,16 @@ PhyslibQuantumOptics.PhotonCHSH.Franson.fringePeaks	def	docs/PhyslibQuantumOptic
 PhyslibQuantumOptics.PhotonCHSH.Franson.reproduce	theorem	docs/PhyslibQuantumOptics/Sources/FransonSelection.md	PhyslibQuantumOptics/Sources/FransonSelection.lean	Equality of every histogram entry, including all the rejected trials.
 PhyslibQuantumOptics.PhotonCHSH.Franson.any_fringe	theorem	docs/PhyslibQuantumOptics/Sources/FransonSelection.md	PhyslibQuantumOptics/Sources/FransonSelection.lean	Any fair central law, even one with a maximal conditional violation, is compatible with these three relative-delay peaks from a local model.
 PhyslibQuantumOptics.PhotonCHSH.Franson.simulation	theorem	docs/PhyslibQuantumOptics/Sources/FransonSelection.md	PhyslibQuantumOptics/Sources/FransonSelection.lean	Each four-setting Franson experiment has a local relative-delay model.
+PhyslibQuantumOptics.CV.squeeze_pullback	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Pull the two-mode vacuum back by the inverse squeeze of determinant one.
+PhyslibQuantumOptics.CV.complete_square	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Complete a square in the second coordinate.
+PhyslibQuantumOptics.CV.normal_integrable	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	
+PhyslibQuantumOptics.CV.normal	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	The position density integrates to one for every finite squeeze.
+PhyslibQuantumOptics.CV.joint_integrable	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	
+PhyslibQuantumOptics.CV.joint_overlap	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Reflecting both arms gives the joint parity expectation.
+PhyslibQuantumOptics.CV.left_integrable	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	
+PhyslibQuantumOptics.CV.left_overlap	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Reflect only the first arm, integrating over all positions on the second.
+PhyslibQuantumOptics.CV.right_integrable	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	
+PhyslibQuantumOptics.CV.right_overlap	theorem	docs/PhyslibQuantumOptics/Sources/GaussianPair.md	PhyslibQuantumOptics/Sources/GaussianPair.lean	Reflect only the second arm, integrating over all positions on the first.
 PhyslibQuantumOptics.Fluorescence.Ideal.gain	def	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	One registered emission in the radiative channel.
 PhyslibQuantumOptics.Fluorescence.Ideal.quiet	def	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	The master equation without the gain from a photon count.
 PhyslibQuantumOptics.Fluorescence.Ideal.quiet_eq	theorem	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	The no-count semigroup agrees with propagation by the effective non-Hermitian Hamiltonian.

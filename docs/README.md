@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-965 theorems and 354 definitions (with structures and instances) in
-93 files.
+983 theorems and 360 definitions (with structures and instances) in
+96 files.
 
 **How to find something**
 
@@ -94,6 +94,8 @@ they are out of date.
 - [Two unequal threshold counters with background](PhyslibQuantumOptics/Sources/BellReadout.md): `PhyslibQuantumOptics.Sources.BellReadout`, 13 theorems, 8 definitions
 - [Bell trials with local time tags](PhyslibQuantumOptics/Sources/BellTiming.md): `PhyslibQuantumOptics.Sources.BellTiming`, 14 theorems, 18 definitions
 - [Deterministic analysis of time and frequency bins](PhyslibQuantumOptics/Sources/BinBell.md): `PhyslibQuantumOptics.Sources.BinBell`, 10 theorems, 4 definitions
+- [From the pair creation Hamiltonian to the position wavefunction](PhyslibQuantumOptics/Sources/CVMehler.md): `PhyslibQuantumOptics.Sources.CVMehler`, 2 theorems, 0 definitions
+- [Continuous variables of a squeezed pair](PhyslibQuantumOptics/Sources/CVSource.md): `PhyslibQuantumOptics.Sources.CVSource`, 6 theorems, 6 definitions
 - [A Clauser–Horne test that keeps every trial](PhyslibQuantumOptics/Sources/ClauserHorne.md): `PhyslibQuantumOptics.Sources.ClauserHorne`, 9 theorems, 5 definitions
 - [Evolution resolved by the number of registered photons](PhyslibQuantumOptics/Sources/CountBranches.md): `PhyslibQuantumOptics.Sources.CountBranches`, 7 theorems, 1 definition
 - [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
@@ -113,6 +115,7 @@ they are out of date.
 - [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
 - [Franson interference with a passive splitter at each entrance](PhyslibQuantumOptics/Sources/Franson.md): `PhyslibQuantumOptics.Sources.Franson`, 10 theorems, 5 definitions
 - [A local simulation of the three Franson peaks](PhyslibQuantumOptics/Sources/FransonSelection.md): `PhyslibQuantumOptics.Sources.FransonSelection`, 3 theorems, 7 definitions
+- [Gaussian overlaps of a two-mode squeezed vacuum](PhyslibQuantumOptics/Sources/GaussianPair.md): `PhyslibQuantumOptics.Sources.GaussianPair`, 10 theorems, 0 definitions
 - [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
 - [Fluorescence on the atom and counting on the photon](PhyslibQuantumOptics/Sources/InterfaceAnalyser.md): `PhyslibQuantumOptics.Sources.InterfaceAnalyser`, 15 theorems, 4 definitions
 - [Arbitrary spin axes and photon polarisations](PhyslibQuantumOptics/Sources/InterfaceAxes.md): `PhyslibQuantumOptics.Sources.InterfaceAxes`, 9 theorems, 3 definitions
