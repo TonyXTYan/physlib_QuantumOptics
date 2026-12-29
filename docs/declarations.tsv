@@ -1367,6 +1367,16 @@ PhyslibQuantumOptics.Detector.shelved	def	docs/PhyslibQuantumOptics/Sources/Quie
 PhyslibQuantumOptics.Detector.gate_comparison	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	A numerical bound for two live gates of twenty lifetimes each.
 PhyslibQuantumOptics.Detector.ordinary_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	The two-level probability is below 1.3 per cent throughout the detuning band.
 PhyslibQuantumOptics.Detector.shelved_quiet	theorem	docs/PhyslibQuantumOptics/Sources/QuietWindows.md	PhyslibQuantumOptics/Sources/QuietWindows.lean	More than a tenth of the matched shelving records are empty in both gates, even counting only atoms initially dark that never returned.
+PhyslibQuantumOptics.Reference.resource_table	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	
+PhyslibQuantumOptics.Reference.adjusted	def	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	Polar angles are set independently at each station.
+PhyslibQuantumOptics.Reference.mean_cos	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	
+PhyslibQuantumOptics.Reference.strength	def	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	Attenuation from finite occupation support and residual uncertainty.
+PhyslibQuantumOptics.Reference.strength_bounds	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	
+PhyslibQuantumOptics.Reference.adjusted_table	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	
+PhyslibQuantumOptics.Reference.adjusted_maximum	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	Optimal score within the phase-adjusted analyser family.
+PhyslibQuantumOptics.Reference.resource_iff	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	This equivalence quantifies over every local number-preserving binary POVM.
+PhyslibQuantumOptics.Reference.quarter_turn	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	At quadrature the original plane misses the coherence.
+PhyslibQuantumOptics.Reference.fair_local	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAccess.md	PhyslibQuantumOptics/Sources/ReferenceAccess.lean	No adjustment can recover the coherence lost to an unobserved fair sign.
 PhyslibQuantumOptics.Reference.visibility_range	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
 PhyslibQuantumOptics.Reference.contrast_bound	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	
 PhyslibQuantumOptics.Reference.table_eq	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceAxes.md	PhyslibQuantumOptics/Sources/ReferenceAxes.lean	Equivalent table with unit weight and signed transverse contrast.
@@ -1404,6 +1414,14 @@ PhyslibQuantumOptics.Reference.noisy_eq	theorem	docs/PhyslibQuantumOptics/Source
 PhyslibQuantumOptics.Reference.noisy_maximum	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	
 PhyslibQuantumOptics.Reference.washed	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	A fair random sign at just one station removes the full transverse contribution to all sixteen probabilities.
 PhyslibQuantumOptics.Reference.noisy_all_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceNoise.md	PhyslibQuantumOptics/Sources/ReferenceNoise.lean	A biased flip can reverse the preferred tilt.
+PhyslibQuantumOptics.Reference.offset	def	docs/PhyslibQuantumOptics/Sources/ReferenceOffset.md	PhyslibQuantumOptics/Sources/ReferenceOffset.lean	Alice rotates only the reference mode and then applies her original binary measurement.
+PhyslibQuantumOptics.Reference.offset_law	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceOffset.md	PhyslibQuantumOptics/Sources/ReferenceOffset.lean	Moving the rotation from Alice's effects to the state changes only her reference phase.
+PhyslibQuantumOptics.Reference.offset_table	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceOffset.md	PhyslibQuantumOptics/Sources/ReferenceOffset.lean	The full table for the rotated finite-reference analysers.
+PhyslibQuantumOptics.Reference.resource	def	docs/PhyslibQuantumOptics/Sources/ReferenceResource.md	PhyslibQuantumOptics/Sources/ReferenceResource.lean	A mixture over the relative phase, with each component globally invariant.
+PhyslibQuantumOptics.Reference.resource_positive	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceResource.md	PhyslibQuantumOptics/Sources/ReferenceResource.lean	
+PhyslibQuantumOptics.Reference.resource_trace	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceResource.md	PhyslibQuantumOptics/Sources/ReferenceResource.lean	
+PhyslibQuantumOptics.Reference.resource_conserves	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceResource.md	PhyslibQuantumOptics/Sources/ReferenceResource.lean	
+PhyslibQuantumOptics.Reference.resource_local	theorem	docs/PhyslibQuantumOptics/Sources/ReferenceResource.md	PhyslibQuantumOptics/Sources/ReferenceResource.lean	A missing reference or zero first moment removes every off-diagonal entry that could contribute under local number conservation.
 PhyslibQuantumOptics.Reference.Port	abbrev	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Logical signal label and physical reference occupation.
 PhyslibQuantumOptics.Reference.total	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	Total local occupation.
 PhyslibQuantumOptics.Reference.flat	def	docs/PhyslibQuantumOptics/Sources/ReferenceTest.md	PhyslibQuantumOptics/Sources/ReferenceTest.lean	A flat superposition of the occupations from zero to N.
