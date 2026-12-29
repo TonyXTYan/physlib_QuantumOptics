@@ -1208,6 +1208,19 @@ PhyslibQuantumOptics.CV.Parity.level	def	docs/PhyslibQuantumOptics/Sources/Parit
 PhyslibQuantumOptics.CV.Parity.level_inner	theorem	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	Translation preserves the orthonormality of the oscillator functions.
 PhyslibQuantumOptics.CV.Parity.level_reflect	theorem	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	The reflection about a is diagonal on the translated number levels.
 PhyslibQuantumOptics.CV.Parity.project_levels	theorem	docs/PhyslibQuantumOptics/Sources/ParityNumber.md	PhyslibQuantumOptics/Sources/ParityNumber.lean	Each pair of displaced number levels passes exactly the projector with the matching two parity bits.
+PhyslibQuantumOptics.CV.Phase.radial	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	Opposite directions of the two phase rotations have no effect on the joint mean.
+PhyslibQuantumOptics.CV.Phase.joint_between	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	At fixed radii both extreme correlations are realised on the position axis.
+PhyslibQuantumOptics.CV.Phase.table	def	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	Conditional parity probabilities including the two single-mode biases.
+PhyslibQuantumOptics.CV.Phase.cell	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.real_eq	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	Real centres reproduce the integrated real parity projections exactly.
+PhyslibQuantumOptics.CV.Phase.cell_between	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	Bracket each cell by two real-centre cells with identical marginals.
+PhyslibQuantumOptics.CV.Phase.row	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.column	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.valid	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.corr	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.score	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	
+PhyslibQuantumOptics.CV.Phase.vacuum_local	theorem	docs/PhyslibQuantumOptics/Sources/ParityPhase.md	PhyslibQuantumOptics/Sources/ParityPhase.lean	Without squeezing the phases are irrelevant and all four settings can be modelled by the real vacuum at the same radii.
 PhyslibQuantumOptics.CV.Parity.sign	def	docs/PhyslibQuantumOptics/Sources/ParityProjector.md	PhyslibQuantumOptics/Sources/ParityProjector.lean	Even gives +1 and odd gives −1.
 PhyslibQuantumOptics.CV.Parity.project	def	docs/PhyslibQuantumOptics/Sources/ParityProjector.md	PhyslibQuantumOptics/Sources/ParityProjector.lean	Joint projection onto displaced parity eigenspaces at centres a and b.
 PhyslibQuantumOptics.CV.Parity.reflect_left	theorem	docs/PhyslibQuantumOptics/Sources/ParityProjector.md	PhyslibQuantumOptics/Sources/ParityProjector.lean	
@@ -1247,6 +1260,34 @@ PhyslibQuantumOptics.PhotonCHSH.path_bound	theorem	docs/PhyslibQuantumOptics/Sou
 PhyslibQuantumOptics.PhotonCHSH.path_attains	theorem	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	The two quadrature pairs with a relative π/4 shift attain 2√2.
 PhyslibQuantumOptics.PhotonCHSH.path_linear	theorem	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	Φ⁺ in H,V has the same law with half-angles and reversed orientation on Bob.
 PhyslibQuantumOptics.PhotonCHSH.path_momentum	theorem	docs/PhyslibQuantumOptics/Sources/PathBell.md	PhyslibQuantumOptics/Sources/PathBell.lean	Identical probabilities for the momentum state and ideal Bragg pulses after including the input phase in Bob's setting and swapping his ports.
+PhyslibQuantumOptics.CV.Phase.first	def	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	The first station projects onto the signed eigenspace of the reflection twisted by the local momentum displacement.
+PhyslibQuantumOptics.CV.Phase.second	def	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	The corresponding operation on the second coordinate.
+PhyslibQuantumOptics.CV.Phase.commute	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	
+PhyslibQuantumOptics.CV.Phase.first_idempotent	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	
+PhyslibQuantumOptics.CV.Phase.second_idempotent	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	
+PhyslibQuantumOptics.CV.Phase.project	def	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	Amplitude of the sector selected by the pair of parity results.
+PhyslibQuantumOptics.CV.Phase.wave	def	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	The real squeezed amplitude regarded as a complex wavefunction.
+PhyslibQuantumOptics.CV.Phase.born_cell	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	Each table entry is the expectation of the two commuting projectors.
+PhyslibQuantumOptics.CV.Phase.born_integrable	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	The squared norm is integrable for all finite centres and both bits.
+PhyslibQuantumOptics.CV.Phase.born_norm	theorem	docs/PhyslibQuantumOptics/Sources/PhaseBorn.md	PhyslibQuantumOptics/Sources/PhaseBorn.lean	Equivalently, each recorded probability is the squared norm of the projected pair.
+PhyslibQuantumOptics.CV.Phase.kernel_bound	theorem	docs/PhyslibQuantumOptics/Sources/PhaseGeometry.md	PhyslibQuantumOptics/Sources/PhaseGeometry.lean	The full phase-space family has the same strict upper bound.
+PhyslibQuantumOptics.CV.Phase.joint	def	docs/PhyslibQuantumOptics/Sources/PhaseKernel.md	PhyslibQuantumOptics/Sources/PhaseKernel.lean	Joint parity kernel.
+PhyslibQuantumOptics.CV.Phase.marginal	def	docs/PhyslibQuantumOptics/Sources/PhaseKernel.md	PhyslibQuantumOptics/Sources/PhaseKernel.lean	The reduced thermal state has a rotation-invariant parity kernel.
+PhyslibQuantumOptics.CV.Phase.joint_mem	theorem	docs/PhyslibQuantumOptics/Sources/PhaseKernel.md	PhyslibQuantumOptics/Sources/PhaseKernel.lean	
+PhyslibQuantumOptics.CV.Phase.rotate	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	Rotating one set of centres and counter-rotating the other preserves every cell, including both marginal biases.
+PhyslibQuantumOptics.CV.Phase.strict_bound	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	A strict inequality for all choices of finite parameters, including reversed signs and every CHSH facet.
+PhyslibQuantumOptics.CV.Phase.scores	def	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	Absolute scores for the full family of phase-space settings.
+PhyslibQuantumOptics.CV.Phase.supremum	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	Allowing both quadratures leaves the sharp supremum unchanged.
+PhyslibQuantumOptics.CV.Phase.unattained	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	The upper endpoint cannot itself be reached by any finite squeeze.
+PhyslibQuantumOptics.CV.Phase.enclosure	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOptimum.md	PhyslibQuantumOptics/Sources/PhaseOptimum.lean	An enclosure certified by eighth powers.
+PhyslibQuantumOptics.CV.Phase.kick	def	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	Phase multiplying a reflection of x about the position centre a.re.
+PhyslibQuantumOptics.CV.Phase.kick_norm	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	
+PhyslibQuantumOptics.CV.Phase.kick_twice	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	A second reflection cancels the phase of the first.
+PhyslibQuantumOptics.CV.Phase.level	def	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	Displace a number level in both position and momentum.
+PhyslibQuantumOptics.CV.Phase.level_reflect	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	On each displaced number state the modulated reflection reads the same parity as a number measurement after undoing the displacement.
+PhyslibQuantumOptics.CV.Phase.left_overlap	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	First displaced parity, with no operation on the second mode.
+PhyslibQuantumOptics.CV.Phase.right_overlap	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	Second displaced parity, with no operation on the first mode.
+PhyslibQuantumOptics.CV.Phase.joint_overlap	theorem	docs/PhyslibQuantumOptics/Sources/PhaseOverlap.md	PhyslibQuantumOptics/Sources/PhaseOverlap.lean	The joint overlap factors into position and momentum kernels.
 PhyslibQuantumOptics.PhotonCHSH.Setup.floorScore	def	docs/PhyslibQuantumOptics/Sources/PhotonBudget.md	PhyslibQuantumOptics/Sources/PhotonBudget.lean	Worst recorded CHSH score for total effective phase budget θ.
 PhyslibQuantumOptics.PhotonCHSH.Setup.path_floor	theorem	docs/PhyslibQuantumOptics/Sources/PhotonBudget.md	PhyslibQuantumOptics/Sources/PhotonBudget.lean	Worst-case lower bound on the recorded path score with bounded phase errors.
 PhyslibQuantumOptics.PhotonCHSH.Setup.path_iff	theorem	docs/PhyslibQuantumOptics/Sources/PhotonBudget.md	PhyslibQuantumOptics/Sources/PhotonBudget.lean	Exact criterion for a positive recorded Clauser–Horne score throughout the phase budgets.

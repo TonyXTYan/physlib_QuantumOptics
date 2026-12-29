@@ -55,6 +55,12 @@ import PhyslibQuantumOptics.Sources.CVBound
 import PhyslibQuantumOptics.Sources.CVOptimum
 import PhyslibQuantumOptics.Sources.ParitySqueeze
 import PhyslibQuantumOptics.Sources.ParityMargin
+import PhyslibQuantumOptics.Sources.PhaseKernel
+import PhyslibQuantumOptics.Sources.PhaseOverlap
+import PhyslibQuantumOptics.Sources.ParityPhase
+import PhyslibQuantumOptics.Sources.PhaseBorn
+import PhyslibQuantumOptics.Sources.PhaseGeometry
+import PhyslibQuantumOptics.Sources.PhaseOptimum
 import PhyslibQuantumOptics.Sources.MultimodeSqueezing
 import PhyslibQuantumOptics.Sources.PairBell
 import PhyslibQuantumOptics.Sources.ClauserHorne

@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1072 theorems and 407 definitions (with structures and instances) in
-112 files.
+1103 theorems and 417 definitions (with structures and instances) in
+118 files.
 
 **How to find something**
 
@@ -145,10 +145,16 @@ they are out of date.
 - [A finite displaced-parity experiment](PhyslibQuantumOptics/Sources/ParityExample.md): `PhyslibQuantumOptics.Sources.ParityExample`, 7 theorems, 5 definitions
 - [A win margin with unequal parity record retention](PhyslibQuantumOptics/Sources/ParityMargin.md): `PhyslibQuantumOptics.Sources.ParityMargin`, 3 theorems, 0 definitions
 - [Reflection measures the parity of the displaced number](PhyslibQuantumOptics/Sources/ParityNumber.md): `PhyslibQuantumOptics.Sources.ParityNumber`, 4 theorems, 2 definitions
+- [Displaced-parity tables at arbitrary phase-space centres](PhyslibQuantumOptics/Sources/ParityPhase.md): `PhyslibQuantumOptics.Sources.ParityPhase`, 12 theorems, 1 definition
 - [Joint displaced-parity projections on the position wavefunction](PhyslibQuantumOptics/Sources/ParityProjector.md): `PhyslibQuantumOptics.Sources.ParityProjector`, 5 theorems, 3 definitions
 - [Independent dropout of parity records](PhyslibQuantumOptics/Sources/ParityReadout.md): `PhyslibQuantumOptics.Sources.ParityReadout`, 10 theorems, 2 definitions
 - [How little squeezing suffices for ideal displaced parity?](PhyslibQuantumOptics/Sources/ParitySqueeze.md): `PhyslibQuantumOptics.Sources.ParitySqueeze`, 5 theorems, 3 definitions
 - [Path Bell pairs in two Mach–Zehnder interferometers](PhyslibQuantumOptics/Sources/PathBell.md): `PhyslibQuantumOptics.Sources.PathBell`, 9 theorems, 2 definitions
+- [Born probabilities for displaced parity in phase space](PhyslibQuantumOptics/Sources/PhaseBorn.md): `PhyslibQuantumOptics.Sources.PhaseBorn`, 6 theorems, 4 definitions
+- [The Gaussian bound for arbitrary phase-space centres](PhyslibQuantumOptics/Sources/PhaseGeometry.md): `PhyslibQuantumOptics.Sources.PhaseGeometry`, 1 theorem, 0 definitions
+- [Parity kernels for arbitrary phase-space displacements](PhyslibQuantumOptics/Sources/PhaseKernel.md): `PhyslibQuantumOptics.Sources.PhaseKernel`, 1 theorem, 2 definitions
+- [Optimal CHSH score for displaced parity](PhyslibQuantumOptics/Sources/PhaseOptimum.md): `PhyslibQuantumOptics.Sources.PhaseOptimum`, 5 theorems, 1 definition
+- [Reflections about arbitrary phase-space centres](PhyslibQuantumOptics/Sources/PhaseOverlap.md): `PhyslibQuantumOptics.Sources.PhaseOverlap`, 6 theorems, 2 definitions
 - [From four misaligned analysers to monitored Bell evidence](PhyslibQuantumOptics/Sources/PhotonBudget.md): `PhyslibQuantumOptics.Sources.PhotonBudget`, 10 theorems, 2 definitions
 - [Visibility, finite extinction and threshold counters](PhyslibQuantumOptics/Sources/PhotonNoise.md): `PhyslibQuantumOptics.Sources.PhotonNoise`, 13 theorems, 8 definitions
 - [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions
