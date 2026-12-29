@@ -844,6 +844,65 @@ PhyslibQuantumOptics.Fluorescence.Ideal.pair_empty	theorem	docs/PhyslibQuantumOp
 PhyslibQuantumOptics.Fluorescence.Ideal.adjacent_sum	theorem	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	For adjacent windows, summing all pairs whose counts add to k gives the count probability for the whole interval.
 PhyslibQuantumOptics.Fluorescence.Ideal.pair_tail	theorem	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	For a rectangular count table the omitted probability is bounded by the sum of the two single-window bounds.
 PhyslibQuantumOptics.Fluorescence.Ideal.pair_tail_twenty	theorem	docs/PhyslibQuantumOptics/Sources/IdealWindows.md	PhyslibQuantumOptics/Sources/IdealWindows.lean	Keeping 0 through 160 in each of two ideal windows no longer than twenty lifetimes omits less than 10⁻⁸⁴ of the joint probability.
+PhyslibQuantumOptics.Interface.optical	def	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	Opposite phases ±β/2, followed by resolution along axes rotated through half the Bloch angle.
+PhyslibQuantumOptics.Interface.optical_eq	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.receiver	def	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	Trigger on any count at port zero.
+PhyslibQuantumOptics.Interface.channel	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.both_ports	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	The other counter may have different efficiency and background.
+PhyslibQuantumOptics.Interface.gain	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.offset	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.equator	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.table	def	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	Full recorded table, taking phases in radians.
+PhyslibQuantumOptics.Interface.from_ports	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.valid	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.score	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.standard	def	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	Spin phases 0, π/2 and optical phases −π/4, π/4.
+PhyslibQuantumOptics.Interface.attained	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.optimal	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.spin_equivalent	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	The equatorial law only depends on the transverse contrast.
+PhyslibQuantumOptics.Interface.local_iff	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	
+PhyslibQuantumOptics.Interface.marked	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAnalyser.md	PhyslibQuantumOptics/Sources/InterfaceAnalyser.lean	Orthogonal residual records erase the interference for any two readouts.
+PhyslibQuantumOptics.Interface.State.settings	def	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	Count both ports of each perfect analyser on every emission.
+PhyslibQuantumOptics.Interface.State.valid	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	
+PhyslibQuantumOptics.Interface.State.no_signal	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	
+PhyslibQuantumOptics.Interface.State.corr	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	
+PhyslibQuantumOptics.Interface.State.tilted	def	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	Measure Z or X on the atom.
+PhyslibQuantumOptics.Interface.State.tilted_score	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	
+PhyslibQuantumOptics.Interface.State.tensor	def	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	The same residual mode can reduce both transverse components but leaves the correlation of the branch labels untouched.
+PhyslibQuantumOptics.Interface.State.tensor_corr	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	
+PhyslibQuantumOptics.Interface.State.bound	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	Bound the absolute score of any actual spin and optical settings.
+PhyslibQuantumOptics.Interface.State.maximum	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	The exact ideal projective optimum, attained by the tilted table.
+PhyslibQuantumOptics.Interface.State.violation_iff	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	Any nonzero residual coherence suffices with ideal projective measurements.
+PhyslibQuantumOptics.Interface.State.all_local_iff	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceAxes.md	PhyslibQuantumOptics/Sources/InterfaceAxes.lean	Locality for every choice of two projective axes per side is equivalent to orthogonal residual records, including an absent branch.
+PhyslibQuantumOptics.Interface.firstMode	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Branch zero emits into the first residual mode.
+PhyslibQuantumOptics.Interface.secondMode	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Branch one has amplitude overlap r with that mode.
+PhyslibQuantumOptics.Interface.populations	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.cross	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.source	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	A concrete realisation, including zero-weight branches.
+PhyslibQuantumOptics.Interface.contrast	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.perfect	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	A perfectly efficient optical receiver without background.
+PhyslibQuantumOptics.Interface.perfect_eq	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.ideal	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Equal branching, no residual record, perfect readouts.
+PhyslibQuantumOptics.Interface.ideal_eq	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.control	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	With perfectly legible residual records, even the same readout and branching ratio give a local table.
+PhyslibQuantumOptics.Interface.detector	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	A 96% efficient port with one background trigger per thousand gates on average.
+PhyslibQuantumOptics.Interface.robust	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Use the same 99% atom survival and 98% bright and 1% dark discrimination calibration as the ion design.
+PhyslibQuantumOptics.Interface.imbalanced	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Branching 45:55 with 99% overlap amplitude.
+PhyslibQuantumOptics.Interface.design_fidelity	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.design	def	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	Every emitted pair is scored, including a simultaneous miss.
+PhyslibQuantumOptics.Interface.design_valid	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.design_win	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceBell.md	PhyslibQuantumOptics/Sources/InterfaceBell.lean	
+PhyslibQuantumOptics.Interface.State	structure	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	Phase-corrected emission amplitudes including the branch weights.
+PhyslibQuantumOptics.Interface.compensate	def	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	A known relative phase can be removed by a local phase on port one.
+PhyslibQuantumOptics.Interface.State.contrast	def	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	Transverse contrast after tracing over the residual mode.
+PhyslibQuantumOptics.Interface.State.range	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	
+PhyslibQuantumOptics.Interface.State.visibility	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	
+PhyslibQuantumOptics.Interface.State.fidelity	def	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	Projection onto the normalised Bell vector, leaving the residual degrees of freedom unmeasured.
+PhyslibQuantumOptics.Interface.State.fidelity_eq	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	
+PhyslibQuantumOptics.Interface.State.prob	def	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	Sum the two branch amplitudes at the selected output port pair.
+PhyslibQuantumOptics.Interface.State.trace	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	
+PhyslibQuantumOptics.Interface.State.probability	theorem	docs/PhyslibQuantumOptics/Sources/InterfaceState.md	PhyslibQuantumOptics/Sources/InterfaceState.lean	General local analysers with polar angles θ,η and azimuths α,β.
 PhyslibQuantumOptics.Counting.Window.marked_mean	theorem	docs/PhyslibQuantumOptics/Sources/JointCovariance.md	PhyslibQuantumOptics/Sources/JointCovariance.lean	Summing the count times its probability gives the trace of the output with one count marked.
 PhyslibQuantumOptics.Counting.joint_product	theorem	docs/PhyslibQuantumOptics/Sources/JointCovariance.md	PhyslibQuantumOptics/Sources/JointCovariance.lean	A product moment uses a marked evolution in each window.
 PhyslibQuantumOptics.Counting.covariance	def	docs/PhyslibQuantumOptics/Sources/JointCovariance.md	PhyslibQuantumOptics/Sources/JointCovariance.lean	Covariance of two counts.

@@ -55,6 +55,10 @@ import PhyslibQuantumOptics.Sources.PhotonBudget
 import PhyslibQuantumOptics.Sources.BinBell
 import PhyslibQuantumOptics.Sources.Franson
 import PhyslibQuantumOptics.Sources.FransonSelection
+import PhyslibQuantumOptics.Sources.InterfaceState
+import PhyslibQuantumOptics.Sources.InterfaceAnalyser
+import PhyslibQuantumOptics.Sources.InterfaceAxes
+import PhyslibQuantumOptics.Sources.InterfaceBell
 import PhyslibQuantumOptics.Sources.Resonance
 import PhyslibQuantumOptics.Sources.ResonanceBounds
 import PhyslibQuantumOptics.Sources.Fluorescence

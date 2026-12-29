@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-890 theorems and 312 definitions (with structures and instances) in
-85 files.
+929 theorems and 332 definitions (with structures and instances) in
+89 files.
 
 **How to find something**
 
@@ -114,6 +114,10 @@ they are out of date.
 - [Franson interference with a passive splitter at each entrance](PhyslibQuantumOptics/Sources/Franson.md): `PhyslibQuantumOptics.Sources.Franson`, 10 theorems, 5 definitions
 - [A local simulation of the three Franson peaks](PhyslibQuantumOptics/Sources/FransonSelection.md): `PhyslibQuantumOptics.Sources.FransonSelection`, 3 theorems, 7 definitions
 - [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
+- [Fluorescence on the atom and counting on the photon](PhyslibQuantumOptics/Sources/InterfaceAnalyser.md): `PhyslibQuantumOptics.Sources.InterfaceAnalyser`, 15 theorems, 4 definitions
+- [Arbitrary spin axes and photon polarisations](PhyslibQuantumOptics/Sources/InterfaceAxes.md): `PhyslibQuantumOptics.Sources.InterfaceAxes`, 9 theorems, 3 definitions
+- [A calibrated atom–photon CHSH design](PhyslibQuantumOptics/Sources/InterfaceBell.md): `PhyslibQuantumOptics.Sources.InterfaceBell`, 10 theorems, 8 definitions
+- [An atom entangled with a single emitted photon](PhyslibQuantumOptics/Sources/InterfaceState.md): `PhyslibQuantumOptics.Sources.InterfaceState`, 5 theorems, 5 definitions
 - [Covariance from two marked photons](PhyslibQuantumOptics/Sources/JointCovariance.md): `PhyslibQuantumOptics.Sources.JointCovariance`, 4 theorems, 1 definition
 - [Joint counts with an unobserved gap](PhyslibQuantumOptics/Sources/JointWindows.md): `PhyslibQuantumOptics.Sources.JointWindows`, 11 theorems, 5 definitions
 - [Jones analysers for two orthogonal photon modes](PhyslibQuantumOptics/Sources/JonesPlate.md): `PhyslibQuantumOptics.Sources.JonesPlate`, 7 theorems, 8 definitions
