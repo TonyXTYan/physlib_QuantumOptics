@@ -1,8 +1,8 @@
 # PhyslibQuantumOptics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-434 theorems and 115 definitions (with structures and instances) in
-28 files.
+704 theorems and 210 definitions (with structures and instances) in
+67 files.
 
 **How to find something**
 
@@ -38,6 +38,8 @@ they are out of date.
 - [Paley–Wiener analyticity in several variables](PhyslibQuantumOptics/Analysis/FourierAnalytic.md): `PhyslibQuantumOptics.Analysis.FourierAnalytic`, 31 theorems, 8 definitions
 - [Free-space Helmholtz equation: analyticity and unique continuation](PhyslibQuantumOptics/Analysis/Helmholtz.md): `PhyslibQuantumOptics.Analysis.Helmholtz`, 8 theorems, 4 definitions
 - [One-dimensional Paley–Wiener: analyticity of Fourier transforms of compact profiles](PhyslibQuantumOptics/Analysis/PaleyWiener.md): `PhyslibQuantumOptics.Analysis.PaleyWiener`, 4 theorems, 1 definition
+- [Analyticity of source-free Maxwell phasors](PhyslibQuantumOptics/Analysis/Phasor.md): `PhyslibQuantumOptics.Analysis.Phasor`, 7 theorems, 1 definition
+- [A nonzero source-free Maxwell phasor](PhyslibQuantumOptics/Analysis/PhasorPlaneWave.md): `PhyslibQuantumOptics.Analysis.PhasorPlaneWave`, 2 theorems, 1 definition
 - [Identity theorem on a punctured space](PhyslibQuantumOptics/Analysis/PuncturedIdentity.md): `PhyslibQuantumOptics.Analysis.PuncturedIdentity`, 5 theorems, 0 definitions
 
 `FrequencyComb/`
@@ -46,9 +48,17 @@ they are out of date.
 - [Beat notes and the f-2f measurement of the carrier-envelope offset](PhyslibQuantumOptics/FrequencyComb/BeatNote.md): `PhyslibQuantumOptics.FrequencyComb.BeatNote`, 11 theorems, 1 definition
 - [Origin of the carrier-envelope offset: group and phase velocity in the cavity](PhyslibQuantumOptics/FrequencyComb/CarrierEnvelope.md): `PhyslibQuantumOptics.FrequencyComb.CarrierEnvelope`, 4 theorems, 3 definitions
 - [Optical frequency combs, the carrier-envelope phase and second-harmonic generation](PhyslibQuantumOptics/FrequencyComb/Comb.md): `PhyslibQuantumOptics.FrequencyComb.Comb`, 39 theorems, 6 definitions
+- [When the finite f–2f beat survives](PhyslibQuantumOptics/FrequencyComb/Detection.md): `PhyslibQuantumOptics.FrequencyComb.Detection`, 9 theorems, 4 definitions
 - [Finite pulse trains: line shape (Dirichlet kernel)](PhyslibQuantumOptics/FrequencyComb/FiniteTrain.md): `PhyslibQuantumOptics.FrequencyComb.FiniteTrain`, 17 theorems, 4 definitions
+- [Reading a carrier-envelope offset with bounded clock jitter](PhyslibQuantumOptics/FrequencyComb/JitteredCEO.md): `PhyslibQuantumOptics.FrequencyComb.JitteredCEO`, 8 theorems, 0 definitions
 - [Comb lines from a pulse train (Fourier series)](PhyslibQuantumOptics/FrequencyComb/Lines.md): `PhyslibQuantumOptics.FrequencyComb.Lines`, 8 theorems, 3 definitions
+- [Recovering a comb beat with a limited detector bandwidth](PhyslibQuantumOptics/FrequencyComb/Passband.md): `PhyslibQuantumOptics.FrequencyComb.Passband`, 9 theorems, 1 definition
 - [Line amplitudes of a pulse train (Poisson summation)](PhyslibQuantumOptics/FrequencyComb/Poisson.md): `PhyslibQuantumOptics.FrequencyComb.Poisson`, 21 theorems, 4 definitions
+- [Sharp timing margins for a beat in quadrature](PhyslibQuantumOptics/FrequencyComb/QuadratureTiming.md): `PhyslibQuantumOptics.FrequencyComb.QuadratureTiming`, 7 theorems, 0 definitions
+- [A sampled f–2f detector and the loss of a quadrature at the Nyquist rate](PhyslibQuantumOptics/FrequencyComb/SampledCEO.md): `PhyslibQuantumOptics.FrequencyComb.SampledCEO`, 10 theorems, 1 definition
+- [Uniform sampling of signed RF lines](PhyslibQuantumOptics/FrequencyComb/Sampling.md): `PhyslibQuantumOptics.FrequencyComb.Sampling`, 7 theorems, 3 definitions
+- [Sampling-clock jitter with a reference on the nominal grid](PhyslibQuantumOptics/FrequencyComb/TimingJitter.md): `PhyslibQuantumOptics.FrequencyComb.TimingJitter`, 11 theorems, 1 definition
+- [A finite observation of the f–2f detector](PhyslibQuantumOptics/FrequencyComb/Window.md): `PhyslibQuantumOptics.FrequencyComb.Window`, 11 theorems, 6 definitions
 
 `LinearOptics/`
 
@@ -73,11 +83,40 @@ they are out of date.
 `Scattering/`
 
 - [Exact aperture proportionality for analytic exterior fields](PhyslibQuantumOptics/Scattering/Aperture.md): `PhyslibQuantumOptics.Scattering.Aperture`, 10 theorems, 1 definition
+- [Overlap after a common aperture at one frequency](PhyslibQuantumOptics/Scattering/Detector.md): `PhyslibQuantumOptics.Scattering.Detector`, 4 theorems, 1 definition
+- [Two nonzero outputs in an abstract radiation model](PhyslibQuantumOptics/Scattering/DetectorExample.md): `PhyslibQuantumOptics.Scattering.DetectorExample`, 2 theorems, 4 definitions
 - [Abstract fixed-frequency radiation problem](PhyslibQuantumOptics/Scattering/RadiationModel.md): `PhyslibQuantumOptics.Scattering.RadiationModel`, 5 theorems, 2 definitions
 
 `Sources/`
 
+- [Evolution resolved by the number of registered photons](PhyslibQuantumOptics/Sources/CountBranches.md): `PhyslibQuantumOptics.Sources.CountBranches`, 7 theorems, 1 definition
+- [First finite-time correction to the Mandel parameter](PhyslibQuantumOptics/Sources/CountCorrection.md): `PhyslibQuantumOptics.Sources.CountCorrection`, 3 theorems, 1 definition
+- [An ideal count distribution for a driven two-level atom](PhyslibQuantumOptics/Sources/CountLaw.md): `PhyslibQuantumOptics.Sources.CountLaw`, 7 theorems, 2 definitions
+- [A marked photon and the mean count](PhyslibQuantumOptics/Sources/CountMoments.md): `PhyslibQuantumOptics.Sources.CountMoments`, 5 theorems, 1 definition
+- [Any finite sequence of photon-count windows](PhyslibQuantumOptics/Sources/CountRecords.md): `PhyslibQuantumOptics.Sources.CountRecords`, 8 theorems, 2 definitions
+- [The distribution seen by an inefficient photon counter](PhyslibQuantumOptics/Sources/CountResponse.md): `PhyslibQuantumOptics.Sources.CountResponse`, 8 theorems, 5 definitions
+- [An exponential bound on omitted photon counts](PhyslibQuantumOptics/Sources/CountTail.md): `PhyslibQuantumOptics.Sources.CountTail`, 2 theorems, 0 definitions
+- [Antibunching and fluctuations in a counting window](PhyslibQuantumOptics/Sources/CountWindows.md): `PhyslibQuantumOptics.Sources.CountWindows`, 8 theorems, 3 definitions
+- [A counter with finite efficiency and independent background](PhyslibQuantumOptics/Sources/DetectedDynamics.md): `PhyslibQuantumOptics.Sources.DetectedDynamics`, 11 theorems, 6 definitions
+- [Covariance after photon loss and background counts](PhyslibQuantumOptics/Sources/DetectorCovariance.md): `PhyslibQuantumOptics.Sources.DetectorCovariance`, 3 theorems, 2 definitions
+- [A uniform bound on long gaps in a photon record](PhyslibQuantumOptics/Sources/DetectorEffect.md): `PhyslibQuantumOptics.Sources.DetectorEffect`, 6 theorems, 4 definitions
+- [Counting photons from a driven atom](PhyslibQuantumOptics/Sources/DrivenFluorescence.md): `PhyslibQuantumOptics.Sources.DrivenFluorescence`, 15 theorems, 4 definitions
+- [Photon antibunching from a single two-level atom](PhyslibQuantumOptics/Sources/Fluorescence.md): `PhyslibQuantumOptics.Sources.Fluorescence`, 7 theorems, 6 definitions
+- [The fluorescence dip with loss, background and finite timing resolution](PhyslibQuantumOptics/Sources/FluorescenceReadout.md): `PhyslibQuantumOptics.Sources.FluorescenceReadout`, 9 theorems, 5 definitions
+- [A pair of ideal fluorescence records](PhyslibQuantumOptics/Sources/IdealWindows.md): `PhyslibQuantumOptics.Sources.IdealWindows`, 9 theorems, 4 definitions
+- [Covariance from two marked photons](PhyslibQuantumOptics/Sources/JointCovariance.md): `PhyslibQuantumOptics.Sources.JointCovariance`, 4 theorems, 1 definition
+- [Joint counts with an unobserved gap](PhyslibQuantumOptics/Sources/JointWindows.md): `PhyslibQuantumOptics.Sources.JointWindows`, 11 theorems, 5 definitions
+- [Matched count rates with different probabilities of silence](PhyslibQuantumOptics/Sources/MatchedRecords.md): `PhyslibQuantumOptics.Sources.MatchedRecords`, 5 theorems, 1 definition
+- [How a gap erases the memory of fluorescence counts](PhyslibQuantumOptics/Sources/MemoryBounds.md): `PhyslibQuantumOptics.Sources.MemoryBounds`, 3 theorems, 0 definitions
 - [Many independently squeezed pairs of modes](PhyslibQuantumOptics/Sources/MultimodeSqueezing.md): `PhyslibQuantumOptics.Sources.MultimodeSqueezing`, 13 theorems, 3 definitions
+- [First photon and renewal of the fluorescence rate](PhyslibQuantumOptics/Sources/NoJump.md): `PhyslibQuantumOptics.Sources.NoJump`, 13 theorems, 5 definitions
 - [Bell correlations of a multi-pair source](PhyslibQuantumOptics/Sources/PairBell.md): `PhyslibQuantumOptics.Sources.PairBell`, 40 theorems, 14 definitions
 - [Multi-pair emission: pair statistics of spontaneous parametric sources](PhyslibQuantumOptics/Sources/PairStatistics.md): `PhyslibQuantumOptics.Sources.PairStatistics`, 17 theorems, 2 definitions
+- [Counting any number of photons from one emitter](PhyslibQuantumOptics/Sources/PhotonSequence.md): `PhyslibQuantumOptics.Sources.PhotonSequence`, 5 theorems, 2 definitions
+- [Distinguishing shelving by two empty windows](PhyslibQuantumOptics/Sources/QuietWindows.md): `PhyslibQuantumOptics.Sources.QuietWindows`, 6 theorems, 2 definitions
+- [Photon counts from successive waiting times](PhyslibQuantumOptics/Sources/Renewal.md): `PhyslibQuantumOptics.Sources.Renewal`, 7 theorems, 3 definitions
+- [Factorial moments from a renewal equation](PhyslibQuantumOptics/Sources/RenewalMoments.md): `PhyslibQuantumOptics.Sources.RenewalMoments`, 2 theorems, 0 definitions
+- [The return of a two-level atom to its steady population](PhyslibQuantumOptics/Sources/Resonance.md): `PhyslibQuantumOptics.Sources.Resonance`, 10 theorems, 5 definitions
+- [Bounds on the rise and decay of the fluorescence correlation](PhyslibQuantumOptics/Sources/ResonanceBounds.md): `PhyslibQuantumOptics.Sources.ResonanceBounds`, 6 theorems, 0 definitions
 - [The two-mode squeezed vacuum, from the squeezing Hamiltonian](PhyslibQuantumOptics/Sources/SqueezedVacuum.md): `PhyslibQuantumOptics.Sources.SqueezedVacuum`, 42 theorems, 14 definitions
+- [Covariance from one-window variances](PhyslibQuantumOptics/Sources/WindowMemory.md): `PhyslibQuantumOptics.Sources.WindowMemory`, 3 theorems, 2 definitions

@@ -20,9 +20,8 @@ import Mathlib.Algebra.Order.Round
 * **f-2f interferometer.** One pulse train `E` (period `T = 1/f_rep`, phase step `Δφ`) feeds two
   arms. Arm 1 (e.g. supercontinuum generation, then linear filters and delays) is a map of phase
   charge `1`; arm 2 (doubling of the long-wavelength part, then linear optics) has phase charge
-  `2`. **That arm 1 has charge `1` is the one physical hypothesis** behind `f_beat = f_ceo`: it
-  says supercontinuum generation is deterministic and time-invariant and keeps `f_rep` and
-  `f_ceo`. It enters as the explicit hypothesis `hA : PhaseCovariant A 1`.
+  `2`. The hypothesis `hA : PhaseCovariant A 1` models a time-invariant supercontinuum
+  stage that preserves the phase step under a global phase change.
 
 ## Results
 
@@ -31,21 +30,22 @@ import Mathlib.Algebra.Order.Round
   `|a|² + |b|² + 2 |a| |b| cos(2π (f₂ - f₁) t + arg b - arg a)`: a beat at `f₂ - f₁`.
 * `f2f_beat` : for any pulse train `E` and arms `A` (charge 1), `B` (charge 2), the cross term
   `conj (A E) · B E` is a pulse train with the *same* phase step `Δφ`, while `|A E|²` and
-  `|B E|²` are `T`-periodic. So every beat between the arms sits at `f_ceo` modulo `f_rep`, and
-  the self terms sit at multiples of `f_rep`.
+  `|B E|²` are `T`-periodic. The allowed frequencies of the complex cross term are
+  `f_ceo` modulo `f_rep`. Taking its real part also gives the reflected frequencies.
 * `combLine_two_sub_combLine` / `conj_combField_mul_combField` : the explicit comb version: the
   doubled comb (offset `2 f_ceo`) beats against the fundamental comb at
   `(k - j) f_rep + f_ceo`; every pair with `k = j` (in particular `2 fₙ` against `f₂ₙ`) beats at
   exactly `f_ceo`.
 * `norm_beatAmplitude_le` : the `f_ceo` beat amplitude `C₀ = ∑ₖ conj aₖ bₖ` obeys
   `|C₀| ≤ √(∑ |aₖ|²) √(∑ |bₖ|²) = √(P₁ P₂)` (Cauchy–Schwarz).
-* `exists_abs_combLine_le` : some beat `|j f_rep + f_ceo|` lies in `[0, f_rep / 2]`.
+* `exists_abs_combLine_le` : some candidate frequency `|j f_rep + f_ceo|` lies in `[0, f_rep / 2]`.
+  Matched, nonzero teeth can cancel. See `Detection.lean` for the exact coefficient.
 * `abs_combLine_neg` / `range_abs_combLine_neg` : `f_ceo` and `-f_ceo` give the same set of RF
-  beat frequencies, so the RF spectrum alone does not fix the sign of `f_ceo`.
+  candidate beat frequencies. The amplitudes may differ.
 
-Not formalised: the Fourier-series step from "pulse train with phase step `Δφ`" to "lines at
-`f_ceo + j f_rep`" for a general (non-finite) pulse train, and the amplitudes of the lines
-(Poisson summation). The finite comb results above do not need it.
+See `Lines.lean` for the Fourier-series step under its summability hypothesis and `Poisson.lean`
+for line amplitudes under its decay and summability hypotheses. The finite comb results above do
+not need either statement.
 
 All results are fully proved (no `sorry`, no extra axioms).
 -/
@@ -102,9 +102,8 @@ theorem normSq_two_tones_cos (a b : ℂ) (f₁ f₂ t : ℝ) :
 /-- **f-2f beat.** Feed one pulse train `E` (period `T`, phase step `Δφ`) into an arm `A` of phase
 charge `1` and an arm `B` of phase charge `2`. On a square-law detector,
 `|A E + B E|² = |A E|² + |B E|² + 2 Re(conj (A E) · B E)`, where the self terms are `T`-periodic
-(lines at multiples of `f_rep`) and the cross term is a pulse train with phase step `Δφ` (lines at
-`f_ceo` modulo `f_rep`). The hypothesis `hA` (arm 1, e.g. the supercontinuum, keeps `f_ceo`) is
-the physical input. -/
+and the complex cross term is a pulse train with phase step `Δφ`. The phase charges of both
+arms are hypotheses. The phase step alone gives no lower bound on a line amplitude. -/
 theorem f2f_beat {A B : (ℝ → ℂ) → ℝ → ℂ} (hA : PhaseCovariant A 1) (hB : PhaseCovariant B 2)
     {E : ℝ → ℂ} {T Δφ : ℝ} (hE : QuasiPeriodic E T Δφ) :
     QuasiPeriodic (fun t => conj (A E t) * B E t) T Δφ ∧
@@ -153,7 +152,7 @@ theorem norm_beatAmplitude_le (s : Finset ℤ) (a b : ℤ → ℂ) :
     _ ≤ √(∑ k ∈ s, ‖a k‖ ^ 2) * √(∑ k ∈ s, ‖b k‖ ^ 2) := Real.sum_mul_le_sqrt_mul_sqrt _ _ _
     _ = _ := by simp [Complex.normSq_eq_norm_sq]
 
-/-- Some beat lies in `[0, frep / 2]`: `|j frep + fceo| ≤ frep / 2` for `j = -round (fceo/frep)`. -/
+/-- A candidate frequency lies in `[0, frep / 2]`: `|j frep + fceo| ≤ frep / 2` for `j = -round (fceo/frep)`. -/
 theorem exists_abs_combLine_le (frep fceo : ℝ) (hf : 0 < frep) :
     ∃ j : ℤ, |combLine frep fceo j| ≤ frep / 2 := by
   refine ⟨-round (fceo / frep), ?_⟩
@@ -167,7 +166,7 @@ theorem exists_abs_combLine_le (frep fceo : ℝ) (hf : 0 < frep) :
         mul_le_mul_of_nonneg_left (abs_sub_round _) hf.le
     _ = frep / 2 := by ring
 
-/-- The sign of `fceo` is not seen in the RF spectrum: `|j frep + fceo| = |(-j) frep - fceo|`. -/
+/-- Reflection preserves candidate RF frequency magnitudes: `|j frep + fceo| = |(-j) frep - fceo|`. -/
 theorem abs_combLine_neg (frep fceo : ℝ) (j : ℤ) :
     |combLine frep (-fceo) (-j)| = |combLine frep fceo j| := by
   rw [← abs_neg]
@@ -176,7 +175,7 @@ theorem abs_combLine_neg (frep fceo : ℝ) (j : ℤ) :
   push_cast
   ring
 
-/-- `fceo` and `-fceo` give the same set of beat frequencies `|j frep ± fceo|`. -/
+/-- `fceo` and `-fceo` give the same set of candidate beat frequencies `|j frep ± fceo|`. -/
 theorem range_abs_combLine_neg (frep fceo : ℝ) :
     Set.range (fun j => |combLine frep (-fceo) j|) = Set.range (fun j => |combLine frep fceo j|) := by
   ext f
