@@ -154,6 +154,21 @@ These libraries share one Physlib commit and one version of Lean and Mathlib, so
 
 An overview of all four is at [tonyxtyan.github.io/lean](https://tonyxtyan.github.io/lean/).
 
+### Related work
+
+[OpenAI's mathematics repository](https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185), in Lean and under Apache 2.0, has
+two proofs about beam splitters with any number of photons:
+
+- The matrix that mixes `T` photons between two ports has orthonormal
+  [columns](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/Fock/Beam.lean#L330) and
+  [rows](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/Fock/Beam.lean#L381), for every `T` and
+  for real amplitudes, so without phases.
+- The [entropy photon-number inequality](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/InformationTheory/PhotonNumber/Inequality.lean#L689),
+  for two independent inputs of finite energy in any finite number of modes.
+
+Nothing in this library uses or copies that work. Its statements were read on 2 January 2027, and its proofs were not
+built here.
+
 ## Building
 
 ```
